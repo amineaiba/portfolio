@@ -1,0 +1,223 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* -----------------------------------------------------------------------------
+   THEME COLORS — "Pine"
+   The page is soft off-white. Whole sections ("bands") are deep pine green.
+   There is one soft cream accent. Its only job is "look here / act now".
+
+   NOTE: the token names `sea` and `sun` are kept from an older design. Today
+   `sea*` means "band color" (green) and `sun*` means "the accent" (soft cream).
+
+   Colors are CSS variables so the same component works in both themes. Light
+   is the default (:root). The `.dark` class on <html> swaps to the dark
+   values. Tailwind reads these via the `colors` map in tailwind.config.ts
+   (e.g. bg-base -> var(--base)). Change a value here and it updates everywhere.
+----------------------------------------------------------------------------- */
+:root {
+  /* Light. */
+  --base: #f4f5f1; /* soft off-white: the page background */
+  --shade: #e9ece6; /* pale grey-green: quiet alternate background */
+  --field: #ffffff; /* white: form panel and flagship card background */
+  --ink: #142019; /* near-black green: main text */
+  --muted: #46544b; /* grey-green: secondary text */
+  --line: #d3d9d1; /* light grey-green: borders and tile joints */
+
+  --sea: #124a3a; /* deep pine green: whole sections (bands) */
+  --sea-deep: #0b3328; /* darker pine: the footer */
+  --sea-under: #0b3328; /* darker pine: the AI tile */
+  --sea-grout: #2f6a56; /* mid pine green: tile joints on the green bands */
+  --on-sea: #ffffff; /* white: text on green */
+  --on-sea-soft: #cfe1d8; /* pale green: secondary text on green */
+
+  --sun: #f2e8c9; /* soft cream: the one accent */
+  --sun-hover: #f8f2e0; /* lighter cream: accent on hover */
+  --on-sun: #1c1a05; /* near-black olive: text on cream */
+
+  /* Main call-to-action button (nav + hero). Deep green by day. */
+  --cta: var(--sea);
+  --cta-hover: var(--sea-deep);
+  --on-cta: #ffffff; /* white: text on the button */
+
+  --mark: var(--sea); /* deep pine green: small labels and icons on the page */
+  --focus: var(--sea); /* deep pine green: keyboard focus ring */
+  --danger: #b3261e; /* red: error text (contact form) */
+}
+
+:root.dark {
+  /* Dark — not an inverted page. The bands stay green, and the cream accent
+     takes over the main buttons. */
+  --base: #0b1511; /* near-black green: the page background */
+  --shade: #10201a; /* dark green: quiet alternate background */
+  --field: #0f1d17; /* dark green: form panel background */
+  --ink: #e6eee9; /* off-white: main text */
+  --muted: #a3b5ab; /* soft grey-green: secondary text */
+  --line: #213a30; /* dark green-grey: borders and joints */
+
+  --sea: #17573f; /* pine green: whole sections (bands) */
+  --sea-deep: #07110d; /* almost black green: the footer */
+  --sea-under: #0d3528; /* darker pine: the AI tile */
+  --sea-grout: #2f7259; /* mid pine green: tile joints on the green bands */
+  --on-sea: #ffffff; /* white: text on green */
+  --on-sea-soft: #cbe0d6; /* pale green: secondary text on green */
+
+  --sun: #f2e8c9; /* soft cream: the one accent */
+  --sun-hover: #f8f2e0; /* lighter cream: accent on hover */
+  --on-sun: #1c1a05; /* near-black olive: text on cream */
+
+  /* At night the main buttons are cream. */
+  --cta: var(--sun);
+  --cta-hover: var(--sun-hover);
+  --on-cta: var(--on-sun);
+
+  --mark: #8fd0b0; /* light mint green: labels on the dark page and form panel */
+  --focus: var(--sun); /* cream: keyboard focus ring */
+  --danger: #ff8a80; /* light red: error text */
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+  }
+
+  body {
+    @apply bg-base font-sans text-ink antialiased;
+    font-size: 17px;
+    font-weight: 300;
+    line-height: 1.6;
+    /* Safety net: nothing should ever cause sideways scroll on a phone. */
+    overflow-x: clip;
+    /* Smooth the flip when switching theme. */
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-weight: 600;
+    line-height: 1.12;
+    letter-spacing: -0.015em;
+  }
+
+  /* Arabic uses the same font family (Readex Pro has Arabic letters). It only
+     needs more line height and no negative letter spacing. */
+  html[lang="ar"] body {
+    line-height: 1.8;
+  }
+  html[lang="ar"] h1,
+  html[lang="ar"] h2,
+  html[lang="ar"] h3 {
+    letter-spacing: 0;
+    line-height: 1.35;
+  }
+
+  ::selection {
+    background: var(--sun);
+    color: var(--on-sun);
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: 3px;
+  }
+}
+
+@layer components {
+  /* SHAPE RULE: round = you can press it. Square = content.
+     Buttons, switches, nav links and the map nodes are `rounded-full`.
+     Cards, panels, inputs, tiles and the cream plate have no radius.
+     The only exceptions are the hero arch and the small corners of the
+     process star. The focus ring has no radius of its own: the browser draws
+     it along the element's own shape (round on a button, square on an input). */
+
+  /* Centered page container: same width and side padding everywhere. */
+  .wrap {
+    @apply mx-auto w-full max-w-content px-5 md:px-10;
+  }
+
+  /* Put this on any green band. A green focus ring would be invisible on
+     green, so the ring switches to cream there. */
+  .surface-sea {
+    --focus: var(--sun);
+  }
+
+  /* The heading of a section. */
+  .section-title {
+    @apply max-w-[20ch] text-balance text-[clamp(1.875rem,4vw,2.75rem)];
+  }
+
+  /* BUTTONS — one base class + one color class.
+     Example: <a className="btn btn-cta">. All are at least 48px tall so they
+     are easy to tap on a phone. */
+  .btn {
+    @apply inline-flex min-h-[48px] cursor-pointer items-center justify-center gap-2.5 rounded-full border-2 border-transparent px-[22px] text-base font-medium leading-none no-underline transition-colors duration-150;
+  }
+  .btn-sm {
+    @apply min-h-[44px] px-[18px] text-[15px];
+  }
+  /* Main action. Deep green by day, cream at night (see --cta above). */
+  .btn-cta {
+    @apply bg-cta text-on-cta hover:bg-cta-hover;
+  }
+  /* Secondary action on the off-white page: outline only. */
+  .btn-ghost {
+    /* Thin, muted border so it stays clearly second to the main button. */
+    @apply border border-muted text-ink hover:border-ink hover:bg-ink hover:text-on-ink;
+  }
+  /* Main action on a green band (cream). */
+  .btn-sun {
+    @apply bg-sun text-on-sun hover:bg-sun-hover;
+  }
+  /* Secondary action on a green band: outline only. */
+  .btn-on-sea {
+    @apply border-on-sea text-on-sea hover:bg-on-sea hover:text-sea;
+  }
+  .btn:disabled {
+    @apply cursor-not-allowed opacity-60;
+  }
+
+  /* TILE GRID — like small tiles: cells separated by thin visible joints.
+     The joint is the grid's own background showing through a 2px gap.
+     Use `tiles tiles-sea` on green and `tiles tiles-chalk` on the off-white page. */
+  .tiles {
+    @apply grid gap-0.5 border-2;
+  }
+  .tiles-sea {
+    @apply border-sea-grout bg-sea-grout;
+  }
+  .tiles-chalk {
+    @apply border-line bg-line;
+  }
+}
+
+/* The one load animation: the hero arch rises like a door opening. */
+@keyframes rise {
+  from {
+    clip-path: inset(100% 0 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+/* The moving dashes on the hero map lines. */
+@keyframes flow {
+  to {
+    stroke-dashoffset: -28;
+  }
+}
+
+/* Accessibility: if the visitor asked their system to reduce motion,
+   turn off all animations and scroll-based movement. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
