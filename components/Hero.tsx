@@ -1,60 +1,53 @@
 "use client";
 
+import Image from "next/image";
 import { useLanguage } from "@/lib/i18n/LanguageProvider";
-import SystemMap from "./SystemMap";
-import WhatsAppButton, { WhatsAppIcon, hasWhatsApp } from "./WhatsAppButton";
+import WhatsAppButton, { WhatsAppIcon } from "./WhatsAppButton";
 
-// First view of the site.
-//   Left  = who I am (headline + one paragraph), the two buttons (WhatsApp
-//           first: it is the main action of the site), three facts
-//           (plain text in one wrapping row, no icons).
-//   Right = the arch with the system map (components/SystemMap.tsx).
-// On phones and tablets the two parts stack: text first, then the arch.
-//
-// The hero has NO bottom padding on purpose: the arch stands directly on the
-// deep green Services band that follows it.
-
+// HERO — the first screen: headline, one line about what I do, the WhatsApp
+// button, and my photo with three short facts under it.
+// The text fades in once on load (`fade-in`, see globals.css).
 export default function Hero() {
   const { t } = useLanguage();
 
   return (
-    <section id="top" className="scroll-mt-20 pt-10 md:pt-12">
-      <div className="wrap grid items-center gap-12 lg:grid-cols-[1.25fr_1fr] lg:gap-16">
-        {/* Text side. On large screens it is centered next to the arch. */}
+    <section id="top" className="pb-16 pt-12 md:pb-28 md:pt-20">
+      <div className="wrap grid items-center gap-10 md:grid-cols-[minmax(0,1fr)_300px] md:gap-[clamp(48px,7vw,112px)]">
         <div>
-          <h1 className="max-w-[22ch] text-balance text-[clamp(1.75rem,3.4vw,2.5rem)]">
+          <h1 className="fade-in mb-6 max-w-[16ch] text-[38px] leading-[1.06] tracking-[-0.025em] sm:text-[48px] lg:text-[62px]">
             {t.hero.title}
           </h1>
-
-          <p className="mt-6 max-w-[34em] text-pretty text-[19px] text-muted">
+          <p className="fade-in fade-in-2 max-w-[50ch] text-[18px] text-muted md:text-[19px]">
             {t.hero.sub}
           </p>
-
-          {/* On phones both buttons are full width, stacked: bigger to tap,
-              and the long WhatsApp label stays on one line even in French.
-              From sm (640px) up they sit side by side at their natural width. */}
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-            <WhatsAppButton className="btn btn-cta whitespace-nowrap px-4 sm:px-[22px]">
-              {/* No number set: the button goes to the form, so it must not
-                  say "WhatsApp". It shows the plain "Contact" label instead. */}
-              {hasWhatsApp && <WhatsAppIcon />}
-              {hasWhatsApp ? t.hero.ctaPrimary : t.nav.contact}
+          <div className="fade-in fade-in-3 mt-9 flex flex-wrap items-center gap-4">
+            <WhatsAppButton className="btn btn-main max-sm:w-full">
+              <WhatsAppIcon />
+              {t.hero.ctaPrimary}
             </WhatsAppButton>
-            <a href="#projects" className="btn btn-ghost">
-              {t.hero.ctaSecondary}
+            <a href="#work" className="btn btn-line max-sm:w-full">
+              {t.hero.ctaSecondary} <span className="arrow" aria-hidden="true">&rarr;</span>
             </a>
           </div>
+        </div>
 
-          <ul className="mt-9 flex flex-wrap gap-x-7 gap-y-2 text-[15px] text-muted">
-            {t.hero.meta.map((fact) => (
+        {/* Photo + facts. On phones the photo is a small square beside the facts. */}
+        <aside className="fade-in fade-in-3 grid max-w-[460px] grid-cols-[96px_1fr] items-center gap-4 md:max-w-none md:grid-cols-1">
+          <Image
+            src="/images/amine.webp"
+            alt={t.hero.photoAlt}
+            width={720}
+            height={901}
+            priority
+            sizes="(min-width: 768px) 300px, 96px"
+            className="aspect-square w-full rounded-[10px] bg-panel object-cover object-[center_20%] md:aspect-[4/5]"
+          />
+          <ul className="text-[14.5px] leading-[1.6] text-muted">
+            {t.hero.facts.map((fact) => (
               <li key={fact}>{fact}</li>
             ))}
           </ul>
-        </div>
-
-        {/* Arch side: the system map. The arch stands on the green
-            Services band that comes right after the hero. */}
-        <SystemMap />
+        </aside>
       </div>
     </section>
   );

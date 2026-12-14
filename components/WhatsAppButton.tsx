@@ -6,13 +6,12 @@ import { useLanguage } from "@/lib/i18n/LanguageProvider";
 // WHATSAPP — the main way clients reach Amine. Most visitors are not
 // technical, and WhatsApp is the app they already use every day.
 //
-// <WhatsAppButton> is one link used in five places: the hero, the nav, the
-// contact section (the cream button and the number tile) and the floating
-// phone button (WhatsAppFloat.tsx).
+// <WhatsAppButton> is one link used in several places: the hero, the nav, the
+// contact section and the floating phone button (WhatsAppFloat.tsx).
 // It opens a chat with the number from lib/siteConfig.ts, with a short message
 // already typed (in the visitor's language), so they only need to press send.
 //
-// If no number is set, the same link scrolls to the contact form instead.
+// If no number is set, the same link scrolls to the contact section instead.
 
 // The flat WhatsApp logo. It uses `currentColor`, so it takes the text color
 // of the button it sits in (no brand green, it keeps the site's palette).
@@ -44,10 +43,10 @@ type Props = {
 export default function WhatsAppButton({ className, ariaLabel, children }: Props) {
   const { t } = useLanguage();
 
-  // No number: behave like a normal "go to the contact form" link.
+  // No number: behave like a normal "go to the contact section" link.
   if (!hasWhatsApp) {
     return (
-      <a href="#contact" className={className} aria-label={ariaLabel}>
+      <a href="/#contact" className={className} aria-label={ariaLabel}>
         {children}
       </a>
     );

@@ -5,62 +5,52 @@
 // -----------------------------------------------------------------------------
 
 // The keys available under t.nav — kept in sync with the dictionary.
-export type NavKey =
-  | "about"
-  | "process"
-  | "services"
-  | "skills"
-  | "projects"
-  | "contact";
+export type NavKey = "services" | "work" | "process" | "about" | "faq";
 
 export const siteConfig = {
   name: "Amine Aiba",
 
   // The site's public URL. Used for SEO / social-share metadata.
-  // TODO Amine: change this to your real domain once deployed
-  // (e.g. "https://amineaiba.com" or your Vercel URL).
+  // TODO Amine: change this to your real domain once deployed.
   url: "https://amineaiba.vercel.app",
 
-  // Public email shown in the contact section + footer.
+  // Public email shown in the contact section.
   email: "amineaiba75@gmail.com",
 
-  // Public phone shown in the contact section.
-  phone: "056156364",
+  // WhatsApp number: international format, digits only, no "+" or spaces.
+  // Every WhatsApp button opens a chat with this number.
+  whatsapp: "213561563164",
+  // The same number, written for people to read.
+  whatsappDisplay: "+213 561 56 31 64",
 
-  // WhatsApp number: international format, digits only, no "+" or spaces
-  // (e.g. "213555000000"). WhatsApp is the main way clients reach you: the
-  // hero button, the nav button, the floating phone button and the contact
-  // section all open a chat with this number.
-  // If you leave it empty (""), all those buttons scroll to the contact form
-  // instead, and the floating button hides.
-  // TODO Amine: put your real number here. This one is a fake placeholder,
-  // so every WhatsApp button opens a dead chat until you change it.
-  whatsapp: "213000000000",
-
-  // Social / profile links. Leave a value empty ("") to hide that link.
-  // TODO Amine: add your LinkedIn URL when ready.
+  // Social / profile links. Leave a value empty ("") to show "Soon".
   links: {
     github: "https://github.com/amineaiba",
-    linkedin: "", // e.g. "https://www.linkedin.com/in/your-handle"
+    instagram: "https://www.instagram.com/amine__aiba/",
+    // Discord has no public link by username, so the name is shown as text.
+    discord: "amine__ab",
+    telegram: "", // TODO Amine: add your Telegram link
   },
+
+  // Shown in the About section as one quiet line.
+  tools: "Python, FastAPI, Django, PostgreSQL, Redis, LangGraph, Pydantic AI, Gemini, React, Docker.",
 
   // Used for the browser tab title and SEO description.
   seo: {
-    title: "Amine Aiba — Software Engineer",
+    title: "Amine Aiba · Software and AI engineer",
     description:
-      "Software engineer designing and building complete systems — architecture, data models, APIs, and the interface on top.",
+      "I build AI agents, automations and backends that do real work for a business. Software and AI engineer in Algiers.",
   },
 
   // Nav items: `key` picks the label from the translations (t.nav[key]),
-  // `href` is the section it scrolls to. Order here is the order shown, and it
-  // follows the order of the sections on the page (see app/page.tsx).
-  // "Contact" is not in this list: it is the button at the end of the nav.
+  // `href` is the section it scrolls to. They start with "/" so they also
+  // work from a project page.
   nav: [
-    { key: "services", href: "#services" },
-    { key: "projects", href: "#projects" },
-    { key: "process", href: "#process" },
-    { key: "about", href: "#about" },
-    { key: "skills", href: "#skills" },
+    { key: "services", href: "/#services" },
+    { key: "work", href: "/#work" },
+    { key: "process", href: "/#process" },
+    { key: "about", href: "/#about" },
+    { key: "faq", href: "/#faq" },
   ] as { key: NavKey; href: string }[],
 };
 

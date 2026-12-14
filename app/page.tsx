@@ -1,21 +1,19 @@
 import Nav from "@/components/Nav";
 import Hero from "@/components/Hero";
 import Services from "@/components/Services";
-import Projects from "@/components/Projects";
+import Work from "@/components/Work";
 import Process from "@/components/Process";
+import Proof from "@/components/Proof";
 import About from "@/components/About";
-import Skills from "@/components/Skills";
+import Faq from "@/components/Faq";
 import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
 import WhatsAppFloat from "@/components/WhatsAppFloat";
 
-// The whole site is a single page. Each section is its own component,
-// composed here in the order they appear. To reorder sections, move the
-// lines below (and keep `nav` in lib/siteConfig.ts in the same order).
-//
-// One layout rule to remember: Services must stay right after Hero. The hero
-// arch stands on top of the deep green Services band, like a door opening
-// onto it.
+// The home page. Each section is its own component, composed here in the
+// order they appear. To reorder sections, move the lines below (and keep
+// `nav` in lib/siteConfig.ts in the same order).
+// Each project also has its own page: app/work/[slug]/page.tsx.
 export default function Home() {
   return (
     <>
@@ -23,10 +21,11 @@ export default function Home() {
       <main id="main-content">
         <Hero />
         <Services />
-        <Projects />
+        <Work />
         <Process />
+        <Proof />
         <About />
-        <Skills />
+        <Faq />
         <Contact />
       </main>
       <Footer />

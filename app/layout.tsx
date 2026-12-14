@@ -1,19 +1,33 @@
 import type { Metadata, Viewport } from "next";
-import { Readex_Pro } from "next/font/google";
+import { Inter, Newsreader, Readex_Pro } from "next/font/google";
 import { siteConfig } from "@/lib/siteConfig";
 import { ThemeProvider } from "@/components/ThemeProvider";
 import { LanguageProvider } from "@/lib/i18n/LanguageProvider";
 import SkipLink from "@/components/SkipLink";
 import "./globals.css";
 
-// The font is loaded and self-hosted by Next.js. It exposes a CSS variable
-// that Tailwind reads (see tailwind.config.ts fontFamily).
-// Readex Pro is ONE family that has both Latin and Arabic letters, so English,
-// French, and Arabic all look like the same site. No separate Arabic font.
-const sans = Readex_Pro({
-  subsets: ["latin", "arabic"],
+// Fonts are loaded and self-hosted by Next.js. Each one exposes a CSS
+// variable that Tailwind reads (see tailwind.config.ts fontFamily).
+// - Newsreader: the serif for headings.
+// - Inter: the body text.
+// - Readex Pro: Arabic. The two above have no Arabic letters, so in Arabic
+//   globals.css swaps both variables to this one.
+const serif = Newsreader({
+  subsets: ["latin"],
+  style: ["normal", "italic"],
+  variable: "--font-serif",
+  display: "swap",
+});
+const sans = Inter({
+  subsets: ["latin"],
   variable: "--font-sans",
   display: "swap",
+});
+const arabic = Readex_Pro({
+  subsets: ["arabic", "latin"],
+  variable: "--font-arabic",
+  display: "swap",
+  preload: false, // only needed when the visitor picks Arabic
 });
 
 // SEO + social-share metadata. metadataBase makes the Open Graph image and
@@ -22,7 +36,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
   title: {
     default: siteConfig.seo.title,
-    template: `%s — ${siteConfig.name}`,
+    template: `%s · ${siteConfig.name}`,
   },
   description: siteConfig.seo.description,
   authors: [{ name: siteConfig.name }],
@@ -45,8 +59,8 @@ export const metadata: Metadata = {
 // Browser UI color for mobile (matches the light base / dark base; keep in sync with globals.css).
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f4f5f1" },
-    { media: "(prefers-color-scheme: dark)", color: "#0b1511" },
+    { media: "(prefers-color-scheme: light)", color: "#f6f2ea" },
+    { media: "(prefers-color-scheme: dark)", color: "#151412" },
   ],
 };
 
@@ -80,7 +94,7 @@ export default function RootLayout({
       // "light" is applied here so the very first server render is already
       // light (matching the default). The script above corrects it if the
       // visitor previously chose dark.
-      className={`light ${sans.variable}`}
+      className={`light ${serif.variable} ${sans.variable} ${arabic.variable}`}
       suppressHydrationWarning
     >
       <head>

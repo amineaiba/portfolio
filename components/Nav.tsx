@@ -4,73 +4,57 @@ import { siteConfig } from "@/lib/siteConfig";
 import { useLanguage } from "@/lib/i18n/LanguageProvider";
 import ThemeToggle from "./ThemeToggle";
 import LanguageSwitcher from "./LanguageSwitcher";
-import WhatsAppButton, { WhatsAppIcon, hasWhatsApp } from "./WhatsAppButton";
+import WhatsAppButton, { WhatsAppIcon } from "./WhatsAppButton";
 
-// Sticky top bar: name, section links, language + theme controls, and the
-// WhatsApp button (the main action of the whole site).
+// Sticky top bar: "AA" mark + name, section links, language + theme controls,
+// and the WhatsApp button (the main action of the whole site).
 //
-// On md screens and up, the WhatsApp button is always in the bar.
-// On phones it is hidden from the bar, because the phone already has two
-// WhatsApp buttons: the big one in the hero, and the round floating one at
-// the bottom (WhatsAppFloat.tsx) that appears when you scroll. One button on
-// screen at a time is clearer than three.
-// If no WhatsApp number is set, the floating button does not exist, so the
-// bar button stays visible on phones too (and scrolls to the contact form).
-//
-// The section links only show on wide screens (xl = 1280px and up), where
-// they fit on one line in all three languages. Below that, the page is one
-// simple scroll, so there is no hamburger menu to open.
+// Section links only show on wide screens (lg = 1024px and up). On phones the
+// page is one simple scroll, so there is no hamburger menu.
+// On phones the WhatsApp button hides from the bar: the hero has a big one,
+// and the round floating one (WhatsAppFloat.tsx) appears when you scroll.
 export default function Nav() {
   const { t } = useLanguage();
 
   return (
     <header className="sticky top-0 z-50 border-b border-line bg-base">
-      <nav
-        aria-label="Main"
-        className="wrap flex min-h-[68px] items-center gap-3 sm:gap-4"
-      >
-        {/* Name + role. `me-auto` pushes everything else to the far side. */}
-        <a
-          href="#top"
-          className="me-auto whitespace-nowrap py-2 text-ink no-underline"
-        >
-          <span className="block text-[19px] font-semibold leading-tight">
+      <nav aria-label="Main" className="wrap flex min-h-[64px] items-center gap-3 md:min-h-[72px]">
+        <a href="/" className="me-auto inline-flex min-h-[44px] items-center gap-3 text-ink no-underline">
+          <span
+            aria-hidden="true"
+            className="grid h-[34px] w-[34px] place-items-center rounded-full border border-ink font-serif text-[15px] italic tracking-[-0.04em]"
+          >
+            AA
+          </span>
+          <b className="whitespace-nowrap font-serif text-[21px] font-medium leading-none">
             {siteConfig.name}
-          </span>
-          <span className="hidden text-[13px] leading-tight text-muted sm:block">
-            {t.roleShort}
-          </span>
+          </b>
         </a>
 
-        {/* Section links — wide screens only. */}
-        <div className="hidden gap-1 xl:flex">
+        <ul className="hidden gap-7 lg:flex">
           {siteConfig.nav.map((item) => (
-            <a
-              key={item.href}
-              href={item.href}
-              className="whitespace-nowrap rounded-full px-3 py-2.5 text-[15px] font-normal text-muted no-underline transition-colors duration-150 hover:bg-shade hover:text-ink"
-            >
-              {t.nav[item.key]}
-            </a>
+            <li key={item.href}>
+              <a
+                href={item.href}
+                className="inline-flex min-h-[44px] items-center text-[15.5px] font-medium text-muted no-underline transition-colors hover:text-ink"
+              >
+                {t.nav[item.key]}
+              </a>
+            </li>
           ))}
-        </div>
+        </ul>
 
-        <LanguageSwitcher />
-        {/* On very small phones (under 360px wide) there is no room for
-            every control. The theme button is the least needed one, so it
-            hides there. */}
-        <div className="max-[359px]:hidden">
-          <ThemeToggle />
+        <div className="flex items-center gap-2 lg:ms-6">
+          <LanguageSwitcher />
+          {/* On very small phones there is no room for every control. */}
+          <div className="max-[359px]:hidden">
+            <ThemeToggle />
+          </div>
+          <WhatsAppButton className="btn btn-line btn-sm max-md:hidden">
+            <WhatsAppIcon className="h-[18px] w-[18px]" />
+            {t.nav.whatsapp}
+          </WhatsAppButton>
         </div>
-
-        <WhatsAppButton
-          className={`btn btn-cta btn-sm shrink-0 ${
-            hasWhatsApp ? "max-md:hidden" : ""
-          }`}
-        >
-          {hasWhatsApp && <WhatsAppIcon className="h-[18px] w-[18px]" />}
-          {hasWhatsApp ? t.nav.whatsapp : t.nav.contact}
-        </WhatsAppButton>
       </nav>
     </header>
   );

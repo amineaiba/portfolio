@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this is
 
-Single-page personal portfolio for Amine Aiba (software engineer), built to convert visitors into freelance clients. Next.js App Router + TypeScript + Tailwind. No test suite.
+Personal portfolio for Amine Aiba (software and AI engineer): a home page plus one page per project, built to convert visitors into freelance clients. Next.js App Router + TypeScript + Tailwind. No test suite.
 
 ## Commands
 
@@ -12,7 +12,6 @@ Single-page personal portfolio for Amine Aiba (software engineer), built to conv
 npm run dev     # dev server at http://localhost:3000
 npm run build   # production build — also the only type-check (tsc runs here)
 npm run start   # serve the production build
-npm run lint    # eslint (next lint)
 ```
 
 There is no test runner. To type-check, run `npm run build`.
@@ -28,21 +27,21 @@ Most changes are **data edits, not component edits.** Text and data live in dedi
 
 - `lib/siteConfig.ts` — personal info only: name, email, phone, links, SEO, nav order. Single edit point for these.
 - `lib/i18n/dictionaries.ts` — **all** user-facing translatable text, in three languages (`en`, `fr`, `ar`). The `en` object defines the shape via `type Dictionary = typeof en`; `fr` and `ar` are typed against it, so a missing/misnamed key is a TypeScript error.
-- `lib/projects.ts` and `lib/skills.ts` — the **language-neutral** parts (tech tags, links, flags, tool-name strings).
+- `lib/projects.ts` — the **language-neutral** project parts (slug, tech tags, links, picture kind, screenshots).
 
 ### Index-matching between data and dictionaries (easy to break)
 Language-neutral data is paired with its translated text **by array index**, not by id:
 - `PROJECTS[i]` (lib/projects.ts) pairs with `projects.items[i]` (dictionaries.ts).
-- `SKILLS[i]` (lib/skills.ts) pairs with `skills.groups[i]` (dictionaries.ts).
+- `PROJECTS[i].shots[j]` pairs with `projects.items[i].page.shots[j]` (the caption).
 
-When adding/removing/reordering a project or skill group, update **both** lists in the same position, in all three languages for the dictionary side. Keep lengths equal.
+When adding/removing/reordering a project, update **both** lists in the same position, in all three languages for the dictionary side. Keep lengths equal.
 
 ### Page composition
-`app/page.tsx` renders the whole site — each section is one component (`components/*.tsx`), composed in order. Reorder sections by moving lines there, and keep `nav` in `lib/siteConfig.ts` in the same order. `components/Section.tsx` is the shared layout wrapper (`tone` = `base` | `shade` | `sea` picks the background).
+`app/page.tsx` renders the home page — each section is one component (`components/*.tsx`), composed in order: Hero, Services, Work, How I work, Proof, About, FAQ, Contact. Keep `nav` in `lib/siteConfig.ts` in the same order. `components/Section.tsx` is the shared wrapper (top line, small numbered label, `section-title` heading).
 
-One layout rule: `Services` must stay right after `Hero`. The hero arch (`components/SystemMap.tsx`) stands on the deep green Services band. Its cream plate sits inside the arch, at its base.
+Project pages: `app/work/[slug]/page.tsx` (static, one per slug in `lib/projects.ts`) renders `components/ProjectPage.tsx`: Problem → What I built → Result → Screenshots (only if the project has screenshots). `components/ProjectVisual.tsx` draws the picture on each card and page (chat / booking / browser screenshot / transfer); the pictures stay `dir="ltr"` in Arabic because they look like app screens.
 
-Motion is used in one place only: the hero map (arch rises once on load, dashes and dots flow along the lines). Sections do not animate on scroll. `components/motion/Reveal.tsx` is no longer used.
+Motion: fades and hover only. The hero fades in once on load, the EcomAssistant chat fades in message by message when it is on screen, pictures zoom slowly on card hover, and arrows nudge on hover. Everything stops with `prefers-reduced-motion`.
 
 ### Theme + language (no-flash pattern)
 Both theme (`light`/`dark`) and language (`en`/`fr`/`ar`) are client-side, persisted to `localStorage`, and applied to `<html>` (class for theme, `lang`/`dir` for language — Arabic sets `dir="rtl"` and the layout flips automatically).
@@ -50,21 +49,17 @@ Both theme (`light`/`dark`) and language (`en`/`fr`/`ar`) are client-side, persi
 Key detail: an inline `noFlashScript` in `app/layout.tsx` runs **before paint** to set the saved theme/lang on `<html>`, preventing a flash of the wrong theme/direction. The React providers (`components/ThemeProvider.tsx`, `lib/i18n/LanguageProvider.tsx`) then sync their state to match on mount. If you change how theme/lang are stored, update the pre-paint script AND the provider together. Components read state via the `useTheme()` and `useLanguage()` hooks — `useLanguage()` returns the active dictionary as `t`.
 
 ### Styling
-The look is "Pine": soft off-white ground, deep pine green used for whole sections (bands), one soft cream accent. The accent has one job: "look here / act now". Light is the default theme; dark is near-black green with the same bands and a cream main button.
+The look is "Editorial": cream page, near-black ink, serif headings (Newsreader), Inter for body text. Arabic swaps both fonts to Readex Pro (Newsreader and Inter have no Arabic letters); see `:root[lang="ar"]` in `app/globals.css`. Pictures sit on a warm `panel` box with soft shadows, so the page is calm but not flat. The main button is near-black by day and cream at night.
 
-Token names `sea` and `sun` are kept for now: `sea*` means "band color" (green) and `sun*` means "the accent" (soft cream).
+Colors are CSS variables in `app/globals.css` (light on `:root`, dark on `:root.dark`), mapped in `tailwind.config.ts`: `bg-base`, `bg-panel`, `bg-card`, `text-ink`, `text-ink-soft`, `text-muted`, `border-line`, `bg-cta`/`text-on-cta`, `ok`/`warn` pills, `wa` (WhatsApp green, only inside chat pictures). Use these tokens, not raw colors, so both themes work.
 
-Tailwind with semantic color tokens defined as CSS variables in `app/globals.css` and mapped in `tailwind.config.ts`: `bg-base`, `bg-shade`, `bg-field`, `text-ink`, `text-muted`, `border-line`, `bg-sea`, `text-on-sea`, `text-on-sea-soft`, `bg-sun`, `text-on-sun`, `text-mark`, `text-danger`. Use these tokens, not raw colors, so both themes work. `base` is a background only (`bg-base`); `text-base` is the Tailwind font size. For off-white text on a dark fill use `text-on-ink`.
+Shared classes live in `app/globals.css`: `wrap`, `section-title`, `btn` + `btn-main` / `btn-line` / `btn-sm`, `link`, `arrow`, `visual` (+ `visual-bleed`), `browser`, `tile`, `pill`, `chat`, `msg`.
 
-Shared component classes live in `app/globals.css`: `wrap` (page container), `section-title` (section `<h2>`), `btn` + `btn-cta` / `btn-ghost` / `btn-sun` / `btn-on-sea` (+ `btn-sm`), `tiles` + `tiles-sea` / `tiles-chalk` (tile grid with visible joints), `surface-sea` (cream focus ring on green).
+Rules: round = you can press it (`rounded-full`). Use logical utilities (`ps-`, `pe-`, `ms-`, `me-`, `start-`, `end-`) so Arabic flips by itself.
 
-One font for everything: Readex Pro from `next/font` in `app/layout.tsx` (it has Latin and Arabic letters), exposed as `--font-sans`. No serif, no monospace.
-
-Rules to keep the design clean: round = you can press it (`rounded-full`), square = content (no radius), except the hero arch (the focus ring has no radius of its own); no uppercase tracked labels, no numbered section labels, no hover-lift, no shadows, no gradients. Use logical utilities (`ps-`, `pe-`, `ms-`, `me-`, `start-`, `end-`, `border-s-`) so Arabic flips by itself.
-
-### Contact form
-Form posts to `app/api/contact/route.ts` (a real backend route, not a third-party service). **Works with no config**: without `RESEND_API_KEY` + `CONTACT_TO_EMAIL` it logs the submission to the terminal and returns success, so the form is usable in dev. With those env vars set it sends via Resend. See `.env.example`.
+### Contact
+No form. Contact is WhatsApp first (all WhatsApp buttons use `components/WhatsAppButton.tsx` with the number in `lib/siteConfig.ts`), then email, GitHub and socials. An empty social link shows "Soon".
 
 ## Positioning / copy rules
 
-The site's whole framing is "software engineer, not app developer" — engineering credibility first. When writing copy: professional, direct, plain-spoken; no marketing fluff or buzzwords. The flagship project card leads with engineering **decisions**, then the **result**. Don't invent biographical details — the About section and several project cards are intentional `TODO` placeholders for Amine to fill in himself.
+Software and AI engineer: AI assistants, AI automations, backends. Copy is plain, client-friendly, first person ("I"). Name the result first, put the tech lower down. Only true facts: every number must come from the project repo (tests, eval results). Never claim real-world results the projects do not have. Proof uses real client quotes only.

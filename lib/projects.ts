@@ -1,52 +1,75 @@
 // -----------------------------------------------------------------------------
-// PROJECTS DATA (language-neutral)
-// Each entry here is the non-text part of a project card: tech tags, links, and
-// flags. The card TEXT (name, decisions, result, desc) is translated and lives
-// in `projects.items` in lib/i18n/dictionaries.ts — matched to these entries by
-// index (PROJECTS[0] pairs with projects.items[0], and so on). Keep both lists
-// the same length and order.
-//
-// FRAMING RULE: the flagship leads with the engineering DECISIONS, then the
-// RESULT. Placeholder cards just show a one-line `desc` until you send the
-// real project write-up.
+// LANGUAGE-NEUTRAL PROJECT DATA (slug, tech, links, pictures).
+// The text of each project (name, card text, project page) is translated and
+// lives in lib/i18n/dictionaries.ts under `projects.items`.
+// PROJECTS[i] pairs with projects.items[i] BY INDEX: keep the same order.
 // -----------------------------------------------------------------------------
 
-export type ProjectMeta = {
-  // Tech stack tags, shown as small mono chips.
+// Which small picture shows on the card (see components/ProjectVisual.tsx):
+//   chat     = a WhatsApp chat that plays message by message
+//   booking  = a booking card + a live chat card
+//   browser  = a real screenshot in a browser frame
+//   transfer = a transfer code + the transfer steps
+export type VisualKind = "chat" | "booking" | "browser" | "transfer";
+
+export type Shot = { src: string; width: number; height: number };
+
+export type Project = {
+  slug: string; // the page address: /work/<slug>
   tags: string[];
-  // GitHub link. Use "#" as a harmless placeholder until you have the URL.
-  github: string;
-  // Live demo URL, or null to hide the "Live demo" link.
-  live: string | null;
-  // The flagship gets the expanded Decisions / Result layout.
-  flagship: boolean;
-  // Placeholder cards show a "Placeholder" chip + the one-line `desc`.
-  placeholder: boolean;
+  links: { github?: string; live?: string };
+  visual: VisualKind;
+  // Only for the "browser" visual: the cropped screenshot on the card.
+  cardShot?: Shot;
+  // Screenshots on the project page. Captions are in the dictionary
+  // (page.shots[i] pairs with shots[i]).
+  shots: Shot[];
 };
 
-export const PROJECTS: ProjectMeta[] = [
-  // Flagship — real-time chat (full stack, has a UI + live demo).
+export const PROJECTS: Project[] = [
   {
-    tags: ["FastAPI", "Socket.IO", "PostgreSQL", "Redis", "JWT", "Alembic"],
-    github: "https://github.com/amineaiba/realtime_chat_fastapi",
-    live: "https://realtime-chat-fastapi.onrender.com/docs",
-    flagship: true,
-    placeholder: false,
+    slug: "ecomassistant",
+    tags: ["Python", "Pydantic AI", "Gemini", "gRPC"],
+    links: {}, // team project, the code is private
+    visual: "chat",
+    shots: [{ src: "/images/ecom-agent.webp", width: 1280, height: 680 }],
   },
-  // my-accountant — two-sided marketplace, real freelance work (backend).
   {
+    slug: "my-accountant",
     tags: ["Django", "DRF", "Channels", "PostgreSQL", "Redis"],
-    github: "https://github.com/amineaiba/my-accountant",
-    live: null,
-    flagship: false,
-    placeholder: false,
+    links: { github: "https://github.com/amineaiba/my-accountant" },
+    visual: "booking",
+    shots: [],
   },
-  // foton — cash-agent money transfer, real freelance work (backend).
   {
-    tags: ["Django", "DRF", "PostgreSQL", "JWT"],
-    github: "https://github.com/amineaiba/foton",
-    live: "https://foton.onrender.com",
-    flagship: false,
-    placeholder: false,
+    slug: "quotify",
+    tags: ["FastAPI", "LangGraph", "Gemini", "pgvector", "React"],
+    links: { github: "https://github.com/amineaiba/Quotify" },
+    visual: "browser",
+    cardShot: { src: "/images/quotify-review-crop.webp", width: 660, height: 560 },
+    shots: [
+      { src: "/images/quotify-review.webp", width: 1280, height: 800 },
+      { src: "/images/quotify-inbox.webp", width: 1280, height: 800 },
+      { src: "/images/quotify-catalog.webp", width: 1280, height: 800 },
+    ],
+  },
+  {
+    slug: "foton",
+    tags: ["Django", "DRF", "PostgreSQL", "Twilio"],
+    links: {
+      github: "https://github.com/amineaiba/foton",
+      live: "https://foton.onrender.com",
+    },
+    visual: "transfer",
+    shots: [],
   },
 ];
+
+// The small extra project behind "Show more" (no page of its own).
+export const MORE_PROJECT = {
+  tags: ["FastAPI", "Socket.IO", "PostgreSQL", "Redis"],
+  links: {
+    github: "https://github.com/amineaiba/realtime_chat_fastapi",
+    live: "https://realtime-chat-fastapi.onrender.com/docs",
+  },
+};

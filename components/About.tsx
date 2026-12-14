@@ -1,33 +1,24 @@
 "use client";
 
-import Section from "./Section";
+import { siteConfig } from "@/lib/siteConfig";
 import { useLanguage } from "@/lib/i18n/LanguageProvider";
+import Section from "./Section";
 
-// ABOUT — ONE column of text, about 62 characters wide (easy to read):
-// the heading, then the short note (muted), then the paragraphs.
-//
-// The text comes from `about` in lib/i18n/dictionaries.ts, per language:
-//   - `about.note` is the short note under the heading (first line)
-//   - `about.body` is an array of paragraphs
-// To reword the intro, edit them there.
+// ABOUT — two short paragraphs and one quiet line of tools.
 export default function About() {
   const { t } = useLanguage();
 
   return (
-    <Section id="about">
-      {/* `max-w-[62ch]` = the column is at most 62 characters wide. */}
-      <div className="max-w-[62ch]">
-        <h2 className="section-title">{t.about.heading}</h2>
-        {/* The note is a plain paragraph, not a box. */}
-        <p className="mt-6 text-base text-muted">{t.about.note}</p>
-
-        {/* Paragraphs: `space-y-[18px]` puts 18px between them. */}
-        <div className="mt-5 space-y-[18px]">
-          {t.about.body.map((para, i) => (
-            <p key={i}>{para}</p>
-          ))}
-        </div>
+    <Section id="about" number="05" label={t.about.label} title={t.about.heading}>
+      <div className="mt-8 grid max-w-[62ch] gap-[18px] text-[17px] md:text-[18px]">
+        {t.about.body.map((p) => (
+          <p key={p}>{p}</p>
+        ))}
       </div>
+      <p className="mt-7 max-w-[62ch] border-t border-line pt-[18px] text-[16px] text-muted">
+        <b className="font-medium text-ink">{t.about.toolsLabel}</b>{" "}
+        <span dir="ltr">{siteConfig.tools}</span>
+      </p>
     </Section>
   );
 }

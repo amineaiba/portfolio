@@ -1,38 +1,53 @@
-// Shared section wrapper so every section has the same width and spacing.
-// `tone` picks the background:
-//   "base"  = soft off-white (the normal page background)
-//   "shade" = slightly darker off-white (a quiet break between two sections)
-//   "sea"   = a full deep pine green band with white text
-// Each section writes its own heading inside (use the `section-title` class
-// from app/globals.css so all headings match).
-
-type Tone = "base" | "shade" | "sea";
-
-const TONE_CLASSES: Record<Tone, string> = {
-  base: "",
-  shade: "bg-shade",
-  // `surface-sea` switches the keyboard focus ring to cream on green.
-  sea: "surface-sea bg-sea text-on-sea",
-};
+// Shared section wrapper, so every section has the same width, spacing and
+// heading layout:
+//   - a thin line on top,
+//   - on wide screens, a small label on the start side ("01 Services") and the
+//     content on the other side,
+//   - on phones, the label sits above the content.
+// `number` is the small italic number before the label.
+// `wide` puts `children` under the heading at full width (used by Work, whose
+// cards need the whole page width).
 
 export default function Section({
   id,
-  tone = "base",
-  // Vertical padding of the section. Pass your own padding classes to change
-  // it (this replaces the default, it does not add to it).
-  className = "py-[72px] md:py-[104px]",
+  number,
+  label,
+  title,
+  wide = false,
   children,
 }: {
   id?: string;
-  tone?: Tone;
-  className?: string;
-  children: React.ReactNode;
+  number?: string;
+  label: string;
+  title?: React.ReactNode;
+  wide?: boolean;
+  children?: React.ReactNode;
 }) {
+  // Without a title, the section is labelled by the small label text.
+  const headingId = id ? `${id}-h` : undefined;
+
   return (
-    <section id={id} className={`scroll-mt-20 ${TONE_CLASSES[tone]}`}>
-      <div className={`wrap ${className}`}>
-        {children}
+    <section
+      id={id}
+      aria-labelledby={title ? headingId : undefined}
+      aria-label={title ? undefined : label}
+      className="scroll-mt-20 border-t border-line py-16 md:py-[110px]"
+    >
+      <div className="wrap grid gap-4 md:grid-cols-[200px_minmax(0,1fr)] md:gap-12">
+        <p className="pt-2.5 text-[15px] font-medium text-muted">
+          {number && <i className="me-2.5 font-serif text-[16px]">{number}</i>}
+          {label}
+        </p>
+        <div>
+          {title && (
+            <h2 id={headingId} className="section-title">
+              {title}
+            </h2>
+          )}
+          {!wide && children}
+        </div>
       </div>
+      {wide && <div className="wrap">{children}</div>}
     </section>
   );
 }
