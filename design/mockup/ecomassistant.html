@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EcomAssistant · Amine Aiba</title>
+<meta name="description" content="I build AI agents, automations and backends that do real work for a business. Software and AI engineer in Algiers.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="wa" viewBox="0 0 24 24"><path fill="currentColor" d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.08.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.7.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35zM12.05 21.5h-.01a9.4 9.4 0 0 1-4.8-1.31l-.34-.2-3.57.94.95-3.48-.22-.36a9.43 9.43 0 0 1-1.44-5.02c0-5.21 4.24-9.45 9.45-9.45 2.52 0 4.9.99 6.68 2.77a9.38 9.38 0 0 1 2.76 6.68c0 5.21-4.24 9.45-9.45 9.45zm8.04-17.49A11.3 11.3 0 0 0 12.05.68C5.78.68.68 5.78.68 12.04c0 2 .52 3.96 1.52 5.68L.58 23.6l6.02-1.58a11.35 11.35 0 0 0 5.44 1.39h.01c6.26 0 11.36-5.1 11.37-11.36a11.3 11.3 0 0 0-3.33-8.04z"/></symbol>
+</svg>
+
+<a class="skip" href="#main-content">Skip to content</a>
+
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="brand" href="index.html"><span class="mark" aria-hidden="true">AA</span><b>Amine Aiba</b></a>
+    <nav aria-label="Main">
+      <ul class="nav-links">
+        <li><a href="index.html#services">Services</a></li>
+        <li><a href="index.html#work">Work</a></li>
+        <li><a href="index.html#process">How I work</a></li>
+        <li><a href="index.html#about">About</a></li>
+        <li><a href="index.html#faq">FAQ</a></li>
+      </ul>
+    </nav>
+    <a class="btn btn-line js-wa" href="https://wa.me/213561563164" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#wa"/></svg>WhatsApp</a>
+  </div>
+</header>
+
+<main id="main-content">
+  <section class="cs-hero">
+    <div class="wrap">
+      <a class="link back" href="index.html#work"><span aria-hidden="true">&larr;</span> All work</a>
+      <h1 class="enter">EcomAssistant: an AI agent that confirms orders on WhatsApp.</h1>
+      <p class="sub enter">Online shops in Algeria sell with cash on delivery. Every order needs a quick "yes, send it" from the customer. EcomAssistant asks for that yes on WhatsApp, in the customer's own words.</p>
+      <dl class="facts-row enter">
+        <div><dt>My role</dt><dd>The AI agent</dd></div>
+        <div><dt>Team</dt><dd>Team project</dd></div>
+        <div><dt>Status</dt><dd>In development</dd></div>
+        <div><dt>Stack</dt><dd>Python, Pydantic AI, Gemini</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="wrap">
+    <div class="visual cs-visual">
+      <div class="chat zoom play" aria-label="Example chat: a customer orders shoes in Derja and confirms">
+        <div class="head"><i aria-hidden="true">S</i>Shop assistant<small>WhatsApp</small></div>
+        <p class="msg">nheb Nike wa7da</p>
+        <p class="msg me">Nike Air Max, 12 000 DA. Men ayya wilaya?</p>
+        <p class="msg">Oran, Es Senia, cité 200 logements</p>
+        <p class="msg me">1 × Nike Air Max + livraison 600 DA = 12 600 DA. Nconfirmiw?</p>
+        <p class="msg">ih s7i7</p>
+        <p class="msg sys">✓ Order confirmed</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" aria-labelledby="p-h" style="margin-top:clamp(48px,7vw,96px)">
+    <div class="wrap grid">
+      <p class="label"><i>01</i>The problem</p>
+      <div>
+        <h2 id="p-h">Shops confirm every order by hand.</h2>
+        <div class="prose">
+          <p>Someone has to message or call each customer. Orders that come in the evening wait until morning, and some customers forget they ordered.</p>
+          <p>Customers write the way they talk: Derja in Latin letters ("ih s7i7"), Derja in Arabic letters, French, or a mix. They often ask a question first, like the delivery price to Oran.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" aria-labelledby="b-h">
+    <div class="wrap grid">
+      <p class="label"><i>02</i>What I built</p>
+      <div>
+        <h2 id="b-h">The agent that runs each chat.</h2>
+        <div class="prose"><p>The team built the shop dashboard and the WhatsApp connection. I built the agent: the part that reads each message and decides what to do.</p></div>
+        <ol class="numbered">
+          <li><div><b>It reads the message</b><span>An AI model turns the text into clear fields: yes or no, products, wilaya and commune, a question, or "I want a person".</span></div></li>
+          <li><div><b>Plain code decides the next step</b><span>Not the AI. The chat moves through five steps, from browsing to ordered, and the code picks which shop action to run.</span></div></li>
+          <li><div><b>It writes the reply</b><span>A second AI call answers in the customer's language and letters.</span></div></li>
+          <li><div><b>A person takes over when needed</b><span>If the customer is angry, asks for a person, or the agent fails three times in a row.</span></div></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" aria-labelledby="d-h">
+    <div class="wrap grid">
+      <p class="label"><i>03</i>Decisions</p>
+      <div>
+        <h2 id="d-h">Why it does not make wrong orders.</h2>
+        <ol class="numbered">
+          <li><div><b>The AI reads and writes. The code acts.</b><span>An earlier version let the AI drive the whole chat. It mixed up wilaya and commune, and read a street number as a quantity. Now only plain code can create, confirm or cancel an order.</span></div></li>
+          <li><div><b>A time limit for every message</b><span>8 seconds and at most 3 AI calls. If Gemini is slow, it falls back to a second model. If time runs out, the customer gets "one moment", never a wrong action.</span></div></li>
+          <li><div><b>Safe when messages repeat</b><span>WhatsApp can send the same message twice. One chat runs one message at a time, and each order has one key, so it is never made twice.</span></div></li>
+          <li><div><b>A quick check for simple answers</b><span>A plain "yes" or "no" skips the big AI call. In tests this skipped 15 of 59 calls and made replies faster.</span></div></li>
+          <li><div><b>Tests check what the shop records, not only the words</b><span>Code checks every order the agent made, confirmed or cancelled. A second AI grades how the reply reads.</span></div></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" aria-labelledby="r-h">
+    <div class="wrap grid">
+      <p class="label"><i>04</i>Results</p>
+      <div>
+        <h2 id="r-h">What the tests show.</h2>
+        <dl class="stats">
+          <div><dd>55 / 58</dd><dt>test chats passed (Gemini)</dt></div>
+          <div><dd>0</dd><dt>wrong orders in those runs</dt></div>
+          <div><dd>578</dd><dt>automated tests on the agent</dt></div>
+        </dl>
+        <p class="honest">These are test results with a fake shop and scripted chats in Derja, Arabic and French. The agent is not yet live with real shops.</p>
+        <figure class="shot">
+          <div class="visual bleed"><div class="browser zoom"><div class="bar" aria-hidden="true"><span></span><span></span><span></span></div><img src="img/ecom-agent.webp" alt="Agent settings in the shop dashboard: language mode, tone and message templates" width="1280" height="680" loading="lazy"></div></div>
+          <figcaption>The shop owner sets the agent's language and tone in the dashboard (built by the team).</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" aria-labelledby="c-h">
+    <div class="wrap grid">
+      <p class="label"><i>05</i>Next</p>
+      <div>
+        <h2 id="c-h">Want an agent like this for your shop?</h2>
+        <div class="contact-main">
+          <a class="btn btn-main js-wa" href="https://wa.me/213561563164" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#wa"/></svg>Message me on WhatsApp</a>
+          <a class="btn btn-line" href="index.html#work">See other work <span class="arrow" aria-hidden="true">&rarr;</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+
+<footer>
+  <div class="wrap">
+    <div><b>Amine Aiba</b>Software and AI engineer, Algiers</div>
+    <div>© 2026 Amine Aiba</div>
+  </div>
+</footer>
+
+<a class="wa-float js-wa" id="wa-float" href="https://wa.me/213561563164" target="_blank" rel="noopener" aria-label="Message me on WhatsApp" tabindex="-1"><svg aria-hidden="true"><use href="#wa"/></svg></a>
+
+<script src="site.js"></script>
+</body>
+</html>
