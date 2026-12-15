@@ -34,7 +34,7 @@ export default function Section({
       id={id}
       aria-labelledby={title ? headingId : undefined}
       aria-label={title ? undefined : label}
-      className={`scroll-mt-20 border-t border-line py-16 md:py-[110px] ${className}`}
+      className={`scroll-mt-20 border-t border-line py-14 md:py-[84px] ${className}`}
     >
       <div className="wrap grid gap-4 md:grid-cols-[200px_minmax(0,1fr)] md:gap-12">
         <p className="pt-2.5 text-[15px] font-medium text-muted">

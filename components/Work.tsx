@@ -15,7 +15,7 @@ export default function Work() {
   const { t } = useLanguage();
 
   return (
-    <Section id="work" number="02" label={t.work.label} title={t.work.heading} wide>
+    <Section id="work" label={t.work.label} title={t.work.heading} wide>
       <div className="mt-12 grid gap-16 md:mt-14 md:gap-24">
         {PROJECTS.map((project, i) => {
           const text = t.projects.items[i];

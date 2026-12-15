@@ -25,7 +25,7 @@ const en = {
   },
   hero: {
     title: "I build AI apps and software that do real work for your business.",
-    sub: "AI assistants that answer your clients, automations that save you hours, and apps built around how you work. I'm Amine, a software and AI engineer in Algiers.",
+    sub: "AI assistants that answer your clients, automations that save you hours, and apps built around how you work. I'm Amine, a software and AI engineer.",
     ctaPrimary: "Message me on WhatsApp",
     ctaSecondary: "See the work",
     photoAlt: "Portrait of Amine Aiba",
@@ -288,9 +288,9 @@ const en = {
   },
   about: {
     label: "About",
-    heading: "Hi, I'm Amine.",
+    heading: "Why work with me.",
     body: [
-      "I'm a software and AI engineer, and a 4th-year software engineering student at USTHB in Algiers. I build AI agents and the backends they run on.",
+      "I build AI agents and the software around them: the server, the database and the screens your team uses.",
       "I care about things that work every day, not only in a demo. My agents check their work, ask a person when they are not sure, and are tested before they reach your clients. If there is a simpler way to solve your problem, I will tell you.",
     ],
     toolsLabel: "Tools I use",
@@ -316,7 +316,6 @@ const en = {
     available: "Available for new projects",
     whatsappLabel: "WhatsApp",
     emailLabel: "Email",
-    soon: "Soon",
     // The first message typed for the visitor when WhatsApp opens.
     whatsappMessage: "Hi Amine, I saw your website. I have a project I'd like to talk about.",
   },
@@ -348,7 +347,7 @@ const fr: Dictionary = {
   },
   hero: {
     title: "Je crée des applications IA et des logiciels qui font un vrai travail pour votre entreprise.",
-    sub: "Des assistants IA qui répondent à vos clients, des automatisations qui vous font gagner des heures, et des applications pensées pour votre façon de travailler. Je suis Amine, ingénieur logiciel et IA à Alger.",
+    sub: "Des assistants IA qui répondent à vos clients, des automatisations qui vous font gagner des heures, et des applications pensées pour votre façon de travailler. Je suis Amine, ingénieur logiciel et IA.",
     ctaPrimary: "Écrivez-moi sur WhatsApp",
     ctaSecondary: "Voir les projets",
     photoAlt: "Portrait d'Amine Aiba",
@@ -609,9 +608,9 @@ const fr: Dictionary = {
   },
   about: {
     label: "À propos",
-    heading: "Bonjour, je suis Amine.",
+    heading: "Pourquoi travailler avec moi.",
     body: [
-      "Je suis ingénieur logiciel et IA, et étudiant en 4e année de génie logiciel à l'USTHB, à Alger. Je crée des agents IA et les backends sur lesquels ils tournent.",
+      "Je crée des agents IA et le logiciel autour : le serveur, la base de données et les écrans que votre équipe utilise.",
       "Je tiens à ce que les choses marchent tous les jours, pas seulement en démo. Mes agents vérifient leur travail, demandent à une personne quand ils ne sont pas sûrs, et sont testés avant d'arriver à vos clients. S'il existe une façon plus simple de résoudre votre problème, je vous le dirai.",
     ],
     toolsLabel: "Mes outils",
@@ -637,7 +636,6 @@ const fr: Dictionary = {
     available: "Disponible pour de nouveaux projets",
     whatsappLabel: "WhatsApp",
     emailLabel: "E-mail",
-    soon: "Bientôt",
     whatsappMessage: "Bonjour Amine, j'ai vu votre site. J'ai un projet dont j'aimerais vous parler.",
   },
   footer: {
@@ -665,7 +663,7 @@ const ar: Dictionary = {
   },
   hero: {
     title: "أبني تطبيقات ذكاء اصطناعي وبرمجيات تقوم بعمل حقيقي لمشروعك.",
-    sub: "مساعدون بالذكاء الاصطناعي يردّون على عملائك، وأتمتة توفّر عليك ساعات، وتطبيقات مبنية على طريقة عملك. أنا أمين، مهندس برمجيات وذكاء اصطناعي في الجزائر العاصمة.",
+    sub: "مساعدون بالذكاء الاصطناعي يردّون على عملائك، وأتمتة توفّر عليك ساعات، وتطبيقات مبنية على طريقة عملك. أنا أمين، مهندس برمجيات وذكاء اصطناعي.",
     ctaPrimary: "راسلني على WhatsApp",
     ctaSecondary: "شاهد الأعمال",
     photoAlt: "صورة شخصية: Amine Aiba",
@@ -926,9 +924,9 @@ const ar: Dictionary = {
   },
   about: {
     label: "عنّي",
-    heading: "مرحبًا، أنا أمين.",
+    heading: "لماذا تعمل معي؟",
     body: [
-      "أنا مهندس برمجيات وذكاء اصطناعي، وطالب في السنة الرابعة هندسة برمجيات في USTHB بالجزائر العاصمة. أبني وكلاء الذكاء الاصطناعي والأنظمة الخلفية التي تعمل عليها.",
+      "أبني وكلاء الذكاء الاصطناعي والبرمجيات المحيطة بهم: الخادم وقاعدة البيانات والواجهات التي يستخدمها فريقك.",
       "يهمني أن تعمل الأشياء كل يوم، لا في العرض التجريبي فقط. وكلائي يراجعون عملهم، ويسألون شخصًا عندما لا يكونون متأكدين، ويُختبرون قبل أن يصلوا إلى عملائك. وإذا كانت هناك طريقة أبسط لحل مشكلتك، سأخبرك بها.",
     ],
     toolsLabel: "الأدوات التي أستعملها",
@@ -954,7 +952,6 @@ const ar: Dictionary = {
     available: "متاح لمشاريع جديدة",
     whatsappLabel: "WhatsApp",
     emailLabel: "البريد الإلكتروني",
-    soon: "قريبًا",
     whatsappMessage: "مرحبًا أمين، رأيت موقعك. لديّ مشروع أودّ التحدث معك عنه.",
   },
   footer: {

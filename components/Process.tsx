@@ -9,7 +9,7 @@ export default function Process() {
   const { t } = useLanguage();
 
   return (
-    <Section id="process" number="03" label={t.process.label} title={t.process.heading} className="bg-panel" wide>
+    <Section id="process" label={t.process.label} title={t.process.heading} className="bg-panel" wide>
       <ol className="relative mt-10 grid gap-8 md:mt-14 lg:grid-cols-4 lg:gap-8">
         {/* the line: vertical on phones, horizontal on wide screens */}
         <span aria-hidden className="absolute bottom-6 start-[21px] top-6 w-px lg:hidden" style={{ background: "var(--ink)" }} />

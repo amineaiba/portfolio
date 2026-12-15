@@ -242,6 +242,8 @@
     box-shadow: var(--shadow);
   }
   .svc-dim { opacity: 0.68; }
+  .proof { background: var(--ink); color: var(--base); }
+  .proof-dim { opacity: 0.68; }
   .svc-btn { background: var(--base); color: var(--ink); }
   .svc-btn:hover { background: var(--panel); }
 

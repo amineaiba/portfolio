@@ -6,8 +6,7 @@ import Section from "./Section";
 import WhatsAppButton, { WhatsAppIcon } from "./WhatsAppButton";
 
 // CONTACT — WhatsApp first (the big button), an "Available" line, then a
-// simple list: WhatsApp, email, GitHub and socials. An empty social link in
-// lib/siteConfig.ts shows "Soon".
+// short list: WhatsApp, email, GitHub. Socials live in the footer.
 export default function Contact() {
   const { t } = useLanguage();
   const { links } = siteConfig;
@@ -16,13 +15,10 @@ export default function Contact() {
   const rows = [
     { label: t.contact.emailLabel, text: siteConfig.email, href: `mailto:${siteConfig.email}` },
     { label: "GitHub", text: "github.com/amineaiba", href: links.github },
-    { label: "Instagram", text: "@amine__aiba", href: links.instagram },
-    { label: "Discord", text: links.discord, href: "" },
-    { label: "Telegram", text: links.telegram, href: links.telegram },
   ];
 
   return (
-    <Section id="contact" number="07" label={t.contact.label} title={t.contact.heading}>
+    <Section id="contact" label={t.contact.label} title={t.contact.heading}>
       <p className="mt-4 max-w-[56ch] text-[18px] text-muted">{t.contact.sub}</p>
 
       <div className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-4">
@@ -44,9 +40,7 @@ export default function Contact() {
         </Row>
         {rows.map((row) => (
           <Row key={row.label} label={row.label}>
-            {!row.text ? (
-              <span className="inline-flex min-h-[44px] items-center text-[15px] text-muted">{t.contact.soon}</span>
-            ) : row.href ? (
+            {row.href ? (
               <a
                 className="link"
                 href={row.href}

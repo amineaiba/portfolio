@@ -9,7 +9,7 @@ export default function Faq() {
   const { t } = useLanguage();
 
   return (
-    <Section id="faq" number="06" label={t.faq.label} title={t.faq.heading}>
+    <Section id="faq" label={t.faq.label} title={t.faq.heading}>
       <div className="mt-10 max-w-[760px] border-t border-ink">
         {t.faq.items.map((item) => (
           <details key={item.q} className="group border-b border-line">
