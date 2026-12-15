@@ -50,9 +50,13 @@ export default function Services() {
   const [open, setOpen] = useState(0); // phone: open row, -1 = none
   const [shown, setShown] = useState(0); // wide screens: row in the panel
 
+  // On wide screens the panel never closes, so a second click must not mark
+  // the row as closed. On a phone the second click closes the drawer.
+  const isWide = () => window.matchMedia("(min-width: 1024px)").matches;
+
   const pick = (i: number) => {
     setShown(i);
-    setOpen((o) => (o === i ? -1 : i));
+    setOpen((o) => (o === i && !isWide() ? -1 : i));
   };
 
   return (
@@ -66,7 +70,7 @@ export default function Services() {
                 aria-expanded={open === i}
                 aria-controls={`svc-${i}`}
                 onClick={() => pick(i)}
-                onPointerEnter={(e) => e.pointerType === "mouse" && (setShown(i), setOpen(i))}
+                onPointerEnter={(e) => e.pointerType === "mouse" && isWide() && pick(i)}
                 className={`svc-row ${shown === i ? "is-on" : ""}`}
               >
                 <span className="svc-title">{item.title}</span>

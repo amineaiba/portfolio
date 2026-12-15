@@ -83,7 +83,7 @@ export default function ProjectPage({ index }: { index: number }) {
           <dl className="mt-7 grid gap-6 sm:grid-cols-3">
             {page.stats.map((s) => (
               <div key={s.label} className="border-t border-ink pt-3.5">
-                <dd className="m-0 font-serif text-[40px] leading-none md:text-[52px]" dir="ltr">
+                <dd className="m-0 font-serif text-[40px] leading-none md:text-[52px] rtl:text-right" dir="ltr">
                   {s.value}
                 </dd>
                 <dt className="mt-2 text-[15px] text-muted">{s.label}</dt>
