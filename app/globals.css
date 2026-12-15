@@ -193,22 +193,37 @@
   .msg-me { @apply justify-self-end; background: var(--bubble); }
   .msg-sys { @apply justify-self-center bg-transparent p-0.5 text-[12.5px] font-semibold; color: var(--wa); }
 
-  /* Service card: a raised card with a small scene of the work on top. */
-  .service {
-    @apply flex flex-col overflow-hidden rounded-[14px] border border-line bg-card;
-    box-shadow: var(--shadow);
+  /* Services: big type rows + a dark panel (it turns light in dark mode). */
+  .svc-row {
+    @apply flex w-full items-center justify-between gap-4 py-5 text-start md:py-7;
+    color: var(--muted);
+    transition: color 0.3s var(--ease);
+  }
+  .svc-row:hover, .svc-row.is-on, .svc-row[aria-expanded="true"] { color: var(--ink); }
+  .svc-title {
+    @apply font-serif text-[30px] leading-[1.1] md:text-[42px] lg:text-[46px];
     transition: transform 0.4s var(--ease);
   }
-  .service:hover { transform: translateY(-3px); }
-  .service-scene {
-    @apply flex items-center justify-center bg-panel px-5 py-7;
-    background-image: radial-gradient(var(--line) 1px, transparent 1px);
-    background-size: 16px 16px;
+  @media (min-width: 1024px) {
+    .svc-row.is-on .svc-title { transform: translateX(14px); }
+    :root[dir="rtl"] .svc-row.is-on .svc-title { transform: translateX(-14px); }
   }
-
-  /* Apps scene: outlined shapes, like a quick sketch. */
-  .sketch { @apply border-[1.5px] bg-card; border-color: var(--ink-soft); }
-  .sketch-fill { @apply block bg-line; }
+  .svc-plus { @apply text-[28px] font-light leading-none; transition: transform 0.3s var(--ease); }
+  .svc-drawer {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 0.45s var(--ease);
+  }
+  .svc-drawer.is-open { grid-template-rows: 1fr; }
+  .svc-panel {
+    @apply rounded-[18px] p-7 md:p-10;
+    background: var(--ink);
+    color: var(--base);
+    box-shadow: var(--shadow);
+  }
+  .svc-dim { opacity: 0.68; }
+  .svc-btn { background: var(--base); color: var(--ink); }
+  .svc-btn:hover { background: var(--panel); }
 
   /* How I work: numbered dots joined by one line. */
   .step-dot {
@@ -231,10 +246,6 @@
 .play.on .msg:nth-child(5) { animation-delay: 1.8s; }
 .play.on .msg:nth-child(6) { animation-delay: 2.4s; }
 .play.on .msg:nth-child(7) { animation-delay: 3s; }
-.play .hello-word { opacity: 0; }
-.play.on .hello-word { opacity: 1; animation: fade 0.9s var(--ease) both; }
-.play.on .hello-word:nth-child(2) { animation-delay: 0.5s; }
-.play.on .hello-word:nth-child(3) { animation-delay: 1s; }
 
 /* Typing dots. */
 .dots i {
@@ -252,5 +263,5 @@ summary::-webkit-details-marker { display: none; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition: none !important; animation: none !important; }
-  .play .msg, .play .hello-word { opacity: 1; }
+  .play .msg { opacity: 1; }
 }

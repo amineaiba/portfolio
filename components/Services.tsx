@@ -1,119 +1,97 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useState } from "react";
 import { useLanguage } from "@/lib/i18n/LanguageProvider";
 import Section from "./Section";
+import WhatsAppButton, { WhatsAppIcon } from "./WhatsAppButton";
 
-// SERVICES — the main offer as one wide card, the other two below it.
-// The scenes are drawn on purpose (type, bars, outlines), not app
-// screenshots, so they don't repeat the pictures in Work.
+// SERVICES — a big typographic list. Pick a service to see who it is for and
+// what you get.
+//   - Wide screens: the list on one side, a dark panel on the other. Hover or
+//     click a row to change the panel.
+//   - Phones: the panel opens under the row you tap (an accordion).
 
-// AI assistants: "hello" in the three languages my assistants speak.
-// They fade in one by one the first time the card is on screen.
-function HelloScene() {
-  const ref = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    const io = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          el.classList.add("on");
-          io.disconnect();
-        }
-      },
-      { threshold: 0.5 }
-    );
-    io.observe(el);
-    return () => io.disconnect();
-  }, []);
+type Item = { title: string; text: string; for: string; gets: string[] };
 
-  return (
-    <div ref={ref} aria-hidden className="hello play grid w-full gap-1 font-serif leading-[1.05]">
-      <span className="hello-word justify-self-start text-[44px] md:text-[56px]" dir="ltr">Salam</span>
-      <span className="hello-word justify-self-center text-[34px] italic text-ink-soft md:text-[44px]" dir="ltr">Bonjour</span>
-      <span className="hello-word justify-self-end text-[42px] md:text-[54px]" style={{ fontFamily: "var(--font-arabic)" }} dir="rtl">مرحبا</span>
-    </div>
-  );
-}
-
-// AI automations: one inbox sorted into three piles.
-function SortScene() {
+function Panel({ item }: { item: Item }) {
   const { t } = useLanguage();
-  const piles = [21, 9, 7];
   return (
-    <div aria-hidden className="grid w-full max-w-[300px] gap-3">
-      <p className="flex items-baseline gap-2">
-        <span className="font-serif text-[34px] leading-none">37</span>
-        <span className="text-[14px] text-muted">{t.services.inbox}</span>
-      </p>
-      {piles.map((n, i) => (
-        <div key={i} className="grid grid-cols-[96px_1fr_24px] items-center gap-3 text-[13px]">
-          <span className="text-ink-soft">{t.services.sorted[i]}</span>
-          <span className="h-2 rounded-full bg-line">
-            <span className="block h-full rounded-full bg-ink" style={{ width: `${(n / 21) * 100}%` }} />
-          </span>
-          <span className="text-end tabular-nums text-muted">{n}</span>
-        </div>
-      ))}
+    <div className="svc-panel">
+      <p className="svc-dim text-[13px] font-medium">{t.services.forLabel}</p>
+      <p className="mt-1.5 font-serif text-[22px] leading-[1.3] md:text-[26px]">{item.for}</p>
+      <p className="svc-dim mt-4 text-[16px]">{item.text}</p>
+
+      <p className="svc-dim mt-7 text-[13px] font-medium">{t.services.getsLabel}</p>
+      <ul className="mt-2 grid gap-2.5">
+        {item.gets.map((g) => (
+          <li key={g} className="flex items-start gap-3 text-[16px]">
+            <svg viewBox="0 0 16 16" aria-hidden className="mt-[5px] h-3.5 w-3.5 shrink-0" fill="none" stroke="currentColor" strokeWidth="2">
+              <path d="M2.5 8.5l3.5 3.5 7.5-8" />
+            </svg>
+            {g}
+          </li>
+        ))}
+      </ul>
+
+      <WhatsAppButton
+        message={t.services.askMessage + item.title}
+        className="btn svc-btn mt-8"
+      >
+        <WhatsAppIcon className="h-[18px] w-[18px]" />
+        {t.services.ask}
+      </WhatsAppButton>
     </div>
   );
 }
-
-// Apps: the outline of a phone next to a browser window.
-function AppScene() {
-  return (
-    <div aria-hidden dir="ltr" className="flex items-end gap-3">
-      <div className="sketch h-[112px] w-[190px] rounded-lg">
-        <div className="flex gap-1 border-b border-[var(--ink-soft)] px-2 py-1.5">
-          <i className="h-1.5 w-1.5 rounded-full border border-[var(--ink-soft)]" />
-          <i className="h-1.5 w-1.5 rounded-full border border-[var(--ink-soft)]" />
-        </div>
-        <div className="grid grid-cols-[40px_1fr] gap-2 p-2">
-          <span className="sketch-fill h-[66px] rounded" />
-          <span className="grid content-start gap-1.5">
-            <span className="sketch-fill h-2 w-3/4 rounded" />
-            <span className="sketch-fill h-2 rounded" />
-            <span className="sketch-fill h-2 w-1/2 rounded" />
-          </span>
-        </div>
-      </div>
-      <div className="sketch grid h-[124px] w-[64px] content-start gap-1.5 rounded-[12px] p-2">
-        <span className="sketch-fill h-2 w-2/3 rounded" />
-        <span className="sketch-fill h-8 rounded" />
-        <span className="sketch-fill h-8 rounded" />
-        <span className="mt-1 h-3 rounded-full bg-ink" />
-      </div>
-    </div>
-  );
-}
-
-const SCENES = [HelloScene, SortScene, AppScene];
 
 export default function Services() {
   const { t } = useLanguage();
+  const items = t.services.items as Item[];
+  const [open, setOpen] = useState(0); // phone: open row, -1 = none
+  const [shown, setShown] = useState(0); // wide screens: row in the panel
+
+  const pick = (i: number) => {
+    setShown(i);
+    setOpen((o) => (o === i ? -1 : i));
+  };
 
   return (
     <Section id="services" number="01" label={t.services.label} title={t.services.heading} wide>
-      <ul className="mt-10 grid gap-4 md:mt-12 md:grid-cols-2 md:gap-5">
-        {t.services.items.map((item, i) => {
-          const Scene = SCENES[i];
-          const main = i === 0;
-          return (
-            <li key={item.title} className={`service ${main ? "md:col-span-2 lg:flex-row" : ""}`}>
-              <div className={`service-scene ${main ? "lg:order-2 lg:w-[52%] lg:px-12" : "min-h-[190px]"}`}>
-                <Scene />
-              </div>
-              <div className={main ? "p-6 md:p-8 lg:flex lg:flex-1 lg:flex-col lg:justify-center lg:p-12" : "p-5 md:p-6"}>
-                <h3 className={main ? "text-[28px] leading-[1.15] md:text-[36px]" : "text-[22px] leading-[1.25]"}>
-                  {item.title}
-                </h3>
-                <p className={`mt-3 text-muted ${main ? "max-w-[44ch] md:text-[18px]" : ""}`}>{item.text}</p>
+      <div className="mt-10 grid items-start gap-10 md:mt-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-14">
+        <ul className="border-t border-ink">
+          {items.map((item, i) => (
+            <li key={item.title} className="border-b border-line">
+              <button
+                type="button"
+                aria-expanded={open === i}
+                aria-controls={`svc-${i}`}
+                onClick={() => pick(i)}
+                onPointerEnter={(e) => e.pointerType === "mouse" && (setShown(i), setOpen(i))}
+                className={`svc-row ${shown === i ? "is-on" : ""}`}
+              >
+                <span className="svc-title">{item.title}</span>
+                <span aria-hidden className={`svc-plus lg:hidden ${open === i ? "rotate-45" : ""}`}>+</span>
+              </button>
+
+              {/* phone: the panel opens under the row */}
+              <div id={`svc-${i}`} className={`svc-drawer lg:hidden ${open === i ? "is-open" : ""}`}>
+                <div className="overflow-hidden">
+                  <div className="pb-5">
+                    <Panel item={item} />
+                  </div>
+                </div>
               </div>
             </li>
-          );
-        })}
-      </ul>
+          ))}
+        </ul>
+
+        {/* wide screens: one panel, beside the list */}
+        <div className="sticky top-24 hidden lg:block" aria-live="polite">
+          <div key={shown} className="fade-in">
+            <Panel item={items[shown]} />
+          </div>
+        </div>
+      </div>
     </Section>
   );
 }

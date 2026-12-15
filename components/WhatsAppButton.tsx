@@ -37,10 +37,12 @@ type Props = {
   // Screen-reader name. Only needed when the button shows no text
   // (the round floating button).
   ariaLabel?: string;
+  // First message to type in the chat. Default: the general contact message.
+  message?: string;
   children: React.ReactNode;
 };
 
-export default function WhatsAppButton({ className, ariaLabel, children }: Props) {
+export default function WhatsAppButton({ className, ariaLabel, message, children }: Props) {
   const { t } = useLanguage();
 
   // No number: behave like a normal "go to the contact section" link.
@@ -56,7 +58,7 @@ export default function WhatsAppButton({ className, ariaLabel, children }: Props
   // message. encodeURIComponent makes spaces, accents and Arabic letters safe
   // to put in a URL.
   const href = `https://wa.me/${siteConfig.whatsapp}?text=${encodeURIComponent(
-    t.contact.whatsappMessage
+    message ?? t.contact.whatsappMessage
   )}`;
 
   return (
