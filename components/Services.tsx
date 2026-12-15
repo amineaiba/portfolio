@@ -57,7 +57,7 @@ export default function Services() {
 
   return (
     <Section id="services" number="01" label={t.services.label} title={t.services.heading} wide>
-      <div className="mt-10 grid items-start gap-10 md:mt-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-14">
+      <div className="mt-10 grid items-start gap-10 md:mt-14 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:gap-14">
         <ul className="border-t border-ink">
           {items.map((item, i) => (
             <li key={item.title} className="border-b border-line">
@@ -71,10 +71,16 @@ export default function Services() {
               >
                 <span className="svc-title">{item.title}</span>
                 <span aria-hidden className={`svc-plus lg:hidden ${open === i ? "rotate-45" : ""}`}>+</span>
+                <span aria-hidden className="svc-arrow hidden lg:block">→</span>
               </button>
 
               {/* phone: the panel opens under the row */}
-              <div id={`svc-${i}`} className={`svc-drawer lg:hidden ${open === i ? "is-open" : ""}`}>
+              {/* inert: a closed panel can't take keyboard focus (React 18 wants "") */}
+              <div
+                id={`svc-${i}`}
+                className={`svc-drawer lg:hidden ${open === i ? "is-open" : ""}`}
+                {...(open === i ? {} : ({ inert: "" } as object))}
+              >
                 <div className="overflow-hidden">
                   <div className="pb-5">
                     <Panel item={item} />
@@ -85,11 +91,14 @@ export default function Services() {
           ))}
         </ul>
 
-        {/* wide screens: one panel, beside the list */}
-        <div className="sticky top-24 hidden lg:block" aria-live="polite">
-          <div key={shown} className="fade-in">
-            <Panel item={items[shown]} />
-          </div>
+        {/* wide screens: all panels in one grid cell, so the box keeps the
+            height of the tallest and the page never jumps. Only one shows. */}
+        <div className="hidden lg:grid">
+          {items.map((item, i) => (
+            <div key={item.title} className={`svc-slot ${shown === i ? "is-on" : ""}`} aria-hidden={shown !== i}>
+              <Panel item={item} />
+            </div>
+          ))}
         </div>
       </div>
     </Section>

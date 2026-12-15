@@ -201,7 +201,7 @@
   }
   .svc-row:hover, .svc-row.is-on, .svc-row[aria-expanded="true"] { color: var(--ink); }
   .svc-title {
-    @apply font-serif text-[30px] leading-[1.1] md:text-[42px] lg:text-[46px];
+    @apply font-serif text-[30px] leading-[1.1] md:text-[42px] lg:text-[40px] xl:text-[42px];
     transition: transform 0.4s var(--ease);
   }
   @media (min-width: 1024px) {
@@ -209,6 +209,26 @@
     :root[dir="rtl"] .svc-row.is-on .svc-title { transform: translateX(-14px); }
   }
   .svc-plus { @apply text-[28px] font-light leading-none; transition: transform 0.3s var(--ease); }
+  /* Wide screens: an arrow shows the row is linked to the panel. */
+  .svc-arrow {
+    @apply text-[26px] leading-none;
+    opacity: 0;
+    transform: translateX(-10px);
+    transition: opacity 0.3s var(--ease), transform 0.3s var(--ease);
+  }
+  .svc-row:hover .svc-arrow { opacity: 0.4; transform: none; }
+  .svc-row.is-on .svc-arrow { opacity: 1; transform: none; }
+  :root[dir="rtl"] .svc-arrow { transform: scaleX(-1) translateX(-10px); }
+  :root[dir="rtl"] .svc-row:hover .svc-arrow,
+  :root[dir="rtl"] .svc-row.is-on .svc-arrow { transform: scaleX(-1); }
+  .svc-slot {
+    grid-area: 1 / 1;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.35s var(--ease), visibility 0s 0.35s;
+  }
+  .svc-slot.is-on { opacity: 1; visibility: visible; transition: opacity 0.45s var(--ease); }
+  .svc-slot .svc-panel { height: 100%; }
   .svc-drawer {
     display: grid;
     grid-template-rows: 0fr;
@@ -216,7 +236,7 @@
   }
   .svc-drawer.is-open { grid-template-rows: 1fr; }
   .svc-panel {
-    @apply rounded-[18px] p-7 md:p-10;
+    @apply rounded-[18px] p-7 md:p-9;
     background: var(--ink);
     color: var(--base);
     box-shadow: var(--shadow);
