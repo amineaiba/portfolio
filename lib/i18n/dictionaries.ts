@@ -24,8 +24,8 @@ const en = {
     whatsapp: "WhatsApp",
   },
   hero: {
-    title: "I build AI agents and backends that do real work for your business.",
-    sub: "AI assistants that answer your clients, automations that save you hours, and the solid server behind them. I'm Amine, a software and AI engineer in Algiers.",
+    title: "I build AI apps and software that do real work for your business.",
+    sub: "AI assistants that answer your clients, automations that save you hours, and apps built around how you work. I'm Amine, a software and AI engineer in Algiers.",
     ctaPrimary: "Message me on WhatsApp",
     ctaSecondary: "See the work",
     photoAlt: "Portrait of Amine Aiba",
@@ -347,8 +347,8 @@ const fr: Dictionary = {
     whatsapp: "WhatsApp",
   },
   hero: {
-    title: "Je crée des agents IA et des backends qui font un vrai travail pour votre entreprise.",
-    sub: "Des assistants IA qui répondent à vos clients, des automatisations qui vous font gagner des heures, et le serveur solide derrière. Je suis Amine, ingénieur logiciel et IA à Alger.",
+    title: "Je crée des applications IA et des logiciels qui font un vrai travail pour votre entreprise.",
+    sub: "Des assistants IA qui répondent à vos clients, des automatisations qui vous font gagner des heures, et des applications pensées pour votre façon de travailler. Je suis Amine, ingénieur logiciel et IA à Alger.",
     ctaPrimary: "Écrivez-moi sur WhatsApp",
     ctaSecondary: "Voir les projets",
     photoAlt: "Portrait d'Amine Aiba",
@@ -664,8 +664,8 @@ const ar: Dictionary = {
     whatsapp: "WhatsApp",
   },
   hero: {
-    title: "أبني وكلاء ذكاء اصطناعي وأنظمة خلفية تقوم بعمل حقيقي لمشروعك.",
-    sub: "مساعدون بالذكاء الاصطناعي يردّون على عملائك، وأتمتة توفّر عليك ساعات، وخادم متين يدعم كل ذلك. أنا أمين، مهندس برمجيات وذكاء اصطناعي في الجزائر العاصمة.",
+    title: "أبني تطبيقات ذكاء اصطناعي وبرمجيات تقوم بعمل حقيقي لمشروعك.",
+    sub: "مساعدون بالذكاء الاصطناعي يردّون على عملائك، وأتمتة توفّر عليك ساعات، وتطبيقات مبنية على طريقة عملك. أنا أمين، مهندس برمجيات وذكاء اصطناعي في الجزائر العاصمة.",
     ctaPrimary: "راسلني على WhatsApp",
     ctaSecondary: "شاهد الأعمال",
     photoAlt: "صورة شخصية: Amine Aiba",

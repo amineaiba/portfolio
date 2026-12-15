@@ -44,7 +44,7 @@ export const siteConfig = {
   seo: {
     title: "Amine Aiba · Software and AI engineer",
     description:
-      "I build AI agents, automations and backends that do real work for a business. Software and AI engineer in Algiers.",
+      "I build AI apps, automations and software that do real work for a business. Software and AI engineer in Algiers.",
   },
 
   // Nav items: `key` picks the label from the translations (t.nav[key]),
