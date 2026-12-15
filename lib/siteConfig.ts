@@ -27,8 +27,10 @@ export const siteConfig = {
   links: {
     github: "https://github.com/amineaiba",
     instagram: "https://www.instagram.com/amine__aiba/",
-    // Discord has no public link by username, so the name is shown as text.
     discord: "amine__ab",
+    // Discord links need the numeric user ID, not the name. Empty = the name
+    // shows as plain text. TODO Amine: add your ID.
+    discordId: "",
     telegram: "", // TODO Amine: add your Telegram link
   },
 
