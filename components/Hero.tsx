@@ -11,7 +11,7 @@ export default function Hero() {
   const { t } = useLanguage();
 
   return (
-    <section id="top" className="pb-16 pt-12 md:pb-28 md:pt-20">
+    <section id="top" className="pb-14 pt-12 md:pb-20 md:pt-20">
       <div className="wrap grid items-center gap-10 md:grid-cols-[minmax(0,1fr)_300px] md:gap-[clamp(48px,7vw,112px)]">
         <div>
           <h1 className="fade-in mb-6 max-w-[16ch] text-[38px] leading-[1.06] tracking-[-0.025em] sm:text-[48px] lg:text-[62px]">
@@ -26,7 +26,7 @@ export default function Hero() {
               {t.hero.ctaPrimary}
             </WhatsAppButton>
             <a href="#work" className="btn btn-line max-sm:w-full">
-              {t.hero.ctaSecondary} <span className="arrow" aria-hidden="true">&rarr;</span>
+              {t.hero.ctaSecondary}
             </a>
           </div>
         </div>

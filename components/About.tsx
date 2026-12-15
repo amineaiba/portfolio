@@ -9,7 +9,7 @@ export default function About() {
   const { t } = useLanguage();
 
   return (
-    <Section id="about" number="05" label={t.about.label} title={t.about.heading}>
+    <Section id="about" label={t.about.label} title={t.about.heading}>
       <div className="mt-8 grid items-start gap-10 lg:grid-cols-[minmax(0,1fr)_320px] lg:gap-14">
         <div className="grid max-w-[60ch] gap-[18px] text-[17px] md:text-[18px]">
           {t.about.body.map((p) => (
