@@ -44,10 +44,12 @@ const en = {
         text: "Repeated work done by AI: reading messages, sorting requests, filling sheets. You save hours and stay in control.",
       },
       {
-        title: "Backends and APIs",
-        text: "The server, database and API behind your app. Built to stay correct when many people use it at the same time.",
+        title: "Apps for your business",
+        text: "A web or mobile app made for how you work: the screens, the server and the database. AI tools make me faster, so you get it sooner.",
       },
     ],
+    sorted: ["Orders", "Quotes", "Questions"],
+    inbox: "messages today",
   },
   work: {
     label: "Work",
@@ -357,10 +359,12 @@ const fr: Dictionary = {
         text: "Les tâches répétitives faites par l'IA : lire les messages, trier les demandes, remplir des tableaux. Vous gagnez des heures et gardez le contrôle.",
       },
       {
-        title: "Backends et API",
-        text: "Le serveur, la base de données et l'API derrière votre application. Conçus pour rester justes quand beaucoup de gens l'utilisent en même temps.",
+        title: "Applications pour votre activité",
+        text: "Une application web ou mobile faite pour votre façon de travailler : les écrans, le serveur et la base de données. Les outils IA me rendent plus rapide, vous l'avez plus tôt.",
       },
     ],
+    sorted: ["Commandes", "Devis", "Questions"],
+    inbox: "messages aujourd'hui",
   },
   work: {
     label: "Projets",
@@ -664,10 +668,12 @@ const ar: Dictionary = {
         text: "أعمال متكررة ينجزها الذكاء الاصطناعي: قراءة الرسائل، وفرز الطلبات، وملء الجداول. توفّر ساعات وتبقى أنت المتحكم.",
       },
       {
-        title: "أنظمة خلفية وواجهات API",
-        text: "الخادم وقاعدة البيانات وواجهة API خلف تطبيقك. مبنية لتبقى صحيحة عندما يستخدمها كثير من الناس في الوقت نفسه.",
+        title: "تطبيقات لمشروعك",
+        text: "تطبيق ويب أو هاتف مصمَّم على طريقة عملك: الواجهات والخادم وقاعدة البيانات. أدوات الذكاء الاصطناعي تجعلني أسرع، فتحصل عليه في وقت أقل.",
       },
     ],
+    sorted: ["طلبات", "عروض أسعار", "أسئلة"],
+    inbox: "رسالة اليوم",
   },
   work: {
     label: "الأعمال",

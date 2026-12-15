@@ -206,6 +206,10 @@
     background-size: 16px 16px;
   }
 
+  /* Apps scene: outlined shapes, like a quick sketch. */
+  .sketch { @apply border-[1.5px] bg-card; border-color: var(--ink-soft); }
+  .sketch-fill { @apply block bg-line; }
+
   /* How I work: numbered dots joined by one line. */
   .step-dot {
     @apply relative z-[1] grid h-11 w-11 place-items-center rounded-full border border-ink bg-base font-serif text-[19px] italic;
@@ -227,6 +231,10 @@
 .play.on .msg:nth-child(5) { animation-delay: 1.8s; }
 .play.on .msg:nth-child(6) { animation-delay: 2.4s; }
 .play.on .msg:nth-child(7) { animation-delay: 3s; }
+.play .hello-word { opacity: 0; }
+.play.on .hello-word { opacity: 1; animation: fade 0.9s var(--ease) both; }
+.play.on .hello-word:nth-child(2) { animation-delay: 0.5s; }
+.play.on .hello-word:nth-child(3) { animation-delay: 1s; }
 
 /* Typing dots. */
 .dots i {
@@ -244,5 +252,5 @@ summary::-webkit-details-marker { display: none; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition: none !important; animation: none !important; }
-  .play .msg { opacity: 1; }
+  .play .msg, .play .hello-word { opacity: 1; }
 }
