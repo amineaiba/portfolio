@@ -7,6 +7,7 @@
 // `number` is the small italic number before the label.
 // `wide` puts `children` under the heading at full width (used by Work, whose
 // cards need the whole page width).
+// `className` adds classes to the <section>, e.g. a background band.
 
 export default function Section({
   id,
@@ -14,6 +15,7 @@ export default function Section({
   label,
   title,
   wide = false,
+  className = "",
   children,
 }: {
   id?: string;
@@ -21,6 +23,7 @@ export default function Section({
   label: string;
   title?: React.ReactNode;
   wide?: boolean;
+  className?: string;
   children?: React.ReactNode;
 }) {
   // Without a title, the section is labelled by the small label text.
@@ -31,7 +34,7 @@ export default function Section({
       id={id}
       aria-labelledby={title ? headingId : undefined}
       aria-label={title ? undefined : label}
-      className="scroll-mt-20 border-t border-line py-16 md:py-[110px]"
+      className={`scroll-mt-20 border-t border-line py-16 md:py-[110px] ${className}`}
     >
       <div className="wrap grid gap-4 md:grid-cols-[200px_minmax(0,1fr)] md:gap-12">
         <p className="pt-2.5 text-[15px] font-medium text-muted">

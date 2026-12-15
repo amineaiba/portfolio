@@ -32,8 +32,13 @@ export const siteConfig = {
     telegram: "", // TODO Amine: add your Telegram link
   },
 
-  // Shown in the About section as one quiet line.
-  tools: "Python, FastAPI, Django, PostgreSQL, Redis, LangGraph, Pydantic AI, Gemini, React, Docker.",
+  // Shown in the About card, one row per group. Group names live in the
+  // dictionary (about.toolGroups), in the same order.
+  tools: [
+    ["LangGraph", "Pydantic AI", "Gemini"],
+    ["Python", "FastAPI", "Django", "PostgreSQL", "Redis"],
+    ["React", "Docker"],
+  ],
 
   // Used for the browser tab title and SEO description.
   seo: {

@@ -192,6 +192,24 @@
   .msg { @apply max-w-[82%] justify-self-start rounded-[10px] bg-card px-2.5 py-1.5; }
   .msg-me { @apply justify-self-end; background: var(--bubble); }
   .msg-sys { @apply justify-self-center bg-transparent p-0.5 text-[12.5px] font-semibold; color: var(--wa); }
+
+  /* Service card: a raised card with a small scene of the work on top. */
+  .service {
+    @apply flex flex-col overflow-hidden rounded-[14px] border border-line bg-card;
+    box-shadow: var(--shadow);
+    transition: transform 0.4s var(--ease);
+  }
+  .service:hover { transform: translateY(-3px); }
+  .service-scene {
+    @apply flex items-center justify-center bg-panel px-5 py-7;
+    background-image: radial-gradient(var(--line) 1px, transparent 1px);
+    background-size: 16px 16px;
+  }
+
+  /* How I work: numbered dots joined by one line. */
+  .step-dot {
+    @apply relative z-[1] grid h-11 w-11 place-items-center rounded-full border border-ink bg-base font-serif text-[19px] italic;
+  }
 }
 
 /* Motion: fades and hover only. */
