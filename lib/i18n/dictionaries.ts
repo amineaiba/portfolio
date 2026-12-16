@@ -23,8 +23,8 @@ const en = {
     whatsapp: "WhatsApp",
   },
   hero: {
-    title: "I build AI apps and software that do real work for your business.",
-    sub: "AI assistants that answer your clients, automations that save you hours, and apps built around how you work. I'm Amine, a software and AI engineer.",
+    title: "I build software and AI apps that do real work for your business.",
+    sub: "Apps built around how you work, AI assistants that answer your clients, and automations that save you hours. I'm Amine, a software and AI engineer.",
     ctaPrimary: "Message me on WhatsApp",
     ctaSecondary: "See the work",
     photoAlt: "Portrait of Amine Aiba",
@@ -330,7 +330,7 @@ const en = {
   seo: {
     title: "Amine Aiba · Software and AI engineer",
     description:
-      "I build AI apps, automations and software that do real work for a business. Software and AI engineer in Algiers.",
+      "I build software, AI apps and automations that do real work for a business. Software and AI engineer in Algiers.",
   },
   notFound: {
     title: "Page not found",
@@ -354,8 +354,8 @@ const fr: Dictionary = {
     whatsapp: "WhatsApp",
   },
   hero: {
-    title: "Je crée des applications IA et des logiciels qui travaillent vraiment pour votre entreprise.",
-    sub: "Un assistant IA qui répond à vos clients, des heures gagnées sur les tâches répétitives, une application adaptée à votre façon de travailler. Je m'appelle Amine, je suis ingénieur logiciel et IA.",
+    title: "Je crée des logiciels et des applications IA qui travaillent vraiment pour votre entreprise.",
+    sub: "Une application adaptée à votre façon de travailler, un assistant IA qui répond à vos clients, des heures gagnées sur les tâches répétitives. Je m'appelle Amine, je suis ingénieur logiciel et IA.",
     ctaPrimary: "Écrivez-moi sur WhatsApp",
     ctaSecondary: "Voir les projets",
     photoAlt: "Portrait d'Amine Aiba",
@@ -657,7 +657,7 @@ const fr: Dictionary = {
   seo: {
     title: "Amine Aiba · Ingénieur logiciel et IA",
     description:
-      "Je crée des applications IA, des automatisations et des logiciels qui font un vrai travail pour une entreprise. Ingénieur logiciel et IA à Alger.",
+      "Je crée des logiciels, des applications IA et des automatisations qui font un vrai travail pour une entreprise. Ingénieur logiciel et IA à Alger.",
   },
   notFound: {
     title: "Page introuvable",
@@ -678,8 +678,8 @@ const ar: Dictionary = {
     whatsapp: "WhatsApp",
   },
   hero: {
-    title: "أطوّر تطبيقات ذكاء اصطناعي وبرامج تحمل عنك جزءًا من العمل.",
-    sub: "مساعد ذكي يردّ على زبائنك، ومهام متكررة تُنجز دون أن تضيّع فيها ساعاتك، وتطبيق على مقاس عملك. أنا أمين، مهندس برمجيات وذكاء اصطناعي.",
+    title: "أطوّر برامج وتطبيقات ذكاء اصطناعي تحمل عنك جزءًا من العمل.",
+    sub: "تطبيق على مقاس عملك، ومساعد ذكي يردّ على زبائنك، ومهام متكررة تُنجز دون أن تضيّع فيها ساعاتك. أنا أمين، مهندس برمجيات وذكاء اصطناعي.",
     ctaPrimary: "راسلني على WhatsApp",
     ctaSecondary: "شاهد أعمالي",
     photoAlt: "صورة أمين عيبة",
@@ -983,7 +983,7 @@ const ar: Dictionary = {
   seo: {
     title: "Amine Aiba · مهندس برمجيات وذكاء اصطناعي",
     description:
-      "أبني تطبيقات ذكاء اصطناعي وأتمتة وبرمجيات تؤدي عملًا حقيقيًا لمشروعك. مهندس برمجيات وذكاء اصطناعي في الجزائر العاصمة.",
+      "أبني برمجيات وتطبيقات ذكاء اصطناعي وأتمتة تؤدي عملًا حقيقيًا لمشروعك. مهندس برمجيات وذكاء اصطناعي في الجزائر العاصمة.",
   },
   notFound: {
     title: "الصفحة غير موجودة",
