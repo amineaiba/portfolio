@@ -11,7 +11,8 @@ export const siteConfig = {
   name: "Amine Aiba",
 
   // The canonical domain: every SEO link (canonical, hreflang, sitemap) uses it.
-  url: "https://amineaiba.dev",
+  // shortcut: free Vercel address for now, switch to https://amineaiba.dev once it is bought.
+  url: "https://amineaiba.vercel.app",
 
   // Public email shown in the contact section.
   email: "amineaiba75@gmail.com",
