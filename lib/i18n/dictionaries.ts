@@ -285,9 +285,11 @@ const en = {
   about: {
     label: "About",
     heading: "Why work with me.",
-    body: [
-      "I build software for businesses: apps your team uses every day, and AI where it saves you time. I'm in my 4th year of software engineering at USTHB.",
-      "I care about software that works every day, not only on demo day. I test everything before it reaches your clients. If there's a simpler way to solve your problem, I'll tell you.",
+    lead: "I build software for businesses: apps your team uses every day, and AI where it saves you time.",
+    points: [
+      { title: "It works every day", text: "Not only on demo day. I test everything before it reaches your clients." },
+      { title: "Straight answers", text: "If there's a simpler way to solve your problem, I'll tell you." },
+      { title: "Software engineering", text: "4th-year student at USTHB, Algiers." },
     ],
     toolsLabel: "Tools I use",
     toolGroups: ["AI", "Backend", "Front and deploy"],
@@ -614,9 +616,11 @@ const fr: Dictionary = {
   about: {
     label: "À propos",
     heading: "Pourquoi travailler avec moi.",
-    body: [
-      "Je crée des logiciels pour les entreprises : des applications que votre équipe utilise chaque jour, et de l'IA là où elle vous fait gagner du temps. Je suis en 4e année de génie logiciel à l'USTHB.",
-      "Ce qui compte pour moi, c'est que ça marche tous les jours, pas seulement le jour de la démo. Je teste tout avant que ça arrive à vos clients. S'il y a plus simple pour régler votre problème, je vous le dirai.",
+    lead: "Je crée des logiciels pour les entreprises : des applications que votre équipe utilise chaque jour, et de l'IA là où elle vous fait gagner du temps.",
+    points: [
+      { title: "Ça marche tous les jours", text: "Pas seulement le jour de la démo. Je teste tout avant que ça arrive à vos clients." },
+      { title: "Des réponses franches", text: "S'il y a plus simple pour régler votre problème, je vous le dirai." },
+      { title: "Génie logiciel", text: "Étudiant en 4e année à l'USTHB, Alger." },
     ],
     toolsLabel: "Mes outils",
     toolGroups: ["IA", "Backend", "Front et mise en ligne"],
@@ -940,9 +944,11 @@ const ar: Dictionary = {
   about: {
     label: "من أنا",
     heading: "لماذا تعمل معي؟",
-    body: [
-      "أطوّر برمجيات للمؤسسات: تطبيقات يستعملها فريقك كل يوم، وذكاء اصطناعي حيث يوفّر عليك الوقت. وأدرس هندسة البرمجيات في سنتي الرابعة بجامعة USTHB.",
-      "يهمّني أن يعمل ما أبنيه كل يوم، وليس يوم العرض فقط. أختبر كل شيء قبل أن يصل إلى زبائنك. وإن كان لمشكلتك حلّ أبسط، فسأخبرك به.",
+    lead: "أطوّر برمجيات للمؤسسات: تطبيقات يستعملها فريقك كل يوم، وذكاء اصطناعي حيث يوفّر عليك الوقت.",
+    points: [
+      { title: "يعمل كل يوم", text: "وليس يوم العرض فقط. أختبر كل شيء قبل أن يصل إلى زبائنك." },
+      { title: "أجوبة صريحة", text: "إن كان لمشكلتك حلّ أبسط، فسأخبرك به." },
+      { title: "هندسة البرمجيات", text: "طالب في السنة الرابعة بجامعة USTHB، الجزائر." },
     ],
     toolsLabel: "أدواتي",
     toolGroups: ["الذكاء الاصطناعي", "برمجة الخادم", "الواجهات والنشر"],

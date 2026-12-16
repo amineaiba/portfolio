@@ -4,17 +4,23 @@ import { siteConfig } from "@/lib/siteConfig";
 import { useLanguage } from "@/lib/i18n/LanguageProvider";
 import Section from "./Section";
 
-// ABOUT — two short paragraphs, and a card with my tools and languages.
+// ABOUT — one lead line, three short points, and a card with my tools and languages.
 export default function About() {
   const { t } = useLanguage();
 
   return (
     <Section id="about" label={t.about.label} title={t.about.heading}>
       <div className="mt-8 grid items-start gap-10 lg:grid-cols-[minmax(0,1fr)_320px] lg:gap-14">
-        <div className="grid max-w-[60ch] gap-[18px] text-[17px] md:text-[18px]">
-          {t.about.body.map((p) => (
-            <p key={p}>{p}</p>
-          ))}
+        <div className="max-w-[60ch]">
+          <p className="font-serif text-[24px] leading-[1.3] md:text-[28px]">{t.about.lead}</p>
+          <ul className="mt-8 grid gap-5">
+            {t.about.points.map((point) => (
+              <li key={point.title} className="border-s-2 border-ink ps-4">
+                <h3 className="font-sans text-[17px] font-semibold md:text-[18px]">{point.title}</h3>
+                <p className="mt-1 text-[16px] text-muted md:text-[17px]">{point.text}</p>
+              </li>
+            ))}
+          </ul>
         </div>
 
         <aside className="tile p-5">
