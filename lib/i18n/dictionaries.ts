@@ -286,8 +286,8 @@ const en = {
     label: "About",
     heading: "Why work with me.",
     body: [
-      "I build AI agents and the software around them: the server, the database and the screens your team uses. I'm in my 4th year of software engineering at USTHB.",
-      "I care about software that works every day, not only on demo day. My agents check their work and hand over to a person when they're in doubt, and I test them before they reach your clients. If there's a simpler way to solve your problem, I'll tell you.",
+      "I build software for businesses: apps your team uses every day, and AI where it saves you time. I'm in my 4th year of software engineering at USTHB.",
+      "I care about software that works every day, not only on demo day. I test everything before it reaches your clients. If there's a simpler way to solve your problem, I'll tell you.",
     ],
     toolsLabel: "Tools I use",
     toolGroups: ["AI", "Backend", "Front and deploy"],
@@ -615,8 +615,8 @@ const fr: Dictionary = {
     label: "À propos",
     heading: "Pourquoi travailler avec moi.",
     body: [
-      "Je crée des agents IA et le logiciel autour : le serveur, la base de données et les écrans que votre équipe utilise. Je suis en 4e année de génie logiciel à l'USTHB.",
-      "Ce qui compte pour moi, c'est que ça marche tous les jours, pas seulement le jour de la démo. Mes agents vérifient leur travail, passent la main quand ils ont un doute, et je les teste avant qu'ils parlent à vos clients. S'il y a plus simple pour régler votre problème, je vous le dirai.",
+      "Je crée des logiciels pour les entreprises : des applications que votre équipe utilise chaque jour, et de l'IA là où elle vous fait gagner du temps. Je suis en 4e année de génie logiciel à l'USTHB.",
+      "Ce qui compte pour moi, c'est que ça marche tous les jours, pas seulement le jour de la démo. Je teste tout avant que ça arrive à vos clients. S'il y a plus simple pour régler votre problème, je vous le dirai.",
     ],
     toolsLabel: "Mes outils",
     toolGroups: ["IA", "Backend", "Front et mise en ligne"],
@@ -941,8 +941,8 @@ const ar: Dictionary = {
     label: "من أنا",
     heading: "لماذا تعمل معي؟",
     body: [
-      "أبني مساعدين أذكياء وكل ما يحتاجون إليه ليعملوا: الخادم، وقاعدة البيانات، والواجهات التي يستعملها فريقك. وأدرس هندسة البرمجيات في سنتي الرابعة بجامعة USTHB.",
-      "يهمّني أن يعمل ما أبنيه كل يوم، وليس يوم العرض فقط. المساعد الذي أبنيه يراجع عمله، ويرجع إلى شخص حين يتردّد، ولا يصل إلى زبائنك قبل أن أختبره. وإن كان لمشكلتك حلّ أبسط، فسأخبرك به.",
+      "أطوّر برمجيات للمؤسسات: تطبيقات يستعملها فريقك كل يوم، وذكاء اصطناعي حيث يوفّر عليك الوقت. وأدرس هندسة البرمجيات في سنتي الرابعة بجامعة USTHB.",
+      "يهمّني أن يعمل ما أبنيه كل يوم، وليس يوم العرض فقط. أختبر كل شيء قبل أن يصل إلى زبائنك. وإن كان لمشكلتك حلّ أبسط، فسأخبرك به.",
     ],
     toolsLabel: "أدواتي",
     toolGroups: ["الذكاء الاصطناعي", "برمجة الخادم", "الواجهات والنشر"],
