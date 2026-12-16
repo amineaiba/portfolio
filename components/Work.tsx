@@ -94,8 +94,8 @@ export function Tags({ tags, label }: { tags: string[]; label: string }) {
   );
 }
 
-// GitHub / Live links, opened in a new tab.
-export function ExternalLinks({ links }: { links: { github?: string; live?: string } }) {
+// GitHub link, opened in a new tab.
+export function ExternalLinks({ links }: { links: { github?: string } }) {
   const { t } = useLanguage();
 
   return (
@@ -103,11 +103,6 @@ export function ExternalLinks({ links }: { links: { github?: string; live?: stri
       {links.github && (
         <a className="link" href={links.github} target="_blank" rel="noopener noreferrer">
           {t.work.github}&nbsp;↗
-        </a>
-      )}
-      {links.live && (
-        <a className="link" href={links.live} target="_blank" rel="noopener noreferrer" title={t.work.liveNote}>
-          {t.work.live}&nbsp;↗
         </a>
       )}
     </div>

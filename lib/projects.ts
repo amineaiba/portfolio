@@ -17,7 +17,7 @@ export type Shot = { src: string; width: number; height: number };
 export type Project = {
   slug: string; // the page address: /work/<slug>
   tags: string[];
-  links: { github?: string; live?: string };
+  links: { github?: string };
   visual: VisualKind;
   // Only for the "browser" visual: the cropped screenshot on the card.
   cardShot?: Shot;
@@ -56,10 +56,7 @@ export const PROJECTS: Project[] = [
   {
     slug: "foton",
     tags: ["Django", "DRF", "PostgreSQL", "Twilio"],
-    links: {
-      github: "https://github.com/amineaiba/foton",
-      live: "https://foton.onrender.com",
-    },
+    links: { github: "https://github.com/amineaiba/foton" },
     visual: "transfer",
     shots: [],
   },
@@ -68,8 +65,5 @@ export const PROJECTS: Project[] = [
 // The small extra project behind "Show more" (no page of its own).
 export const MORE_PROJECT = {
   tags: ["FastAPI", "Socket.IO", "PostgreSQL", "Redis"],
-  links: {
-    github: "https://github.com/amineaiba/realtime_chat_fastapi",
-    live: "https://realtime-chat-fastapi.onrender.com/docs",
-  },
+  links: { github: "https://github.com/amineaiba/realtime_chat_fastapi" },
 };

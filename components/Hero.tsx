@@ -5,7 +5,7 @@ import { useLanguage } from "@/lib/i18n/LanguageProvider";
 import WhatsAppButton, { WhatsAppIcon } from "./WhatsAppButton";
 
 // HERO — the first screen: headline, one line about what I do, the WhatsApp
-// button, and my photo with three short facts under it.
+// button, and my photo with short facts under it.
 // The text fades in once on load (`fade-in`, see globals.css).
 export default function Hero() {
   const { t } = useLanguage();

@@ -29,7 +29,7 @@ const en = {
     ctaPrimary: "Message me on WhatsApp",
     ctaSecondary: "See the work",
     photoAlt: "Portrait of Amine Aiba",
-    facts: ["Algiers, Algeria", "USTHB, 4th year", "Available for freelance"],
+    facts: ["Algiers, Algeria", "Available for freelance"],
   },
   services: {
     label: "Services",
@@ -64,8 +64,6 @@ const en = {
     heading: "Things I've built.",
     readMore: "Read the project",
     github: "GitHub",
-    live: "Live",
-    liveNote: "Free server: the first load can take 30 seconds",
     showMore: "Show more",
     techLabel: "Tech",
     more: {
@@ -262,7 +260,7 @@ const en = {
           resultHeading: "Built for a real client.",
           stats: [],
           result: [
-            "The code is on GitHub. A demo API runs on a free server, so the first request can take 30 seconds.",
+            "Agents send and pay out cash, and their balances stay right, even when two requests come at the same second. The code is on GitHub.",
           ],
           shots: [],
         },
@@ -290,22 +288,24 @@ const en = {
     label: "About",
     heading: "Why work with me.",
     body: [
-      "I build AI agents and the software around them: the server, the database and the screens your team uses.",
+      "I build AI agents and the software around them: the server, the database and the screens your team uses. I'm in my 4th year of software engineering at USTHB.",
       "I care about software that works every day, not only on demo day. My agents check their work and hand over to a person when they're in doubt, and I test them before they reach your clients. If there's a simpler way to solve your problem, I'll tell you.",
     ],
     toolsLabel: "Tools I use",
     toolGroups: ["AI", "Backend", "Front and deploy"],
     langsLabel: "I work in",
-    langs: "Arabic, French, English",
+    langs: "Derja, Arabic, French, English",
   },
   faq: {
     label: "FAQ",
     heading: "What people ask me.",
     items: [
       { q: "How much does it cost?", a: "It depends on the size of the project. After our first talk I send you one fixed price, so you know the full cost before we start." },
-      { q: "How long does it take?", a: "A small automation can take a few days. A full agent or backend takes a few weeks. You get a date together with the price." },
+      { q: "Are there monthly costs after launch?", a: "Sometimes. Hosting and AI services can cost a small monthly fee. I tell you the amount before we start, and the accounts are in your name." },
+      { q: "How long does it take?", a: "It depends on the project. Most take a few weeks. You get a date together with the price." },
       { q: "What if I want changes?", a: "Small changes during the work are included. For a new feature, I tell you the price first, and you decide." },
       { q: "Who owns the code?", a: "You do. At the end you get all the code and all the accounts." },
+      { q: "Is my data safe?", a: "Your data stays in your own accounts and database. I don't share it or use it for anything else." },
       { q: "What happens after launch?", a: "I stay available to fix problems and help you. We agree on support before we start." },
     ],
   },
@@ -351,7 +351,7 @@ const fr: Dictionary = {
     ctaPrimary: "Écrivez-moi sur WhatsApp",
     ctaSecondary: "Voir les projets",
     photoAlt: "Portrait d'Amine Aiba",
-    facts: ["Alger, Algérie", "USTHB, 4e année", "Disponible en freelance"],
+    facts: ["Alger, Algérie", "Disponible en freelance"],
   },
   services: {
     label: "Services",
@@ -386,8 +386,6 @@ const fr: Dictionary = {
     heading: "Ce que j'ai réalisé.",
     readMore: "Voir le projet",
     github: "GitHub",
-    live: "En ligne",
-    liveNote: "Serveur gratuit : le premier chargement peut prendre 30 secondes",
     showMore: "Voir plus",
     techLabel: "Tech",
     more: {
@@ -464,7 +462,7 @@ const fr: Dictionary = {
             { value: "578", label: "tests automatisés sur l'agent" },
           ],
           result: [
-            "Les tests regardent les mots, mais surtout ce que la boutique enregistre : du code vérifie chaque commande créée, confirmée ou annulée par l'agent. Une seconde IA note la qualité des réponses.",
+            "Les tests vérifient les réponses, mais surtout ce que la boutique enregistre : du code vérifie chaque commande créée, confirmée ou annulée par l'agent. Une seconde IA note la qualité des réponses.",
             "Ce sont des résultats de tests, avec une fausse boutique et des conversations écrites à l'avance en derja, en arabe et en français. Aucune vraie boutique n'utilise encore l'agent.",
           ],
           shots: ["Le gérant choisit la langue et le ton de l'agent dans le tableau de bord (réalisé par l'équipe)."],
@@ -472,7 +470,7 @@ const fr: Dictionary = {
       },
       {
         name: "My Accountant",
-        kind: "Application web · Client freelance",
+        kind: "Application web · Mission freelance",
         what: "Trouver un comptable, le réserver et discuter avec lui en direct.",
         card: [
           { label: "", text: "Les comptables publient leurs services et les clients réservent. Le comptable confirme ou refuse." },
@@ -483,7 +481,7 @@ const fr: Dictionary = {
           intro: "Mon client voulait un seul endroit pour trouver un comptable, réserver un service et lui parler en privé.",
           facts: [
             { label: "Type", value: "Application web" },
-            { label: "Client", value: "Client freelance" },
+            { label: "Client", value: "Mission freelance" },
             { label: "Stack", value: "Django, Channels, PostgreSQL" },
           ],
           problemHeading: "Trouver et réserver un comptable prend du temps.",
@@ -553,7 +551,7 @@ const fr: Dictionary = {
       },
       {
         name: "Foton",
-        kind: "Backend · Client freelance",
+        kind: "Backend · Mission freelance",
         what: "Envoyer et retirer de l'argent liquide chez un agent.",
         card: [
           { label: "", text: "Un agent envoie de l'argent. Le bénéficiaire reçoit un code par SMS et retire la somme, une seule fois. Si personne ne la retire, le transfert expire et l'argent est remboursé." },
@@ -564,7 +562,7 @@ const fr: Dictionary = {
           intro: "Des agents envoient et remettent de l'argent liquide pour leurs clients. Leurs soldes doivent être justes à chaque opération.",
           facts: [
             { label: "Type", value: "Backend" },
-            { label: "Client", value: "Client freelance" },
+            { label: "Client", value: "Mission freelance" },
             { label: "Stack", value: "Django REST, PostgreSQL" },
           ],
           problemHeading: "L'argent ne doit jamais être compté deux fois.",
@@ -582,7 +580,7 @@ const fr: Dictionary = {
           resultHeading: "Un projet pour un vrai client.",
           stats: [],
           result: [
-            "Le code est sur GitHub. Une API de démo tourne sur un serveur gratuit : la première requête peut prendre 30 secondes.",
+            "Les agents envoient et versent l'argent, et leurs soldes restent justes, même quand deux demandes arrivent à la même seconde. Le code est sur GitHub.",
           ],
           shots: [],
         },
@@ -610,22 +608,24 @@ const fr: Dictionary = {
     label: "À propos",
     heading: "Pourquoi travailler avec moi.",
     body: [
-      "Je crée des agents IA et le logiciel autour : le serveur, la base de données et les écrans que votre équipe utilise.",
+      "Je crée des agents IA et le logiciel autour : le serveur, la base de données et les écrans que votre équipe utilise. Je suis en 4e année de génie logiciel à l'USTHB.",
       "Ce qui compte pour moi, c'est que ça marche tous les jours, pas seulement le jour de la démo. Mes agents vérifient leur travail, passent la main quand ils ont un doute, et je les teste avant qu'ils parlent à vos clients. S'il y a plus simple pour régler votre problème, je vous le dirai.",
     ],
     toolsLabel: "Mes outils",
     toolGroups: ["IA", "Backend", "Front et mise en ligne"],
     langsLabel: "Je travaille en",
-    langs: "arabe, français, anglais",
+    langs: "darija, arabe, français, anglais",
   },
   faq: {
     label: "FAQ",
     heading: "Ce qu'on me demande souvent.",
     items: [
       { q: "Combien ça coûte ?", a: "Ça dépend de la taille du projet. Après notre premier échange, je vous envoie un prix fixe. Vous savez donc ce que ça coûte avant de commencer." },
-      { q: "Combien de temps ça prend ?", a: "Une petite automatisation peut se faire en quelques jours. Pour un agent complet ou un backend, comptez quelques semaines. Je vous donne une date en même temps que le prix." },
-      { q: "Et si je veux des changements ?", a: "Les petits changements en cours de route sont compris. Pour une nouvelle fonctionnalité, je vous donne d'abord le prix et vous décidez." },
+      { q: "Y a-t-il des frais chaque mois ?", a: "Parfois. L'hébergement et les services d'IA peuvent coûter un petit montant chaque mois. Je vous donne ce montant avant de commencer, et les comptes sont à votre nom." },
+      { q: "Combien de temps ça prend ?", a: "Ça dépend du projet. La plupart prennent quelques semaines. Je vous donne une date en même temps que le prix." },
+      { q: "Et si je veux des changements ?", a: "Les petits changements en cours de route sont inclus. Pour une nouvelle fonctionnalité, je vous donne d'abord le prix et vous décidez." },
       { q: "À qui appartient le code ?", a: "À vous. À la fin, je vous remets tout le code et tous les comptes." },
+      { q: "Mes données sont-elles en sécurité ?", a: "Vos données restent dans vos comptes et votre base de données. Je ne les partage pas et je ne les utilise pour rien d'autre." },
       { q: "Et après la mise en ligne ?", a: "Je reste disponible pour corriger les problèmes et vous aider. On se met d'accord sur le suivi avant de commencer." },
     ],
   },
@@ -666,8 +666,8 @@ const ar: Dictionary = {
     sub: "مساعد ذكي يردّ على زبائنك، ومهام متكررة تُنجز دون أن تضيّع فيها ساعاتك، وتطبيق على مقاس عملك. أنا أمين، مهندس برمجيات وذكاء اصطناعي.",
     ctaPrimary: "راسلني على WhatsApp",
     ctaSecondary: "شاهد أعمالي",
-    photoAlt: "صورة Amine Aiba",
-    facts: ["الجزائر العاصمة", "USTHB، السنة الرابعة", "متاح للعمل الحر"],
+    photoAlt: "صورة أمين عيبة",
+    facts: ["الجزائر العاصمة", "متاح للعمل الحر"],
   },
   services: {
     label: "الخدمات",
@@ -702,8 +702,6 @@ const ar: Dictionary = {
     heading: "مشاريع أنجزتها.",
     readMore: "تفاصيل المشروع",
     github: "GitHub",
-    live: "جرّبه مباشرة",
-    liveNote: "الخادم مجاني، وقد يستغرق أول تحميل 30 ثانية",
     showMore: "عرض المزيد",
     techLabel: "التقنيات",
     more: {
@@ -778,7 +776,7 @@ const ar: Dictionary = {
           resultHeading: "ماذا تقول الاختبارات؟",
           stats: [
             { value: "55 / 58", label: "محادثة اختبار ناجحة (Gemini)" },
-            { value: "0", label: "أخطاء في الطلبات خلال هذه الاختبارات" },
+            { value: "0", label: "طلبات خاطئة خلال هذه الاختبارات" },
             { value: "578", label: "اختبارًا آليًا للمساعد" },
           ],
           result: [
@@ -830,7 +828,7 @@ const ar: Dictionary = {
         what: "يُعدّ عروض الأسعار من رسائل WhatsApp.",
         card: [
           { label: "", text: "تُعدّ المطابع وشركات الخدمات عروض أسعارها يدويًا، والزبون الذي ينتظر طويلًا يذهب إلى غيرها." },
-          { label: "ما يفعله:", text: "يقرأ الطلب بالفرنسية أو الدارجة، ويبحث عن المنتجات في قائمتك، ويحسب السعر حسب الكمية. وإن لم يكن متأكدًا، انتظر العرض موافقتك." },
+          { label: "ما يفعله:", text: "يقرأ الطلب بالفرنسية أو الدارجة، ويبحث عن المنتجات في قائمتك، ويحسب السعر حسب الكمية. وإن لم يكن متأكدًا، بقي العرض في انتظار موافقتك." },
           { label: "اختباره:", text: "188 اختبارًا آليًا، وتقييمات على نموذج الذكاء الاصطناعي الحقيقي." },
         ],
         page: {
@@ -851,7 +849,7 @@ const ar: Dictionary = {
           built: [
             { title: "يفهم الفرنسية والدارجة معًا", text: "يلتقط عدة منتجات من رسالة واحدة، مثل «\u206650 affiches A3 w 200 autocollants\u2069»." },
             { title: "الأسعار أسعارك", text: "يجد كل منتج في قائمتك، ويطبّق أسعارك حسب الكمية." },
-            { title: "ما يشكّ فيه يمرّ عليك", text: "إذا لم يكن متأكدًا من الردّ، أو كثرت الرسائل من محادثة واحدة أكثر من اللازم، وضع الردّ في قائمة المراجعة. ولا يُرسَل إلا بموافقتك." },
+            { title: "ما يشكّ فيه يمرّ عليك", text: "إذا لم يكن متأكدًا من الردّ، أو وصلت رسائل كثيرة من محادثة واحدة، وضع الردّ في قائمة المراجعة. ولا يُرسَل إلا بموافقتك." },
             { title: "لوحة تحكم لصاحب العمل", text: "الرسائل الواردة، وقائمة المراجعة، وسجلّ العروض، وقائمة المنتجات، كلها في مكان واحد." },
           ],
           resultHeading: "اختُبر قبل أن يكلّم الزبائن.",
@@ -900,7 +898,7 @@ const ar: Dictionary = {
           resultHeading: "أُنجز لزبون حقيقي.",
           stats: [],
           result: [
-            "الكود منشور على GitHub. وتوجد واجهة API تجريبية على خادم مجاني، لذلك قد يستغرق أول طلب 30 ثانية.",
+            "يرسل الوكلاء المال ويسلّمونه، وتبقى أرصدتهم صحيحة حتى حين يصل طلبان في الثانية نفسها. والكود منشور على GitHub.",
           ],
           shots: [],
         },
@@ -928,22 +926,24 @@ const ar: Dictionary = {
     label: "من أنا",
     heading: "لماذا تعمل معي؟",
     body: [
-      "أبني مساعدين أذكياء وكل ما يحتاجون إليه ليعملوا: الخادم، وقاعدة البيانات، والواجهات التي يستعملها فريقك.",
+      "أبني مساعدين أذكياء وكل ما يحتاجون إليه ليعملوا: الخادم، وقاعدة البيانات، والواجهات التي يستعملها فريقك. وأدرس هندسة البرمجيات في سنتي الرابعة بجامعة USTHB.",
       "يهمّني أن يعمل ما أبنيه كل يوم، وليس يوم العرض فقط. المساعد الذي أبنيه يراجع عمله، ويرجع إلى شخص حين يتردّد، ولا يصل إلى زبائنك قبل أن أختبره. وإن كان لمشكلتك حلّ أبسط، فسأخبرك به.",
     ],
     toolsLabel: "أدواتي",
     toolGroups: ["الذكاء الاصطناعي", "برمجة الخادم", "الواجهات والنشر"],
     langsLabel: "لغات العمل",
-    langs: "العربية، الفرنسية، الإنجليزية",
+    langs: "الدارجة، العربية، الفرنسية، الإنجليزية",
   },
   faq: {
     label: "أسئلة شائعة",
     heading: "أسئلة تتكرر.",
     items: [
       { q: "كم يكلّف المشروع؟", a: "حسب حجم العمل. بعد حديثنا الأول أرسل لك سعرًا ثابتًا، فتعرف التكلفة كاملة قبل أن نبدأ." },
-      { q: "كم يستغرق العمل؟", a: "قد تجهز أتمتة صغيرة في أيام قليلة. أما المساعد الكامل أو تطوير الخادم فيحتاج إلى بضعة أسابيع. وأعطيك الموعد مع السعر." },
+      { q: "هل هناك تكاليف شهرية بعد الإطلاق؟", a: "أحيانًا. قد تكلّف الاستضافة وخدمات الذكاء الاصطناعي مبلغًا شهريًا صغيرًا. أخبرك به قبل أن نبدأ، وتكون الحسابات باسمك." },
+      { q: "كم يستغرق العمل؟", a: "حسب المشروع، ومعظم المشاريع تأخذ بضعة أسابيع. وأعطيك الموعد مع السعر." },
       { q: "وإذا أردت تعديلات؟", a: "التعديلات الصغيرة أثناء العمل داخلة في السعر. وإن أردت ميزة جديدة، أخبرتك بسعرها أولًا ثم تقرّر." },
       { q: "لمن يعود الكود؟", a: "لك. في النهاية أسلّمك الكود كله والحسابات كلها." },
+      { q: "هل بياناتي في أمان؟", a: "تبقى بياناتك في حساباتك وقاعدة بياناتك. لا أشاركها مع أحد ولا أستعملها لأي غرض آخر." },
       { q: "وماذا بعد الإطلاق؟", a: "أبقى متاحًا لإصلاح المشاكل ومساعدتك. ونتفق على الدعم قبل أن نبدأ." },
     ],
   },
