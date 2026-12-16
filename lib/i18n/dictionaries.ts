@@ -106,9 +106,9 @@ const en = {
         kind: "AI agent · Team project",
         what: "Confirms cash-on-delivery orders on WhatsApp.",
         card: [
-          { label: "", text: "Online shops confirm every order by hand, and orders that come in at night wait until morning." },
-          { label: "My part:", text: "the AI agent. It understands Derja, French and Arabic, fills in the order, and saves nothing until the customer gives a clear yes. Angry customers go to a person." },
-          { label: "In tests:", text: "55 of 58 chats passed, with 0 wrong orders. Still in development." },
+          { label: "Problem", text: "Shops confirm orders by hand. Night orders wait until morning." },
+          { label: "I built", text: "The AI agent. It talks with the customer in Derja, French or Arabic." },
+          { label: "Result", text: "**55 of 58** test chats passed, **0** wrong orders." },
         ],
         page: {
           title: "An AI agent that confirms orders on WhatsApp.",
@@ -151,8 +151,9 @@ const en = {
         kind: "Web app · Freelance client",
         what: "A place to find an accountant, book them and chat live.",
         card: [
-          { label: "", text: "Accountants list their services. Clients book them, and the accountant confirms or declines." },
-          { label: "After a booking:", text: "a private live chat with typing, online status and notifications. Login with email, Google or Facebook." },
+          { label: "Problem", text: "Clients look for an accountant. Accountants look for clients." },
+          { label: "I built", text: "A site to book an accountant, then chat with them live." },
+          { label: "Result", text: "Booking, live chat and notifications, all in one place." },
         ],
         page: {
           title: "A booking marketplace for accountants, with live chat.",
@@ -187,9 +188,9 @@ const en = {
         kind: "AI agent · Solo project",
         what: "Writes price quotes from WhatsApp messages.",
         card: [
-          { label: "", text: "Print shops and service businesses write quotes by hand, and a client who waits too long goes elsewhere." },
-          { label: "What it does:", text: "reads the request in French or Derja, finds the items in your catalog and prices them by quantity. If in doubt, the quote waits for your approval." },
-          { label: "Checked by", text: "188 automated tests, plus evals on the real AI model." },
+          { label: "Problem", text: "Shops write quotes by hand. A client who waits goes elsewhere." },
+          { label: "I built", text: "An AI agent that turns a WhatsApp message into a priced quote." },
+          { label: "Result", text: "**188** automated tests. If it's not sure, it asks you first." },
         ],
         page: {
           title: "A WhatsApp assistant that writes price quotes.",
@@ -232,8 +233,9 @@ const en = {
         kind: "Backend · Freelance client",
         what: "Money transfers through cash agents.",
         card: [
-          { label: "", text: "An agent sends money. The receiver gets a code by SMS and claims the cash, once. If nobody claims it, it expires and is refunded." },
-          { label: "The hard part:", text: "keeping balances right when two requests come at the same second. No double claims, no lost money." },
+          { label: "Problem", text: "Sending cash through agents must be safe and exact." },
+          { label: "I built", text: "The backend: send money, claim it once with an SMS code, refund if unclaimed." },
+          { label: "Result", text: "Balances stay right, even when two requests come at the same second." },
         ],
         page: {
           title: "A money-transfer backend for cash agents.",
@@ -285,9 +287,11 @@ const en = {
   about: {
     label: "About",
     heading: "Why work with me.",
-    body: [
-      "I build AI agents and the software around them: the server, the database and the screens your team uses. I'm in my 4th year of software engineering at USTHB.",
-      "I care about software that works every day, not only on demo day. My agents check their work and hand over to a person when they're in doubt, and I test them before they reach your clients. If there's a simpler way to solve your problem, I'll tell you.",
+    lead: "I build software for businesses: apps your team uses every day, and AI where it saves you time.",
+    points: [
+      { title: "It works every day", text: "Not only on demo day. I test everything before it reaches your clients." },
+      { title: "Straight answers", text: "If there's a simpler way to solve your problem, I'll tell you." },
+      { title: "Software engineering", text: "4th-year student at USTHB, Algiers." },
     ],
     toolsLabel: "Tools I use",
     toolGroups: ["AI", "Backend", "Front and deploy"],
@@ -435,9 +439,9 @@ const fr: Dictionary = {
         kind: "Agent IA · Projet d'équipe",
         what: "Confirme sur WhatsApp les commandes payées à la livraison.",
         card: [
-          { label: "", text: "Les boutiques en ligne confirment leurs commandes une par une, à la main. Celles de la nuit attendent le matin." },
-          { label: "Ma partie :", text: "l'agent IA. Il comprend le client en derja, en français ou en arabe, remplit la commande et n'enregistre rien sans un oui clair. Si le client est mécontent, une personne prend le relais." },
-          { label: "En tests :", text: "55 conversations réussies sur 58, aucune commande erronée. Le projet est encore en développement." },
+          { label: "Problème", text: "Les boutiques confirment les commandes à la main. Celles de la nuit attendent le matin." },
+          { label: "Ce que j'ai fait", text: "L'agent IA. Il parle au client en derja, en français ou en arabe." },
+          { label: "Résultat", text: "**55 sur 58** conversations de test réussies, **0** commande erronée." },
         ],
         page: {
           title: "Un agent IA qui confirme les commandes sur WhatsApp.",
@@ -480,8 +484,9 @@ const fr: Dictionary = {
         kind: "Application web · Mission freelance",
         what: "Trouver un comptable, le réserver et discuter avec lui en direct.",
         card: [
-          { label: "", text: "Les comptables publient leurs services et les clients réservent. Le comptable confirme ou refuse." },
-          { label: "Après une réservation :", text: "un chat privé en direct, avec indicateur de saisie, statut en ligne et notifications. Connexion par e-mail, Google ou Facebook." },
+          { label: "Problème", text: "Les clients cherchent un comptable. Les comptables cherchent des clients." },
+          { label: "Ce que j'ai fait", text: "Un site pour réserver un comptable, puis discuter avec lui en direct." },
+          { label: "Résultat", text: "Réservation, chat en direct et notifications, au même endroit." },
         ],
         page: {
           title: "Une plateforme pour réserver un comptable et lui parler en direct.",
@@ -516,9 +521,9 @@ const fr: Dictionary = {
         kind: "Agent IA · Projet solo",
         what: "Rédige des devis à partir de messages WhatsApp.",
         card: [
-          { label: "", text: "Les imprimeries et les entreprises de services font leurs devis à la main. Un client qui attend trop va voir ailleurs." },
-          { label: "Ce qu'il fait :", text: "il lit la demande en français ou en derja, retrouve les articles dans votre catalogue et calcule le prix selon la quantité. En cas de doute, le devis attend votre accord." },
-          { label: "Vérifié par", text: "188 tests automatisés, et des évaluations sur le vrai modèle d'IA." },
+          { label: "Problème", text: "Les devis se font à la main. Un client qui attend va voir ailleurs." },
+          { label: "Ce que j'ai fait", text: "Un agent IA qui transforme un message WhatsApp en devis chiffré." },
+          { label: "Résultat", text: "**188** tests automatisés. En cas de doute, il vous demande d'abord." },
         ],
         page: {
           title: "Un assistant WhatsApp qui rédige des devis.",
@@ -561,8 +566,9 @@ const fr: Dictionary = {
         kind: "Backend · Mission freelance",
         what: "Envoyer et retirer de l'argent liquide chez un agent.",
         card: [
-          { label: "", text: "Un agent envoie de l'argent. Le bénéficiaire reçoit un code par SMS et retire la somme, une seule fois. Si personne ne la retire, le transfert expire et l'argent est remboursé." },
-          { label: "Le plus difficile :", text: "garder des soldes justes quand deux demandes arrivent à la même seconde. Pas de double retrait, pas d'argent perdu." },
+          { label: "Problème", text: "Envoyer du liquide par des agents doit être sûr et exact." },
+          { label: "Ce que j'ai fait", text: "Le backend : envoi, retrait unique avec un code SMS, remboursement si personne ne retire." },
+          { label: "Résultat", text: "Les soldes restent justes, même quand deux demandes arrivent à la même seconde." },
         ],
         page: {
           title: "Le backend d'un service de transfert d'argent.",
@@ -614,9 +620,11 @@ const fr: Dictionary = {
   about: {
     label: "À propos",
     heading: "Pourquoi travailler avec moi.",
-    body: [
-      "Je crée des agents IA et le logiciel autour : le serveur, la base de données et les écrans que votre équipe utilise. Je suis en 4e année de génie logiciel à l'USTHB.",
-      "Ce qui compte pour moi, c'est que ça marche tous les jours, pas seulement le jour de la démo. Mes agents vérifient leur travail, passent la main quand ils ont un doute, et je les teste avant qu'ils parlent à vos clients. S'il y a plus simple pour régler votre problème, je vous le dirai.",
+    lead: "Je crée des logiciels pour les entreprises : des applications que votre équipe utilise chaque jour, et de l'IA là où elle vous fait gagner du temps.",
+    points: [
+      { title: "Ça marche tous les jours", text: "Pas seulement le jour de la démo. Je teste tout avant que ça arrive à vos clients." },
+      { title: "Des réponses franches", text: "S'il y a plus simple pour régler votre problème, je vous le dirai." },
+      { title: "Génie logiciel", text: "Étudiant en 4e année à l'USTHB, Alger." },
     ],
     toolsLabel: "Mes outils",
     toolGroups: ["IA", "Backend", "Front et mise en ligne"],
@@ -761,9 +769,9 @@ const ar: Dictionary = {
         kind: "مساعد ذكي · عمل جماعي",
         what: "يؤكّد طلبات الدفع عند الاستلام عبر WhatsApp.",
         card: [
-          { label: "", text: "تؤكّد المتاجر الإلكترونية طلباتها يدويًا، واحدًا واحدًا. وما يصل منها ليلًا ينتظر حتى الصباح." },
-          { label: "دوري:", text: "المساعد الذكي. يفهم الزبون بالدارجة والفرنسية والعربية، ويملأ الطلب، ولا يسجّل شيئًا قبل موافقة صريحة. وإذا غضب الزبون، حوّله إلى شخص يتكفّل به." },
-          { label: "في الاختبارات:", text: "نجحت 55 محادثة من 58، دون أي طلب خاطئ. والمشروع لا يزال قيد التطوير." },
+          { label: "المشكلة", text: "تؤكّد المتاجر طلباتها يدويًا، وطلبات الليل تنتظر الصباح." },
+          { label: "ما بنيته", text: "المساعد الذكي. يحاور الزبون بالدارجة والفرنسية والعربية." },
+          { label: "النتيجة", text: "نجحت **55 من 58** محادثة اختبار، دون أي طلب خاطئ." },
         ],
         page: {
           title: "مساعد ذكي يؤكّد الطلبات على WhatsApp.",
@@ -806,8 +814,9 @@ const ar: Dictionary = {
         kind: "تطبيق ويب · عمل حر",
         what: "تجد محاسبًا، وتحجز خدمته، وتتحدث معه مباشرة.",
         card: [
-          { label: "", text: "يعرض المحاسبون خدماتهم ويحجزها الزبائن، ثم يقبل المحاسب الحجز أو يرفضه." },
-          { label: "بعد الحجز:", text: "محادثة خاصة ومباشرة، مع إشعارات، وترى فيها من يكتب ومن هو متصل. والدخول بالبريد الإلكتروني أو Google أو Facebook." },
+          { label: "المشكلة", text: "الزبائن يبحثون عن محاسب، والمحاسبون يبحثون عن زبائن." },
+          { label: "ما بنيته", text: "موقع تحجز فيه محاسبًا، ثم تتحدث معه مباشرة." },
+          { label: "النتيجة", text: "الحجز والمحادثة المباشرة والإشعارات، في مكان واحد." },
         ],
         page: {
           title: "منصة لحجز محاسب والتحدث معه مباشرة.",
@@ -842,9 +851,9 @@ const ar: Dictionary = {
         kind: "مساعد ذكي · عمل فردي",
         what: "يُعدّ عروض الأسعار من رسائل WhatsApp.",
         card: [
-          { label: "", text: "تُعدّ المطابع وشركات الخدمات عروض أسعارها يدويًا، والزبون الذي ينتظر طويلًا يذهب إلى غيرها." },
-          { label: "ما يفعله:", text: "يقرأ الطلب بالفرنسية أو الدارجة، ويبحث عن المنتجات في قائمتك، ويحسب السعر حسب الكمية. وإن لم يكن متأكدًا، بقي العرض في انتظار موافقتك." },
-          { label: "اختباره:", text: "188 اختبارًا آليًا، وتقييمات على نموذج الذكاء الاصطناعي الحقيقي." },
+          { label: "المشكلة", text: "تُعدّ عروض الأسعار يدويًا، والزبون الذي ينتظر يذهب إلى غيرك." },
+          { label: "ما بنيته", text: "مساعد ذكي يحوّل رسالة WhatsApp إلى عرض سعر جاهز." },
+          { label: "النتيجة", text: "**188** اختبارًا آليًا. وإن لم يكن متأكدًا، سألك أولًا." },
         ],
         page: {
           title: "مساعد على WhatsApp يُعدّ عروض الأسعار.",
@@ -887,8 +896,9 @@ const ar: Dictionary = {
         kind: "برمجة الخادم · عمل حر",
         what: "إرسال المال وسحبه نقدًا عند الوكلاء.",
         card: [
-          { label: "", text: "يرسل الوكيل المال، فيتلقى المستلم رمزًا عبر SMS يسحب به المبلغ مرة واحدة. وإن لم يسحبه أحد، انتهت صلاحية التحويل وأُعيد المبلغ." },
-          { label: "الأصعب:", text: "أن تبقى الأرصدة صحيحة حين يصل طلبان في الثانية نفسها، فلا يُسحب مبلغ مرتين ولا يضيع مال." },
+          { label: "المشكلة", text: "إرسال المال نقدًا عبر الوكلاء يجب أن يكون آمنًا ودقيقًا." },
+          { label: "ما بنيته", text: "الخادم: إرسال، وسحب مرة واحدة برمز SMS، واسترجاع المبلغ إن لم يُسحب." },
+          { label: "النتيجة", text: "تبقى الأرصدة صحيحة، حتى حين يصل طلبان في الثانية نفسها." },
         ],
         page: {
           title: "نظام لتحويل الأموال عبر الوكلاء.",
@@ -940,9 +950,11 @@ const ar: Dictionary = {
   about: {
     label: "من أنا",
     heading: "لماذا تعمل معي؟",
-    body: [
-      "أبني مساعدين أذكياء وكل ما يحتاجون إليه ليعملوا: الخادم، وقاعدة البيانات، والواجهات التي يستعملها فريقك. وأدرس هندسة البرمجيات في سنتي الرابعة بجامعة USTHB.",
-      "يهمّني أن يعمل ما أبنيه كل يوم، وليس يوم العرض فقط. المساعد الذي أبنيه يراجع عمله، ويرجع إلى شخص حين يتردّد، ولا يصل إلى زبائنك قبل أن أختبره. وإن كان لمشكلتك حلّ أبسط، فسأخبرك به.",
+    lead: "أطوّر برمجيات للمؤسسات: تطبيقات يستعملها فريقك كل يوم، وذكاء اصطناعي حيث يوفّر عليك الوقت.",
+    points: [
+      { title: "يعمل كل يوم", text: "وليس يوم العرض فقط. أختبر كل شيء قبل أن يصل إلى زبائنك." },
+      { title: "أجوبة صريحة", text: "إن كان لمشكلتك حلّ أبسط، فسأخبرك به." },
+      { title: "هندسة البرمجيات", text: "طالب في السنة الرابعة بجامعة USTHB، الجزائر." },
     ],
     toolsLabel: "أدواتي",
     toolGroups: ["الذكاء الاصطناعي", "برمجة الخادم", "الواجهات والنشر"],

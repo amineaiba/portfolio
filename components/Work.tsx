@@ -43,14 +43,19 @@ export default function Work() {
                   </Link>
                 </h3>
                 <p className="mt-1.5 font-serif text-[19px] leading-[1.45] text-ink-soft">{text.what}</p>
-                <div className="mt-3.5 grid gap-2.5 text-[16px] text-muted">
+                <dl className="mt-5 grid grid-cols-[max-content_1fr] gap-x-5 gap-y-3 border-t border-line pt-5 text-[16px]">
                   {text.card.map((line) => (
-                    <p key={line.text}>
-                      {line.label && <b className="font-medium text-ink">{line.label} </b>}
-                      {line.text}
-                    </p>
+                    <div key={line.label} className="contents">
+                      <dt className="pt-0.5 text-[13px] font-medium text-muted">{line.label}</dt>
+                      {/* **text** in the copy is shown bold (the numbers). */}
+                      <dd className="text-ink-soft">
+                        {line.text.split(/\*\*(.+?)\*\*/).map((part, j) =>
+                          j % 2 ? <b key={j} className="font-semibold text-ink">{part}</b> : part
+                        )}
+                      </dd>
+                    </div>
                   ))}
-                </div>
+                </dl>
                 <div className="flex flex-col items-start gap-3 pt-4">
                   <Tags tags={project.tags} label={t.work.techLabel} />
                   <div className="flex flex-wrap gap-x-5 text-[15px]">
