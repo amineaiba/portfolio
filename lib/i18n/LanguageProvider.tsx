@@ -1,55 +1,35 @@
 "use client";
 
-import { createContext, useContext, useEffect, useState } from "react";
-import { dictionaries, type Dictionary, type Lang } from "./dictionaries";
+import { createContext, useContext } from "react";
+import type { Dictionary } from "./dictionaries";
+import type { Lang } from "./languages";
 
 // Language handling for the whole site.
-// - The chosen language is saved in localStorage so it sticks.
-// - When the language changes we update <html lang> and <html dir> — Arabic
-//   uses dir="rtl" so the entire layout flips right-to-left automatically.
+// - The language comes from the URL: / (English), /fr, /ar. The server
+//   renders each page in its language, with the right <html lang> and dir.
+// - The layout passes ONLY that language's dictionary here, so the browser
+//   does not download the other two.
 // - Components read the current dictionary through the `t` value.
+// - To change language, the switcher links to the same page in the other
+//   language (see components/LanguageSwitcher.tsx).
 
 type LanguageContextValue = {
   lang: Lang;
-  setLang: (lang: Lang) => void;
   t: Dictionary; // the active dictionary (already the right language)
 };
 
 const LanguageContext = createContext<LanguageContextValue | null>(null);
 
-export function LanguageProvider({ children }: { children: React.ReactNode }) {
-  const [lang, setLangState] = useState<Lang>("en");
-  const [ready, setReady] = useState(false);
-
-  // On mount, read the saved language (the pre-paint script already set the
-  // html attributes; here we sync React's state to match).
-  useEffect(() => {
-    const saved = localStorage.getItem("lang");
-    if (saved === "en" || saved === "fr" || saved === "ar") {
-      setLangState(saved);
-    }
-    setReady(true);
-  }, []);
-
-  // Apply language changes to <html> and persist them. Skipped until the read
-  // above has run, so the default "en" never overwrites a saved "fr"/"ar".
-  useEffect(() => {
-    if (!ready) return;
-    const root = document.documentElement;
-    root.lang = lang;
-    root.dir = lang === "ar" ? "rtl" : "ltr";
-    localStorage.setItem("lang", lang);
-  }, [lang, ready]);
-
-  function setLang(next: Lang) {
-    setLangState(next);
-  }
-
-  return (
-    <LanguageContext.Provider value={{ lang, setLang, t: dictionaries[lang] }}>
-      {children}
-    </LanguageContext.Provider>
-  );
+export function LanguageProvider({
+  lang,
+  t,
+  children,
+}: {
+  lang: Lang;
+  t: Dictionary;
+  children: React.ReactNode;
+}) {
+  return <LanguageContext.Provider value={{ lang, t }}>{children}</LanguageContext.Provider>;
 }
 
 // Hook used by components to read the current language + translations.

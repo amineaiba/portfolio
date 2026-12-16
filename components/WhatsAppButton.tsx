@@ -2,6 +2,7 @@
 
 import { siteConfig } from "@/lib/siteConfig";
 import { useLanguage } from "@/lib/i18n/LanguageProvider";
+import { localePath } from "@/lib/i18n/languages";
 
 // WHATSAPP — the main way clients reach Amine. Most visitors are not
 // technical, and WhatsApp is the app they already use every day.
@@ -43,12 +44,12 @@ type Props = {
 };
 
 export default function WhatsAppButton({ className, ariaLabel, message, children }: Props) {
-  const { t } = useLanguage();
+  const { lang, t } = useLanguage();
 
   // No number: behave like a normal "go to the contact section" link.
   if (!hasWhatsApp) {
     return (
-      <a href="/#contact" className={className} aria-label={ariaLabel}>
+      <a href={localePath(lang, "/#contact")} className={className} aria-label={ariaLabel}>
         {children}
       </a>
     );

@@ -10,7 +10,8 @@
 // projects.items[i]. Keep both lists in the same order.
 // -----------------------------------------------------------------------------
 
-export type Lang = "en" | "fr" | "ar";
+import type { Lang } from "./languages";
+export type { Lang };
 
 // The English object defines the shape; fr and ar must match it.
 const en = {
@@ -325,6 +326,17 @@ const en = {
     toggleTheme: "Toggle theme",
     changeLanguage: "Change language",
     skip: "Skip to content",
+  },
+  // Search engines and link previews (tab title, description, 404 page).
+  seo: {
+    title: "Amine Aiba · Software and AI engineer",
+    description:
+      "I build AI apps, automations and software that do real work for a business. Software and AI engineer in Algiers.",
+  },
+  notFound: {
+    title: "Page not found",
+    text: "This page does not exist or has moved.",
+    home: "Back to the home page",
   },
 };
 
@@ -643,6 +655,16 @@ const fr: Dictionary = {
     changeLanguage: "Changer de langue",
     skip: "Aller au contenu",
   },
+  seo: {
+    title: "Amine Aiba · Ingénieur logiciel et IA",
+    description:
+      "Je crée des applications IA, des automatisations et des logiciels qui font un vrai travail pour une entreprise. Ingénieur logiciel et IA à Alger.",
+  },
+  notFound: {
+    title: "Page introuvable",
+    text: "Cette page n'existe pas ou a été déplacée.",
+    home: "Retour à l'accueil",
+  },
 };
 // FR_END
 
@@ -959,14 +981,17 @@ const ar: Dictionary = {
     changeLanguage: "تغيير اللغة",
     skip: "انتقل إلى المحتوى",
   },
+  seo: {
+    title: "Amine Aiba · مهندس برمجيات وذكاء اصطناعي",
+    description:
+      "أبني تطبيقات ذكاء اصطناعي وأتمتة وبرمجيات تؤدي عملًا حقيقيًا لمشروعك. مهندس برمجيات وذكاء اصطناعي في الجزائر العاصمة.",
+  },
+  notFound: {
+    title: "الصفحة غير موجودة",
+    text: "هذه الصفحة غير موجودة أو تم نقلها.",
+    home: "العودة إلى الصفحة الرئيسية",
+  },
 };
 // AR_END
 
 export const dictionaries: Record<Lang, Dictionary> = { en, fr, ar };
-
-// Languages shown in the switcher, with their native names.
-export const languageOptions: { code: Lang; label: string }[] = [
-  { code: "en", label: "English" },
-  { code: "fr", label: "Français" },
-  { code: "ar", label: "العربية" },
-];

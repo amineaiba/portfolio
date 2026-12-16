@@ -1,8 +1,10 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { PROJECTS } from "@/lib/projects";
 import { useLanguage } from "@/lib/i18n/LanguageProvider";
+import { localePath } from "@/lib/i18n/languages";
 import Section from "./Section";
 import ProjectVisual from "./ProjectVisual";
 import WhatsAppButton, { WhatsAppIcon } from "./WhatsAppButton";
@@ -12,7 +14,7 @@ import { ExternalLinks, Tags } from "./Work";
 // `index` points at PROJECTS[index] (lib/projects.ts) and at
 // t.projects.items[index] (the translated text).
 export default function ProjectPage({ index }: { index: number }) {
-  const { t } = useLanguage();
+  const { lang, t } = useLanguage();
   const project = PROJECTS[index];
   const item = t.projects.items[index];
   const page = item.page;
@@ -27,9 +29,9 @@ export default function ProjectPage({ index }: { index: number }) {
     <>
       <header className="pb-10 pt-10 md:pt-16">
         <div className="wrap">
-          <a href="/#work" className="link text-[15px]">
+          <Link href={localePath(lang, "/#work")} className="link text-[15px]">
             <span className="arrow-back" aria-hidden="true">&larr;</span> {labels.back}
-          </a>
+          </Link>
           <p className="fade-in mt-6 text-[15px] text-muted">
             {item.name} · {item.kind}
           </p>
@@ -136,9 +138,9 @@ export default function ProjectPage({ index }: { index: number }) {
             <WhatsAppIcon />
             {t.hero.ctaPrimary}
           </WhatsAppButton>
-          <a href={`/work/${PROJECTS[next].slug}`} className="btn btn-line max-sm:w-full">
+          <Link href={localePath(lang, `/work/${PROJECTS[next].slug}`)} className="btn btn-line max-sm:w-full">
             {t.projects.items[next].name} <span className="arrow" aria-hidden="true">&rarr;</span>
-          </a>
+          </Link>
         </div>
       </Section>
     </>

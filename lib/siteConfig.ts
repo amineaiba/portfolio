@@ -36,13 +36,6 @@ export const siteConfig = {
     ["React", "Docker"],
   ],
 
-  // Used for the browser tab title and SEO description.
-  seo: {
-    title: "Amine Aiba · Software and AI engineer",
-    description:
-      "I build AI apps, automations and software that do real work for a business. Software and AI engineer in Algiers.",
-  },
-
   // Nav items: `key` picks the label from the translations (t.nav[key]),
   // `href` is the section it scrolls to. They start with "/" so they also
   // work from a project page.

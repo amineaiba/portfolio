@@ -1,9 +1,13 @@
 "use client";
 
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useLanguage } from "@/lib/i18n/LanguageProvider";
-import { languageOptions, type Lang } from "@/lib/i18n/dictionaries";
+import { languageOptions, localePath, stripLang, type Lang } from "@/lib/i18n/languages";
 
-// Language switch (EN / FR / عربي). It has two shapes:
+// Language switch (EN / FR / عربي). Each language has its own URL
+// (/, /fr, /ar), so the buttons are links to the SAME page in the other
+// language: /work/quotify -> /fr/work/quotify. It has two shapes:
 //  - Phone: ONE round button that shows the current language. Each tap goes
 //    to the next language. Three buttons would not fit beside the Contact
 //    button on a small screen.
@@ -18,29 +22,29 @@ const SHORT_LABEL: Record<Lang, string> = {
 };
 
 export default function LanguageSwitcher() {
-  const { lang, setLang, t } = useLanguage();
+  const { lang, t } = useLanguage();
+  // The current page without its language prefix, like "/work/quotify".
+  const path = stripLang(usePathname());
+  const hrefFor = (code: Lang) => localePath(code, path);
 
   // Phone button: find the current language in the list and move to the next
   // one. `%` wraps around, so after the last language we go back to the first.
-  function goToNextLanguage() {
-    const currentIndex = languageOptions.findIndex((o) => o.code === lang);
-    const next = languageOptions[(currentIndex + 1) % languageOptions.length];
-    setLang(next.code);
-  }
+  const currentIndex = languageOptions.findIndex((o) => o.code === lang);
+  const next = languageOptions[(currentIndex + 1) % languageOptions.length];
 
   return (
     <>
       {/* Phone: one button. */}
-      <button
-        type="button"
-        onClick={goToNextLanguage}
+      <Link
+        href={hrefFor(next.code)}
+        hrefLang={next.code}
         aria-label={t.controls.changeLanguage}
         title={t.controls.changeLanguage}
         className="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-line text-sm font-medium text-ink transition-colors duration-150 hover:bg-panel sm:hidden"
       >
         {/* Arabic uses one letter here so it fits in the circle. */}
         {lang === "ar" ? "ع" : SHORT_LABEL[lang]}
-      </button>
+      </Link>
 
       {/* Wider screens: three buttons in a pill. */}
       <div
@@ -53,21 +57,21 @@ export default function LanguageSwitcher() {
         {languageOptions.map((option) => {
           const active = option.code === lang;
           return (
-            <button
+            <Link
               key={option.code}
-              type="button"
-              onClick={() => setLang(option.code)}
-              aria-pressed={active}
+              href={hrefFor(option.code)}
+              hrefLang={option.code}
+              aria-current={active ? "page" : undefined}
               title={option.label}
               lang={option.code}
-              className={`h-11 min-w-[44px] rounded-full px-2.5 text-sm transition-colors duration-150 ${
+              className={`grid h-11 min-w-[44px] place-items-center rounded-full px-2.5 text-sm transition-colors duration-150 ${
                 active
                   ? "bg-ink font-medium text-on-cta"
                   : "text-muted hover:text-ink"
               }`}
             >
               {SHORT_LABEL[option.code]}
-            </button>
+            </Link>
           );
         })}
       </div>

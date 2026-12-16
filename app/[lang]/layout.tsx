@@ -4,7 +4,9 @@ import { siteConfig } from "@/lib/siteConfig";
 import { ThemeProvider } from "@/components/ThemeProvider";
 import { LanguageProvider } from "@/lib/i18n/LanguageProvider";
 import SkipLink from "@/components/SkipLink";
-import "./globals.css";
+import { dictionaries } from "@/lib/i18n/dictionaries";
+import { LANGS, isLang } from "@/lib/i18n/languages";
+import "../globals.css";
 
 // Fonts are loaded and self-hosted by Next.js. Each one exposes a CSS
 // variable that Tailwind reads (see tailwind.config.ts fontFamily).
@@ -27,34 +29,28 @@ const arabic = Readex_Pro({
   subsets: ["arabic", "latin"],
   variable: "--font-arabic",
   display: "swap",
-  preload: false, // only needed when the visitor picks Arabic
+  preload: false, // only used on the Arabic pages
 });
 
-// SEO + social-share metadata. metadataBase makes the Open Graph image and
-// other relative URLs resolve to the real site.
-export const metadata: Metadata = {
-  metadataBase: new URL(siteConfig.url),
-  title: {
-    default: siteConfig.seo.title,
-    template: `%s · ${siteConfig.name}`,
-  },
-  description: siteConfig.seo.description,
-  authors: [{ name: siteConfig.name }],
-  openGraph: {
-    type: "website",
-    url: siteConfig.url,
-    title: siteConfig.seo.title,
-    description: siteConfig.seo.description,
-    siteName: siteConfig.name,
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: siteConfig.seo.title,
-    description: siteConfig.seo.description,
-  },
-  // Show up nicely to search engines.
-  robots: { index: true, follow: true },
-};
+// One page tree per language: / (English), /fr and /ar. middleware.ts sends
+// unprefixed URLs here as "en", so every page is built ahead of time in
+// all three languages.
+export function generateStaticParams() {
+  return LANGS.map((lang) => ({ lang }));
+}
+
+// Shared SEO defaults. Each page adds its own title, canonical URL and
+// hreflang links (see lib/seo.ts). metadataBase makes the Open Graph image
+// and other relative URLs resolve to the real site.
+export function generateMetadata({ params }: { params: { lang: string } }): Metadata {
+  const t = dictionaries[isLang(params.lang) ? params.lang : "en"];
+  return {
+    metadataBase: new URL(siteConfig.url),
+    title: { default: t.seo.title, template: `%s · ${siteConfig.name}` },
+    description: t.seo.description,
+    authors: [{ name: siteConfig.name }],
+  };
+}
 
 // Browser UI color for mobile (matches the light base / dark base; keep in sync with globals.css).
 export const viewport: Viewport = {
@@ -64,9 +60,10 @@ export const viewport: Viewport = {
   ],
 };
 
-// This script runs BEFORE the page paints. It reads the saved theme and
-// language from localStorage and applies them to <html> so there's no flash
-// of the wrong theme or layout direction on first load. Defaults: light + en.
+// This script runs BEFORE the page paints. It reads the saved theme from
+// localStorage and applies it to <html> so there's no flash of the wrong
+// theme on first load. Default: light. (The language needs no script: it is
+// in the URL, so the server already sends the right lang and dir.)
 const noFlashScript = `
 (function () {
   try {
@@ -74,23 +71,24 @@ const noFlashScript = `
     var root = document.documentElement;
     root.classList.toggle('dark', theme === 'dark');
     root.classList.toggle('light', theme !== 'dark');
-
-    var lang = localStorage.getItem('lang') || 'en';
-    root.lang = lang;
-    root.dir = lang === 'ar' ? 'rtl' : 'ltr';
   } catch (e) {}
 })();
 `;
 
 export default function RootLayout({
   children,
+  params,
 }: {
   children: React.ReactNode;
+  params: { lang: string };
 }) {
+  // middleware.ts only lets en, fr and ar reach this layout.
+  const lang = isLang(params.lang) ? params.lang : "en";
+
   return (
     <html
-      lang="en"
-      dir="ltr"
+      lang={lang}
+      dir={lang === "ar" ? "rtl" : "ltr"}
       // "light" is applied here so the very first server render is already
       // light (matching the default). The script above corrects it if the
       // visitor previously chose dark.
@@ -102,7 +100,7 @@ export default function RootLayout({
       </head>
       <body>
         <ThemeProvider>
-          <LanguageProvider>
+          <LanguageProvider lang={lang} t={dictionaries[lang]}>
             {/* Accessibility: lets keyboard users jump straight to the
                 content. It lives inside LanguageProvider so its text is
                 translated. Hidden until focused. */}

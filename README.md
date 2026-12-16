@@ -51,14 +51,19 @@ variables needed.
 ## Structure
 
 ```
+middleware.ts            # language URLs: / (English), /fr, /ar
 app/
-  layout.tsx             # fonts + page shell + SEO metadata
-  page.tsx               # the home page: sections in order
-  work/[slug]/page.tsx   # one page per project
+  [lang]/layout.tsx      # fonts + page shell + <html lang/dir>
+  [lang]/page.tsx        # the home page: sections in order
+  [lang]/work/[slug]/    # one page per project
+  [lang]/not-found.tsx   # the 404 page
+  [lang]/opengraph-image.tsx  # the share picture
+  sitemap.ts, robots.ts  # for search engines
   globals.css            # colors, fonts, shared classes
 components/              # one file per section + ProjectPage, ProjectVisual
 lib/
   siteConfig.ts          # your personal info (single edit point)
+  seo.ts                 # canonical + hreflang + share tags per page
   projects.ts            # language-neutral project data
   i18n/dictionaries.ts   # all text in three languages
 public/images/           # photo and screenshots

@@ -1,7 +1,9 @@
 "use client";
 
+import Link from "next/link";
 import { MORE_PROJECT, PROJECTS } from "@/lib/projects";
 import { useLanguage } from "@/lib/i18n/LanguageProvider";
+import { localePath } from "@/lib/i18n/languages";
 import Section from "./Section";
 import ProjectVisual from "./ProjectVisual";
 
@@ -12,33 +14,33 @@ import ProjectVisual from "./ProjectVisual";
 //
 // PROJECTS[i] (lib/projects.ts) pairs with t.projects.items[i] by index.
 export default function Work() {
-  const { t } = useLanguage();
+  const { lang, t } = useLanguage();
 
   return (
     <Section id="work" label={t.work.label} title={t.work.heading} wide>
       <div className="mt-12 grid gap-16 md:mt-14 md:gap-24">
         {PROJECTS.map((project, i) => {
           const text = t.projects.items[i];
-          const href = `/work/${project.slug}`;
+          const href = localePath(lang, `/work/${project.slug}`);
           return (
             <article
               key={project.slug}
               className="group grid items-center gap-6 md:grid-cols-[1.2fr_1fr] md:gap-14"
             >
-              <a
+              <Link
                 href={href}
                 tabIndex={-1}
                 aria-hidden="true"
                 className={i % 2 === 1 ? "md:order-2" : ""}
               >
                 <ProjectVisual project={project} name={text.name} />
-              </a>
+              </Link>
               <div>
                 <p className="text-[14px] text-muted">{text.kind}</p>
                 <h3 className="mt-1 text-[28px] leading-[1.15] md:text-[32px]">
-                  <a href={href} className="no-underline hover:underline hover:decoration-1 hover:underline-offset-4">
+                  <Link href={href} className="no-underline hover:underline hover:decoration-1 hover:underline-offset-4">
                     {text.name}
-                  </a>
+                  </Link>
                 </h3>
                 <p className="mt-1.5 font-serif text-[19px] leading-[1.45] text-ink-soft">{text.what}</p>
                 <div className="mt-3.5 grid gap-2.5 text-[16px] text-muted">
@@ -52,9 +54,9 @@ export default function Work() {
                 <div className="flex flex-col items-start gap-3 pt-4">
                   <Tags tags={project.tags} label={t.work.techLabel} />
                   <div className="flex flex-wrap gap-x-5 text-[15px]">
-                    <a href={href} className="link">
+                    <Link href={href} className="link">
                       {t.work.readMore} <span className="arrow" aria-hidden="true">&rarr;</span>
-                    </a>
+                    </Link>
                   </div>
                 </div>
               </div>
