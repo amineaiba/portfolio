@@ -49,7 +49,7 @@ export default function Work() {
                     </p>
                   ))}
                 </div>
-                <div className="flex flex-wrap items-center justify-between gap-x-5 gap-y-1 pt-4">
+                <div className="flex flex-col items-start gap-3 pt-4">
                   <Tags tags={project.tags} label={t.work.techLabel} />
                   <div className="flex flex-wrap gap-x-5 text-[15px]">
                     <a href={href} className="link">

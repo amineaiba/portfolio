@@ -21,8 +21,13 @@ export default function WhatsAppFloat() {
 
   useEffect(() => {
     // Show the button once the visitor has scrolled 70% of one screen height.
+    // Hide it again once the contact block's own WhatsApp button (#contact,
+    // or #next on project pages) is on screen.
     function onScroll() {
-      setVisible(window.scrollY > window.innerHeight * 0.7);
+      const contact = document.getElementById("contact") ?? document.getElementById("next");
+      const button = contact?.querySelector('a[href*="wa.me"]') ?? contact;
+      const atContact = !!button && button.getBoundingClientRect().top < window.innerHeight;
+      setVisible(window.scrollY > window.innerHeight * 0.7 && !atContact);
     }
     onScroll(); // check once on load (the page may open already scrolled)
     window.addEventListener("scroll", onScroll, { passive: true });
