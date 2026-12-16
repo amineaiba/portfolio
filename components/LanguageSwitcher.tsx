@@ -1,13 +1,14 @@
 "use client";
 
-import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useLanguage } from "@/lib/i18n/LanguageProvider";
 import { languageOptions, localePath, stripLang, type Lang } from "@/lib/i18n/languages";
 
 // Language switch (EN / FR / عربي). Each language has its own URL
 // (/, /fr, /ar), so the buttons are links to the SAME page in the other
-// language: /work/quotify -> /fr/work/quotify. It has two shapes:
+// language: /work/quotify -> /fr/work/quotify. Plain <a> links (not next/link):
+// a full page load lets the pre-paint theme script run, so dark mode doesn't
+// flash light while the [lang] root layout mounts again. It has two shapes:
 //  - Phone: ONE round button that shows the current language. Each tap goes
 //    to the next language. Three buttons would not fit beside the Contact
 //    button on a small screen.
@@ -35,16 +36,16 @@ export default function LanguageSwitcher() {
   return (
     <>
       {/* Phone: one button. */}
-      <Link
+      <a
         href={hrefFor(next.code)}
         hrefLang={next.code}
-        aria-label={t.controls.changeLanguage}
+        aria-label={`${SHORT_LABEL[lang]}, ${t.controls.changeLanguage}`}
         title={t.controls.changeLanguage}
         className="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-line text-sm font-medium text-ink transition-colors duration-150 hover:bg-panel sm:hidden"
       >
         {/* Arabic uses one letter here so it fits in the circle. */}
         {lang === "ar" ? "ع" : SHORT_LABEL[lang]}
-      </Link>
+      </a>
 
       {/* Wider screens: three buttons in a pill. */}
       <div
@@ -57,7 +58,7 @@ export default function LanguageSwitcher() {
         {languageOptions.map((option) => {
           const active = option.code === lang;
           return (
-            <Link
+            <a
               key={option.code}
               href={hrefFor(option.code)}
               hrefLang={option.code}
@@ -71,7 +72,7 @@ export default function LanguageSwitcher() {
               }`}
             >
               {SHORT_LABEL[option.code]}
-            </Link>
+            </a>
           );
         })}
       </div>

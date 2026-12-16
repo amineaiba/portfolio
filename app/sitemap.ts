@@ -10,7 +10,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const paths = ["/", ...PROJECTS.map((p) => `/work/${p.slug}`)];
   return paths.flatMap((path) =>
     LANGS.map((lang) => ({
-      url: siteConfig.url + localePath(lang, path),
+      url: (siteConfig.url + localePath(lang, path)).replace(/\/$/, ""),
       alternates: { languages: languageUrls(path) },
     }))
   );

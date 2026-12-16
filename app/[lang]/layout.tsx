@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { notFound } from "next/navigation";
 import { Inter, Newsreader, Readex_Pro } from "next/font/google";
 import { siteConfig } from "@/lib/siteConfig";
 import { ThemeProvider } from "@/components/ThemeProvider";
@@ -82,8 +83,9 @@ export default function RootLayout({
   children: React.ReactNode;
   params: { lang: string };
 }) {
-  // middleware.ts only lets en, fr and ar reach this layout.
-  const lang = isLang(params.lang) ? params.lang : "en";
+  // Paths with a dot (like /foo.php) skip middleware.ts and land here: 404 them.
+  if (!isLang(params.lang)) notFound();
+  const lang = params.lang;
 
   return (
     <html

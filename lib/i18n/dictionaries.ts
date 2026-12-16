@@ -11,7 +11,6 @@
 // -----------------------------------------------------------------------------
 
 import type { Lang } from "./languages";
-export type { Lang };
 
 // The English object defines the shape; fr and ar must match it.
 const en = {
@@ -622,7 +621,7 @@ const fr: Dictionary = {
     toolsLabel: "Mes outils",
     toolGroups: ["IA", "Backend", "Front et mise en ligne"],
     langsLabel: "Je travaille en",
-    langs: "darija, arabe, français, anglais",
+    langs: "derja, arabe, français, anglais",
   },
   faq: {
     label: "FAQ",

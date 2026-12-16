@@ -4,7 +4,7 @@ import { createContext, useContext, useEffect, useState } from "react";
 
 // Simple theme handling: "light" (default) or "dark".
 // The choice is saved in localStorage so it sticks between visits.
-// A small script in app/layout.tsx applies the saved theme before the page
+// A small script in app/[lang]/layout.tsx applies the saved theme before the page
 // paints, which prevents a flash of the wrong theme on first load.
 
 type Theme = "dark" | "light";

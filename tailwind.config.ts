@@ -32,7 +32,7 @@ const config: Config = {
         base: "var(--base)",
       },
       fontFamily: {
-        // Set by next/font in app/layout.tsx. Arabic swaps both to Readex Pro
+        // Set by next/font in app/[lang]/layout.tsx. Arabic swaps both to Readex Pro
         // (see globals.css).
         sans: ["var(--font-sans)", "system-ui", "sans-serif"],
         serif: ["var(--font-serif)", "Georgia", "serif"],

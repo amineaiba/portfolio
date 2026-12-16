@@ -37,16 +37,16 @@ Language-neutral data is paired with its translated text **by array index**, not
 When adding/removing/reordering a project, update **both** lists in the same position, in all three languages for the dictionary side. Keep lengths equal.
 
 ### Page composition
-`app/page.tsx` renders the home page — each section is one component (`components/*.tsx`), composed in order: Hero, Services, Work, How I work, Proof, About, FAQ, Contact. Keep `nav` in `lib/siteConfig.ts` in the same order. `components/Section.tsx` is the shared wrapper (top line, small numbered label, `section-title` heading).
+`app/[lang]/page.tsx` renders the home page — each section is one component (`components/*.tsx`), composed in order: Hero, Services, Work, How I work, Proof, About, FAQ, Contact. Keep `nav` in `lib/siteConfig.ts` in the same order. `components/Section.tsx` is the shared wrapper (top line, small numbered label, `section-title` heading).
 
-Project pages: `app/work/[slug]/page.tsx` (static, one per slug in `lib/projects.ts`) renders `components/ProjectPage.tsx`: Problem → What I built → Result → Screenshots (only if the project has screenshots). `components/ProjectVisual.tsx` draws the picture on each card and page (chat / booking / browser screenshot / transfer); the pictures stay `dir="ltr"` in Arabic because they look like app screens.
+Project pages: `app/[lang]/work/[slug]/page.tsx` (static, one per slug and language) renders `components/ProjectPage.tsx`: Problem → What I built → Result → Screenshots (only if the project has screenshots). `components/ProjectVisual.tsx` draws the picture on each card and page (chat / booking / browser screenshot / transfer); the pictures stay `dir="ltr"` in Arabic because they look like app screens.
 
-Motion: fades and hover only. The hero fades in once on load, the EcomAssistant chat fades in message by message when it is on screen, pictures zoom slowly on card hover, and arrows nudge on hover. Everything stops with `prefers-reduced-motion`.
+Motion: fades and hover only. The hero fades in once on load, the EcomAssistant chat fades in once when it is on screen, pictures zoom slowly on card hover, and arrows nudge on hover. Everything stops with `prefers-reduced-motion`.
 
-### Theme + language (no-flash pattern)
-Both theme (`light`/`dark`) and language (`en`/`fr`/`ar`) are client-side, persisted to `localStorage`, and applied to `<html>` (class for theme, `lang`/`dir` for language — Arabic sets `dir="rtl"` and the layout flips automatically).
+### Language (URL) + theme (no-flash pattern)
+Language comes from the URL: `/` is English, `/fr` and `/ar` are the others. Pages live in `app/[lang]/`; `middleware.ts` serves unprefixed paths from `/en` and redirects `/en/*` to the unprefixed URL. The server renders `<html lang dir>` (Arabic is `dir="rtl"`), and `app/[lang]/layout.tsx` passes `lang` and only that language's dictionary to `lib/i18n/LanguageProvider.tsx`. Components read it with `useLanguage()` (`{ lang, t }`). Internal links use `localePath(lang, path)` from `lib/i18n/languages.ts`. SEO tags per page come from `lib/seo.ts`.
 
-Key detail: an inline `noFlashScript` in `app/layout.tsx` runs **before paint** to set the saved theme/lang on `<html>`, preventing a flash of the wrong theme/direction. The React providers (`components/ThemeProvider.tsx`, `lib/i18n/LanguageProvider.tsx`) then sync their state to match on mount. If you change how theme/lang are stored, update the pre-paint script AND the provider together. Components read state via the `useTheme()` and `useLanguage()` hooks — `useLanguage()` returns the active dictionary as `t`.
+Theme (`light`/`dark`) is client-side in `localStorage`. An inline `noFlashScript` in `app/[lang]/layout.tsx` sets it on `<html>` **before paint**, then `components/ThemeProvider.tsx` syncs on mount. Change both together. The language switcher uses plain `<a>` links (full reload) so this script runs and dark mode doesn't flash.
 
 ### Styling
 The look is "Editorial": cream page, near-black ink, serif headings (Newsreader), Inter for body text. Arabic swaps both fonts to Readex Pro (Newsreader and Inter have no Arabic letters); see `:root[lang="ar"]` in `app/globals.css`. Pictures sit on a warm `panel` box with soft shadows, so the page is calm but not flat. The main button is near-black by day and cream at night.
