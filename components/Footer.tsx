@@ -3,8 +3,7 @@
 import { siteConfig } from "@/lib/siteConfig";
 import { useLanguage } from "@/lib/i18n/LanguageProvider";
 
-// Footer: name + role, socials, copyright. A social with an empty link in
-// lib/siteConfig.ts is hidden (Discord has no link, so it shows as text).
+// Footer: name + role, socials, copyright.
 export default function Footer() {
   const { t } = useLanguage();
 
@@ -19,18 +18,6 @@ export default function Footer() {
         </div>
         <ul className="flex flex-wrap items-center gap-x-6 gap-y-2" dir="ltr">
           <li><a className="link" href={siteConfig.links.instagram} target="_blank" rel="noopener noreferrer">Instagram</a></li>
-          <li>
-            {siteConfig.links.discordId ? (
-              <a className="link" href={`https://discord.com/users/${siteConfig.links.discordId}`} target="_blank" rel="noopener noreferrer">
-                Discord
-              </a>
-            ) : (
-              <>Discord: <span className="text-ink">{siteConfig.links.discord}</span></>
-            )}
-          </li>
-          {siteConfig.links.telegram && (
-            <li><a className="link" href={siteConfig.links.telegram} target="_blank" rel="noopener noreferrer">Telegram</a></li>
-          )}
         </ul>
         <div>{t.footer.copy}</div>
       </div>

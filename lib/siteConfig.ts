@@ -23,15 +23,10 @@ export const siteConfig = {
   // The same number, written for people to read.
   whatsappDisplay: "+213 561 56 31 64",
 
-  // Social / profile links. Leave a value empty ("") to show "Soon".
+  // Social / profile links.
   links: {
     github: "https://github.com/amineaiba",
     instagram: "https://www.instagram.com/amine__aiba/",
-    discord: "amine__ab",
-    // Discord links need the numeric user ID, not the name. Empty = the name
-    // shows as plain text. TODO Amine: add your ID.
-    discordId: "",
-    telegram: "", // TODO Amine: add your Telegram link
   },
 
   // Shown in the About card, one row per group. Group names live in the
