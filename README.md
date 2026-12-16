@@ -39,11 +39,6 @@ Most changes are data edits. You rarely need to touch the components.
 | Colors (light and dark)                   | `app/globals.css`              |
 | Images                                    | `public/images/`               |
 
-### Still to fill in
-
-- **Telegram**: add your link in `lib/siteConfig.ts` (`links.telegram`).
-- **Domain**: set your real URL in `lib/siteConfig.ts` (`url`).
-
 ---
 
 ## Deploy (Vercel)

@@ -10,9 +10,8 @@ export type NavKey = "services" | "work" | "process" | "about" | "faq";
 export const siteConfig = {
   name: "Amine Aiba",
 
-  // The site's public URL. Used for SEO / social-share metadata.
-  // TODO Amine: change this to your real domain once deployed.
-  url: "https://amineaiba.vercel.app",
+  // The canonical domain: every SEO link (canonical, hreflang, sitemap) uses it.
+  url: "https://amineaiba.dev",
 
   // Public email shown in the contact section.
   email: "amineaiba75@gmail.com",

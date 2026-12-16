@@ -14,7 +14,6 @@ export type Lang = "en" | "fr" | "ar";
 
 // The English object defines the shape; fr and ar must match it.
 const en = {
-  roleShort: "Software and AI engineer",
   nav: {
     services: "Services",
     work: "Work",
@@ -100,7 +99,6 @@ const en = {
       result: "Result",
       screenshots: "Screenshots",
       nextHeading: "Want something like this?",
-      otherWork: "See other work",
     },
     items: [
       {
@@ -336,7 +334,6 @@ export type Dictionary = typeof en;
 
 // FR_START
 const fr: Dictionary = {
-  roleShort: "Ingénieur logiciel et IA",
   nav: {
     services: "Services",
     work: "Projets",
@@ -420,7 +417,6 @@ const fr: Dictionary = {
       result: "Résultat",
       screenshots: "Captures d'écran",
       nextHeading: "Un projet du même genre ?",
-      otherWork: "Voir d'autres projets",
     },
     items: [
       {
@@ -652,7 +648,6 @@ const fr: Dictionary = {
 
 // AR_START
 const ar: Dictionary = {
-  roleShort: "مهندس برمجيات وذكاء اصطناعي",
   nav: {
     services: "الخدمات",
     work: "أعمالي",
@@ -738,7 +733,6 @@ const ar: Dictionary = {
       result: "النتيجة",
       screenshots: "صور من التطبيق",
       nextHeading: "تريد شيئًا كهذا؟",
-      otherWork: "شاهد مشاريع أخرى",
     },
     items: [
       {
