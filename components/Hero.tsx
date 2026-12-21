@@ -39,6 +39,7 @@ export default function Hero() {
             width={720}
             height={901}
             priority
+            quality={90} // the default (75) makes hair and skin look soft
             sizes="(min-width: 768px) 300px, 96px"
             className="aspect-square w-full rounded-[10px] bg-panel object-cover object-[center_20%] md:aspect-[4/5]"
           />
