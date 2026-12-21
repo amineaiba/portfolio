@@ -43,8 +43,10 @@ Most changes are data edits. You rarely need to touch the components.
 
 ## Deploy (Vercel)
 
-Push to GitHub and import the repo at https://vercel.com. No environment
-variables needed.
+Vercel is connected to this repo. No environment variables needed.
+
+- Each pull request gets a build and a preview link.
+- Each merge to `main` goes live at https://amineaiba.vercel.app.
 
 ---
 
