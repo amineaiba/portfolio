@@ -11,10 +11,10 @@ export default function Hero() {
   const { t } = useLanguage();
 
   return (
-    <section id="top" className="pb-14 pt-12 md:pb-20 md:pt-20">
-      <div className="wrap grid items-center gap-10 md:grid-cols-[minmax(0,1fr)_300px] md:gap-[clamp(48px,7vw,112px)]">
+    <section id="top" className="pb-12 pt-10 md:pb-20 md:pt-16">
+      <div className="wrap grid items-center gap-10 md:grid-cols-[minmax(0,1fr)_280px] md:gap-[clamp(40px,5vw,80px)] lg:grid-cols-[minmax(0,1fr)_380px]">
         <div>
-          <h1 className="fade-in mb-6 max-w-[16ch] text-[38px] leading-[1.06] tracking-[-0.025em] sm:text-[48px] lg:text-[62px]">
+          <h1 className="fade-in mb-6 max-w-[18ch] text-[40px] leading-[1.04] tracking-[-0.025em] sm:text-[50px] lg:text-[64px] xl:text-[72px]">
             {t.hero.title}
           </h1>
           <p className="fade-in fade-in-2 max-w-[50ch] text-[18px] text-muted md:text-[19px]">
@@ -40,7 +40,7 @@ export default function Hero() {
             height={901}
             priority
             quality={90} // the default (75) makes hair and skin look soft
-            sizes="(min-width: 768px) 300px, 96px"
+            sizes="(min-width: 1024px) 380px, (min-width: 768px) 280px, 96px"
             className="aspect-square w-full rounded-[10px] bg-panel object-cover object-[center_20%] md:aspect-[4/5]"
           />
           <ul className="text-[14.5px] leading-[1.6] text-muted">

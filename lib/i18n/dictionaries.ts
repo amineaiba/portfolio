@@ -31,7 +31,6 @@ const en = {
     facts: ["Algiers, Algeria", "Available for freelance"],
   },
   services: {
-    label: "Services",
     heading: "What I can build for you.",
     items: [
       {
@@ -59,7 +58,6 @@ const en = {
     askMessage: "Hi Amine, I would like to talk about: ",
   },
   work: {
-    label: "Work",
     heading: "Things I've built.",
     readMore: "Read the project",
     github: "GitHub",
@@ -268,7 +266,6 @@ const en = {
     ],
   },
   process: {
-    label: "How I work",
     heading: "Simple, and no surprises.",
     steps: [
       { title: "We talk", text: "You tell me the problem on WhatsApp or a call. I ask questions until it is clear." },
@@ -285,7 +282,6 @@ const en = {
     work: "Website update: clearer pages, class tables that work on phones.",
   },
   about: {
-    label: "About",
     heading: "Why work with me.",
     lead: "I build software for businesses: apps your team uses every day, and AI where it saves you time.",
     points: [
@@ -299,7 +295,6 @@ const en = {
     langs: "Derja, Arabic, French, English",
   },
   faq: {
-    label: "FAQ",
     heading: "What people ask me.",
     items: [
       { q: "How much does it cost?", a: "It depends on the size of the project. After our first talk I send you one fixed price, so you know the full cost before we start." },
@@ -366,7 +361,6 @@ const fr: Dictionary = {
     facts: ["Alger, Algérie", "Disponible en freelance"],
   },
   services: {
-    label: "Services",
     heading: "Ce que je peux faire pour vous.",
     items: [
       {
@@ -394,7 +388,6 @@ const fr: Dictionary = {
     askMessage: "Bonjour Amine, j'aimerais parler de : ",
   },
   work: {
-    label: "Projets",
     heading: "Ce que j'ai réalisé.",
     readMore: "Voir le projet",
     github: "GitHub",
@@ -601,7 +594,6 @@ const fr: Dictionary = {
     ],
   },
   process: {
-    label: "Ma méthode",
     heading: "Simple et sans surprise.",
     steps: [
       { title: "On discute", text: "Vous m'expliquez le problème, sur WhatsApp ou au téléphone. Je pose des questions jusqu'à ce que tout soit clair." },
@@ -618,7 +610,6 @@ const fr: Dictionary = {
     work: "Mise à jour du site : pages plus claires, tableaux des cours lisibles sur téléphone.",
   },
   about: {
-    label: "À propos",
     heading: "Pourquoi travailler avec moi.",
     lead: "Je crée des logiciels pour les entreprises : des applications que votre équipe utilise chaque jour, et de l'IA là où elle vous fait gagner du temps.",
     points: [
@@ -632,7 +623,6 @@ const fr: Dictionary = {
     langs: "derja, arabe, français, anglais",
   },
   faq: {
-    label: "FAQ",
     heading: "Ce qu'on me demande souvent.",
     items: [
       { q: "Combien ça coûte ?", a: "Ça dépend de la taille du projet. Après notre premier échange, je vous envoie un prix fixe. Vous savez donc ce que ça coûte avant de commencer." },
@@ -694,7 +684,6 @@ const ar: Dictionary = {
     facts: ["الجزائر العاصمة", "متاح للعمل الحر"],
   },
   services: {
-    label: "الخدمات",
     heading: "ماذا يمكنني أن أنجز لك؟",
     items: [
       {
@@ -722,7 +711,6 @@ const ar: Dictionary = {
     askMessage: "مرحبًا أمين، أودّ أن أسألك عن: ",
   },
   work: {
-    label: "أعمالي",
     heading: "مشاريع أنجزتها.",
     readMore: "تفاصيل المشروع",
     github: "GitHub",
@@ -931,7 +919,6 @@ const ar: Dictionary = {
     ],
   },
   process: {
-    label: "كيف أعمل",
     heading: "خطوات بسيطة، بلا مفاجآت.",
     steps: [
       { title: "نتحدث", text: "تشرح لي المشكلة على WhatsApp أو في مكالمة، وأسألك حتى يتضح لي كل شيء." },
@@ -948,7 +935,6 @@ const ar: Dictionary = {
     work: "تحديث الموقع: صفحات أوضح، وجداول دروس تُقرأ على الهاتف.",
   },
   about: {
-    label: "من أنا",
     heading: "لماذا تعمل معي؟",
     lead: "أطوّر برمجيات للمؤسسات: تطبيقات يستعملها فريقك كل يوم، وذكاء اصطناعي حيث يوفّر عليك الوقت.",
     points: [
@@ -962,7 +948,6 @@ const ar: Dictionary = {
     langs: "الدارجة، العربية، الفرنسية، الإنجليزية",
   },
   faq: {
-    label: "أسئلة شائعة",
     heading: "أسئلة تتكرر.",
     items: [
       { q: "كم يكلّف المشروع؟", a: "حسب حجم العمل. بعد حديثنا الأول أرسل لك سعرًا ثابتًا، فتعرف التكلفة كاملة قبل أن نبدأ." },

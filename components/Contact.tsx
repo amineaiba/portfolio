@@ -5,8 +5,8 @@ import { useLanguage } from "@/lib/i18n/LanguageProvider";
 import Section from "./Section";
 import WhatsAppButton, { WhatsAppIcon } from "./WhatsAppButton";
 
-// CONTACT — WhatsApp first (the big button), an "Available" line, then a
-// short list: WhatsApp, email, GitHub. Socials live in the footer.
+// CONTACT — the dark band that closes the page. WhatsApp first (the big
+// button) with an "Available" line on one side, a short list on the other: WhatsApp, email, GitHub. Socials live in the footer.
 export default function Contact() {
   const { t } = useLanguage();
   const { links } = siteConfig;
@@ -18,45 +18,46 @@ export default function Contact() {
   ];
 
   return (
-    <Section id="contact" label={t.contact.label} title={t.contact.heading}>
-      <p className="mt-4 max-w-[56ch] text-[18px] text-muted">{t.contact.sub}</p>
-
-      <div className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-4">
-        <WhatsAppButton className="btn btn-main max-sm:w-full">
-          <WhatsAppIcon />
-          {t.hero.ctaPrimary}
-        </WhatsAppButton>
-        <p className="inline-flex items-center gap-2.5 text-[15px] text-muted">
-          <span aria-hidden="true" className="h-2 w-2 rounded-full" style={{ background: "var(--wa)" }} />
-          {t.contact.available}
-        </p>
-      </div>
-
-      <dl className="mt-10 max-w-[760px] border-t border-ink">
-        <Row label={t.contact.whatsappLabel}>
-          <WhatsAppButton className="link">
-            <span dir="ltr">{siteConfig.whatsappDisplay}</span>
+    <Section id="contact" className="band" wide title={t.contact.heading}>
+      <div className="mt-5 grid gap-12 lg:grid-cols-2 lg:gap-20">
+        <div>
+          <p className="max-w-[40ch] text-[18px] text-muted md:text-[20px]">{t.contact.sub}</p>
+          <WhatsAppButton className="btn btn-main mt-8 max-sm:w-full">
+            <WhatsAppIcon />
+            {t.hero.ctaPrimary}
           </WhatsAppButton>
-        </Row>
-        {rows.map((row) => (
-          <Row key={row.label} label={row.label}>
-            {row.href ? (
-              <a
-                className="link"
-                href={row.href}
-                dir="ltr"
-                {...(row.href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-              >
-                {row.text}
-              </a>
-            ) : (
-              <span dir="ltr" className="inline-flex min-h-[44px] items-center font-medium">
-                {row.text}
-              </span>
-            )}
+          <p className="mt-5 flex items-center gap-2.5 text-[15px] text-muted">
+            <span aria-hidden="true" className="h-2 w-2 rounded-full" style={{ background: "var(--wa)" }} />
+            {t.contact.available}
+          </p>
+        </div>
+
+        <dl className="border-t border-ink">
+          <Row label={t.contact.whatsappLabel}>
+            <WhatsAppButton className="link">
+              <span dir="ltr">{siteConfig.whatsappDisplay}</span>
+            </WhatsAppButton>
           </Row>
-        ))}
-      </dl>
+          {rows.map((row) => (
+            <Row key={row.label} label={row.label}>
+              {row.href ? (
+                <a
+                  className="link"
+                  href={row.href}
+                  dir="ltr"
+                  {...(row.href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                >
+                  {row.text}
+                </a>
+              ) : (
+                <span dir="ltr" className="inline-flex min-h-[44px] items-center font-medium">
+                  {row.text}
+                </span>
+              )}
+            </Row>
+          ))}
+        </dl>
+      </div>
     </Section>
   );
 }
