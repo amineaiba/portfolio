@@ -40,7 +40,8 @@ export default function Hero() {
             height={901}
             priority
             quality={90} // the default (75) makes hair and skin look soft
-            sizes="(min-width: 1024px) 380px, (min-width: 768px) 280px, 96px"
+            // about 1.5x the shown size: the browser gets a bigger file, so the photo stays sharp
+            sizes="(min-width: 1024px) 600px, (min-width: 768px) 450px, 150px"
             className="aspect-square w-full rounded-[10px] bg-panel object-cover object-[center_20%] md:aspect-[4/5]"
           />
           <ul className="text-[14.5px] leading-[1.6] text-muted">

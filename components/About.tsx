@@ -4,45 +4,42 @@ import { siteConfig } from "@/lib/siteConfig";
 import { useLanguage } from "@/lib/i18n/LanguageProvider";
 import Section from "./Section";
 
-// ABOUT — one lead line, three short points, and a card with my tools and languages.
+// ABOUT — who I am in one line, three short points, then my tools and languages.
 export default function About() {
   const { t } = useLanguage();
 
   return (
-    <Section id="about" title={t.about.heading} wide>
-      <div className="mt-8 grid items-start gap-10 lg:grid-cols-[minmax(0,1fr)_320px] lg:gap-14">
-        <div className="max-w-[60ch]">
-          <p className="font-serif text-[24px] leading-[1.3] md:text-[28px]">{t.about.lead}</p>
-          <ul className="mt-8 grid gap-5">
-            {t.about.points.map((point) => (
-              <li key={point.title} className="border-s-2 border-ink ps-4">
-                <h3 className="font-sans text-[17px] font-semibold md:text-[18px]">{point.title}</h3>
-                <p className="mt-1 text-[16px] text-muted md:text-[17px]">{point.text}</p>
-              </li>
-            ))}
-          </ul>
-        </div>
+    <Section id="about" title={t.about.heading}>
+      <p className="max-w-[30ch] font-serif text-[26px] leading-[1.25] md:text-[34px]">{t.about.lead}</p>
 
-        <aside className="tile p-5">
-          <h3 className="text-[19px]">{t.about.toolsLabel}</h3>
-          <dl className="mt-4 grid gap-4">
-            {siteConfig.tools.map((group, i) => (
-              <div key={t.about.toolGroups[i]}>
-                <dt className="text-[13px] font-medium text-muted">{t.about.toolGroups[i]}</dt>
-                <dd dir="ltr" className="mt-1.5 flex flex-wrap gap-1.5 rtl:justify-end">
-                  {group.map((tool) => (
-                    <span key={tool} className="pill">{tool}</span>
-                  ))}
-                </dd>
-              </div>
-            ))}
-            <div className="border-t border-line pt-4">
-              <dt className="text-[13px] font-medium text-muted">{t.about.langsLabel}</dt>
-              <dd className="mt-1 text-[15px]">{t.about.langs}</dd>
-            </div>
-          </dl>
-        </aside>
-      </div>
+      <ul className="mt-10 grid gap-7 border-t border-ink pt-7 md:grid-cols-3 md:gap-8">
+        {t.about.points.map((point) => (
+          <li key={point.title}>
+            <h3 className="font-sans text-[17px] font-semibold">{point.title}</h3>
+            <p className="mt-1.5 text-[16px] text-muted">{point.text}</p>
+          </li>
+        ))}
+      </ul>
+
+      <h3 className="mt-12 text-[22px]">{t.about.toolsLabel}</h3>
+      <dl className="mt-4 border-t border-line">
+        {siteConfig.tools.map((group, i) => (
+          <Row key={t.about.toolGroups[i]} label={t.about.toolGroups[i]}>
+            <span dir="ltr">{group.join(" · ")}</span>
+          </Row>
+        ))}
+        <Row label={t.about.langsLabel}>{t.about.langs}</Row>
+      </dl>
     </Section>
+  );
+}
+
+// One line of the list: the label on the start side, the value next to it.
+function Row({ label, children }: { label: string; children: React.ReactNode }) {
+  return (
+    <div className="grid gap-1 border-b border-line py-3.5 sm:grid-cols-[180px_minmax(0,1fr)] sm:gap-6">
+      <dt className="text-[15px] text-muted">{label}</dt>
+      <dd className="text-[16px]">{children}</dd>
+    </div>
   );
 }

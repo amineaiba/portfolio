@@ -282,12 +282,12 @@ const en = {
     work: "Website update: clearer pages, class tables that work on phones.",
   },
   about: {
-    heading: "Why work with me.",
-    lead: "I build software for businesses: apps your team uses every day, and AI where it saves you time.",
+    heading: "About me.",
+    lead: "I'm Amine, from Algiers. I build apps your team uses every day, and AI where it saves you time.",
     points: [
       { title: "It works every day", text: "Not only on demo day. I test everything before it reaches your clients." },
       { title: "Straight answers", text: "If there's a simpler way to solve your problem, I'll tell you." },
-      { title: "Software engineering", text: "4th-year student at USTHB, Algiers." },
+      { title: "You talk to me directly", text: "The person you message is the person who builds your project." },
     ],
     toolsLabel: "Tools I use",
     toolGroups: ["AI", "Backend", "Front and deploy"],
@@ -610,12 +610,12 @@ const fr: Dictionary = {
     work: "Mise à jour du site : pages plus claires, tableaux des cours lisibles sur téléphone.",
   },
   about: {
-    heading: "Pourquoi travailler avec moi.",
-    lead: "Je crée des logiciels pour les entreprises : des applications que votre équipe utilise chaque jour, et de l'IA là où elle vous fait gagner du temps.",
+    heading: "À propos de moi.",
+    lead: "Je suis Amine, d'Alger. Je crée des applications que votre équipe utilise chaque jour, et de l'IA là où elle vous fait gagner du temps.",
     points: [
       { title: "Ça marche tous les jours", text: "Pas seulement le jour de la démo. Je teste tout avant que ça arrive à vos clients." },
       { title: "Des réponses franches", text: "S'il y a plus simple pour régler votre problème, je vous le dirai." },
-      { title: "Génie logiciel", text: "Étudiant en 4e année à l'USTHB, Alger." },
+      { title: "Vous me parlez directement", text: "La personne à qui vous écrivez est celle qui construit votre projet." },
     ],
     toolsLabel: "Mes outils",
     toolGroups: ["IA", "Backend", "Front et mise en ligne"],
@@ -935,12 +935,12 @@ const ar: Dictionary = {
     work: "تحديث الموقع: صفحات أوضح، وجداول دروس تُقرأ على الهاتف.",
   },
   about: {
-    heading: "لماذا تعمل معي؟",
-    lead: "أطوّر برمجيات للمؤسسات: تطبيقات يستعملها فريقك كل يوم، وذكاء اصطناعي حيث يوفّر عليك الوقت.",
+    heading: "من أنا",
+    lead: "أنا أمين، من الجزائر العاصمة. أطوّر تطبيقات يستعملها فريقك كل يوم، وحلول ذكاء اصطناعي توفّر عليك الوقت.",
     points: [
       { title: "يعمل كل يوم", text: "وليس يوم العرض فقط. أختبر كل شيء قبل أن يصل إلى زبائنك." },
       { title: "أجوبة صريحة", text: "إن كان لمشكلتك حلّ أبسط، فسأخبرك به." },
-      { title: "هندسة البرمجيات", text: "طالب في السنة الرابعة بجامعة USTHB، الجزائر." },
+      { title: "تتحدث معي مباشرة", text: "من تراسله هو نفسه من يبني مشروعك." },
     ],
     toolsLabel: "أدواتي",
     toolGroups: ["الذكاء الاصطناعي", "برمجة الخادم", "الواجهات والنشر"],
