@@ -49,11 +49,11 @@ Language comes from the URL: `/` is English, `/fr` and `/ar` are the others. Pag
 Theme (`light`/`dark`) is client-side in `localStorage`. An inline `noFlashScript` in `app/[lang]/layout.tsx` sets it on `<html>` **before paint**, then `components/ThemeProvider.tsx` syncs on mount. Change both together. The language switcher uses plain `<a>` links (full reload) so this script runs and dark mode doesn't flash.
 
 ### Styling
-The look is "Editorial": cream page, near-black ink, serif headings (Newsreader), Inter for body text. Arabic swaps both fonts to Readex Pro (Newsreader and Inter have no Arabic letters); see `:root[lang="ar"]` in `app/globals.css`. Pictures sit on a warm `panel` box with soft shadows, so the page is calm but not flat. There is no accent color. Warm near-black does that job: the main button (cream at night), the services panel, the WhatsApp chat picture and the closing contact band. The `band` class makes a dark area: it swaps the color variables, so text, lines and buttons inside turn light by themselves.
+The look is "Editorial": cream page, near-black ink, serif headings (Newsreader), Inter for body text. Arabic swaps both fonts to Readex Pro (Newsreader and Inter have no Arabic letters); see `:root[lang="ar"]` in `app/globals.css`. Pictures sit on a warm `panel` box with soft shadows, so the page is calm but not flat. There is no accent color. Warm near-black does that job: the main button (cream at night), the services panel and the closing contact band. The `band` class makes a dark area: it swaps the color variables, so text, lines and buttons inside turn light by themselves.
 
 Colors are CSS variables in `app/globals.css` (light on `:root`, dark on `:root.dark`), mapped in `tailwind.config.ts`: `bg-base`, `bg-panel`, `bg-card`, `text-ink`, `text-ink-soft`, `text-muted`, `border-line`, `bg-cta`/`text-on-cta`, `ok`/`warn` pills, `wa` (WhatsApp green, only inside chat pictures). Use these tokens, not raw colors, so both themes work.
 
-Shared classes live in `app/globals.css`: `wrap`, `band`, `section-title`, `btn` + `btn-main` / `btn-line` / `btn-sm`, `link`, `arrow`, `visual` (+ `visual-bleed`, `visual-dark`), `browser`, `tile`, `pill`, `chat`, `msg`.
+Shared classes live in `app/globals.css`: `wrap`, `band`, `section-title`, `btn` + `btn-main` / `btn-line` / `btn-sm`, `link`, `arrow`, `visual` (+ `visual-bleed`), `browser`, `tile`, `pill`, `chat`, `msg`.
 
 Rules: round = you can press it (`rounded-full`). Use logical utilities (`ps-`, `pe-`, `ms-`, `me-`, `start-`, `end-`) so Arabic flips by itself.
 

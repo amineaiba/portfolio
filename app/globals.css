@@ -181,8 +181,6 @@
   }
   /* A screenshot pinned to the top that runs off the bottom edge. */
   .visual-bleed { @apply items-start pb-0 md:pb-0 sm:pb-0; }
-  /* The WhatsApp chat sits on the dark color. */
-  .visual-dark { background: var(--band); }
   /* Slow zoom on hover (cards only). */
   .zoom { transition: transform 1.2s var(--ease); }
   .group:hover .zoom { transform: scale(1.03); }

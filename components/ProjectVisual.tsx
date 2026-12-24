@@ -24,10 +24,9 @@ export default function ProjectVisual({
   className?: string;
 }) {
   const bleed = project.visual === "browser" ? "visual-bleed" : "";
-  const dark = project.visual === "chat" ? "visual-dark" : "";
 
   return (
-    <div className={`visual ${bleed} ${dark} ${className}`} dir="ltr">
+    <div className={`visual ${bleed} ${className}`} dir="ltr">
       {project.visual === "chat" && <Chat />}
       {project.visual === "booking" && <Booking />}
       {project.visual === "transfer" && <Transfer />}
