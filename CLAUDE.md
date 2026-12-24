@@ -37,7 +37,7 @@ Language-neutral data is paired with its translated text **by array index**, not
 When adding/removing/reordering a project, update **both** lists in the same position, in all three languages for the dictionary side. Keep lengths equal.
 
 ### Page composition
-`app/[lang]/page.tsx` renders the home page — each section is one component (`components/*.tsx`), composed in order: Hero, Services, Work, How I work, Proof, About, FAQ, Contact. Keep `nav` in `lib/siteConfig.ts` in the same order. `components/Section.tsx` is the shared wrapper (top line, small numbered label, `section-title` heading).
+`app/[lang]/page.tsx` renders the home page — each section is one component (`components/*.tsx`), composed in order: Hero, Services, Work, How I work, About, FAQ, Contact. Keep `nav` in `lib/siteConfig.ts` in the same order. `components/Section.tsx` is the shared wrapper (heading beside the content, or on top with `wide`; optional small `label`). The client quote (`components/Proof.tsx`) is hidden: do not put it back unless Amine asks.
 
 Project pages: `app/[lang]/work/[slug]/page.tsx` (static, one per slug and language) renders `components/ProjectPage.tsx`: Problem → What I built → Result → Screenshots (only if the project has screenshots). `components/ProjectVisual.tsx` draws the picture on each card and page (chat / booking / browser screenshot / transfer); the pictures stay `dir="ltr"` in Arabic because they look like app screens.
 
@@ -49,11 +49,11 @@ Language comes from the URL: `/` is English, `/fr` and `/ar` are the others. Pag
 Theme (`light`/`dark`) is client-side in `localStorage`. An inline `noFlashScript` in `app/[lang]/layout.tsx` sets it on `<html>` **before paint**, then `components/ThemeProvider.tsx` syncs on mount. Change both together. The language switcher uses plain `<a>` links (full reload) so this script runs and dark mode doesn't flash.
 
 ### Styling
-The look is "Editorial": cream page, near-black ink, serif headings (Newsreader), Inter for body text. Arabic swaps both fonts to Readex Pro (Newsreader and Inter have no Arabic letters); see `:root[lang="ar"]` in `app/globals.css`. Pictures sit on a warm `panel` box with soft shadows, so the page is calm but not flat. The main button is near-black by day and cream at night.
+The look is "Editorial": cream page, near-black ink, serif headings (Newsreader), Inter for body text. Arabic swaps both fonts to Readex Pro (Newsreader and Inter have no Arabic letters); see `:root[lang="ar"]` in `app/globals.css`. Pictures sit on a warm `panel` box with soft shadows, so the page is calm but not flat. There is no accent color. Warm near-black does that job: the main button (cream at night), the services panel and the closing contact band. The `band` class makes a dark area: it swaps the color variables, so text, lines and buttons inside turn light by themselves.
 
 Colors are CSS variables in `app/globals.css` (light on `:root`, dark on `:root.dark`), mapped in `tailwind.config.ts`: `bg-base`, `bg-panel`, `bg-card`, `text-ink`, `text-ink-soft`, `text-muted`, `border-line`, `bg-cta`/`text-on-cta`, `ok`/`warn` pills, `wa` (WhatsApp green, only inside chat pictures). Use these tokens, not raw colors, so both themes work.
 
-Shared classes live in `app/globals.css`: `wrap`, `section-title`, `btn` + `btn-main` / `btn-line` / `btn-sm`, `link`, `arrow`, `visual` (+ `visual-bleed`), `browser`, `tile`, `pill`, `chat`, `msg`.
+Shared classes live in `app/globals.css`: `wrap`, `band`, `section-title`, `btn` + `btn-main` / `btn-line` / `btn-sm`, `link`, `arrow`, `visual` (+ `visual-bleed`), `browser`, `tile`, `pill`, `chat`, `msg`.
 
 Rules: round = you can press it (`rounded-full`). Use logical utilities (`ps-`, `pe-`, `ms-`, `me-`, `start-`, `end-`) so Arabic flips by itself.
 

@@ -23,6 +23,7 @@
   --cta: #1b1a17; /* main button: near-black */
   --cta-hover: #3a3832;
   --on-cta: #f6f2ea;
+  --band: #1f1d19; /* dark panel and closing band */
 
   --ok: #dcefd9; /* green pill */
   --on-ok: #1f5e3f;
@@ -49,6 +50,7 @@
   --cta: #eee8dc;
   --cta-hover: #ffffff;
   --on-cta: #151412;
+  --band: #2a2620;
 
   --ok: #23392c;
   --on-ok: #9fd8b5;
@@ -59,6 +61,22 @@
   --chat: #24211d;
 
   --shadow: 0 1px 0 rgb(0 0 0 / 0.3), 0 18px 40px -16px rgb(0 0 0 / 0.7);
+}
+
+/* Dark area (services panel, contact). It swaps the color variables, so
+   everything inside (text, lines, buttons) turns light by itself. */
+.band {
+  --ink: #f4efe4;
+  --ink-soft: #ddd6c8;
+  --muted: #b8b0a2;
+  --line: #47423a;
+  --base: var(--band);
+  --cta: #f4efe4;
+  --cta-hover: #ffffff;
+  --on-cta: #1b1a17;
+  --wa: #7fdcaa;
+  background: var(--band);
+  color: var(--ink);
 }
 
 /* Arabic: Newsreader and Inter have no Arabic letters, so both swap to
@@ -101,7 +119,7 @@
 @layer components {
   /* Page container. */
   .wrap {
-    @apply mx-auto w-full max-w-[1120px] px-5 sm:px-8 lg:px-12;
+    @apply mx-auto w-full max-w-[1200px] px-5 sm:px-8 lg:px-12;
   }
 
   /* Buttons: round = you can press it. */
@@ -150,7 +168,7 @@
 
   /* Section heading (h2). */
   .section-title {
-    @apply max-w-[22ch] text-[32px] leading-[1.12] md:text-[44px];
+    @apply max-w-[22ch] text-[34px] leading-[1.1] md:text-[50px];
   }
 
   /* The warm box behind every project picture. No overflow:hidden, so the box
@@ -196,7 +214,7 @@
   .msg-me { @apply justify-self-end; background: var(--bubble); }
   .msg-sys { @apply justify-self-center bg-transparent p-0.5 text-[12.5px] font-semibold; color: var(--wa); }
 
-  /* Services: big type rows + a dark panel (it turns light in dark mode). */
+  /* Services: big type rows + a dark panel (.band). */
   .svc-row {
     @apply flex w-full items-center justify-between gap-4 py-5 text-start md:py-7;
     color: var(--muted);
@@ -240,19 +258,11 @@
   .svc-drawer.is-open { grid-template-rows: 1fr; }
   .svc-panel {
     @apply rounded-[18px] p-7 md:p-9;
-    background: var(--ink);
-    color: var(--base);
-    box-shadow: var(--shadow);
   }
-  .svc-dim { opacity: 0.68; }
   .proof { background: var(--ink); color: var(--base); }
   /* In dark mode the ink band would be the brightest block on the page. */
   .dark .proof { background: var(--panel); color: var(--ink); }
-  /* The focus ring is ink, so on the ink panel it must switch to base. */
-  .svc-panel :focus-visible { outline-color: var(--base); }
   .proof-dim { opacity: 0.68; }
-  .svc-btn { background: var(--base); color: var(--ink); }
-  .svc-btn:hover { background: var(--panel); }
 
   /* How I work: numbered dots joined by one line. */
   .step-dot {
@@ -266,15 +276,15 @@
 .fade-in-2 { animation-delay: 0.1s; }
 .fade-in-3 { animation-delay: 0.2s; }
 
-/* The chat fades in once, one message after the other, when it comes on
+/* The first two chat messages are always there. The rest fade in once,
+   one after the other, when it comes on
    screen (the `on` class is added by components/ProjectVisual.tsx). */
-.play .msg { opacity: 0; }
-.play.on .msg { opacity: 1; animation: fade 0.6s var(--ease) both; }
-.play.on .msg:nth-of-type(2) { animation-delay: 0.5s; }
-.play.on .msg:nth-of-type(3) { animation-delay: 1s; }
-.play.on .msg:nth-of-type(4) { animation-delay: 1.5s; }
-.play.on .msg:nth-of-type(5) { animation-delay: 2s; }
-.play.on .msg:nth-of-type(6) { animation-delay: 2.5s; }
+.play .msg:nth-of-type(n + 3) { opacity: 0; }
+.play.on .msg:nth-of-type(n + 3) { opacity: 1; animation: fade 0.6s var(--ease) both; }
+.play.on .msg:nth-of-type(3) { animation-delay: 0.4s; }
+.play.on .msg:nth-of-type(4) { animation-delay: 1s; }
+.play.on .msg:nth-of-type(5) { animation-delay: 1.6s; }
+.play.on .msg:nth-of-type(6) { animation-delay: 2.2s; }
 
 /* Typing dots. */
 .dots i {
@@ -292,5 +302,5 @@ summary::-webkit-details-marker { display: none; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition: none !important; animation: none !important; }
-  .play .msg { opacity: 1; }
+  .play .msg:nth-of-type(n + 3) { opacity: 1; }
 }

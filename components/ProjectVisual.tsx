@@ -58,7 +58,8 @@ function Chat() {
   const ref = useRef<HTMLDivElement>(null);
 
   // Add the `on` class once the chat is on screen: the CSS then fades the
-  // messages in one by one. It plays once.
+  // messages in one by one. The first
+  // two are always there, so the box never looks empty. It plays once.
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
@@ -142,14 +143,18 @@ function Transfer() {
         <div className="my-1.5 font-mono text-[22px] font-semibold tracking-[0.08em]">4831 2207 59</div>
         <div className="text-[13px] text-muted">{v.codeTo}</div>
       </div>
-      <div className="tile flex flex-wrap items-center gap-2">
-        <span className="pill">{v.sent}</span>
-        <span className="text-muted">&rarr;</span>
-        <span className="pill pill-ok">{v.claimed}</span>
-        <span className="text-[13px] text-muted">{v.or}</span>
-        <span className="pill pill-warn">{v.expired}</span>
-        <span className="text-muted">&rarr;</span>
-        <span className="pill">{v.refunded}</span>
+      <div className="tile grid gap-2">
+        <div className="flex items-center gap-2">
+          <span className="pill">{v.sent}</span>
+          <span className="text-muted">&rarr;</span>
+          <span className="pill pill-ok">{v.claimed}</span>
+        </div>
+        <div className="flex items-center gap-2">
+          <span className="text-[13px] text-muted">{v.or}</span>
+          <span className="pill pill-warn">{v.expired}</span>
+          <span className="text-muted">&rarr;</span>
+          <span className="pill">{v.refunded}</span>
+        </div>
       </div>
     </div>
   );

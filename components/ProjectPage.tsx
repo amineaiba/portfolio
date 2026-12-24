@@ -21,9 +21,6 @@ export default function ProjectPage({ index }: { index: number }) {
   const labels = t.projects.page;
   const next = (index + 1) % PROJECTS.length;
 
-  // Section numbers follow the sections that are really shown.
-  let n = 0;
-  const num = () => String(++n).padStart(2, "0");
 
   return (
     <>
@@ -51,10 +48,10 @@ export default function ProjectPage({ index }: { index: number }) {
       </header>
 
       <div className="wrap mb-16 md:mb-24">
-        <ProjectVisual project={project} name={item.name} className="md:!aspect-[16/8]" />
+        <ProjectVisual project={project} name={item.name} className="lg:!aspect-[16/8]" />
       </div>
 
-      <Section id="problem" number={num()} label={labels.problem} title={page.problemHeading}>
+      <Section id="problem" label={labels.problem} title={page.problemHeading}>
         <div className="mt-5 grid max-w-[62ch] gap-4 text-ink-soft">
           {page.problem.map((p) => (
             <p key={p}>{p}</p>
@@ -62,7 +59,7 @@ export default function ProjectPage({ index }: { index: number }) {
         </div>
       </Section>
 
-      <Section id="built" number={num()} label={labels.built} title={page.builtHeading}>
+      <Section id="built" label={labels.built} title={page.builtHeading}>
         {page.builtIntro && <p className="mt-5 max-w-[62ch] text-ink-soft">{page.builtIntro}</p>}
         <ol className="mt-7 max-w-[760px] border-t border-ink">
           {page.built.map((b, i) => (
@@ -80,7 +77,7 @@ export default function ProjectPage({ index }: { index: number }) {
         </div>
       </Section>
 
-      <Section id="result" number={num()} label={labels.result} title={page.resultHeading}>
+      <Section id="result" label={labels.result} title={page.resultHeading}>
         {page.stats.length > 0 && (
           <dl className="mt-7 grid gap-6 sm:grid-cols-3">
             {page.stats.map((s) => (
@@ -104,7 +101,7 @@ export default function ProjectPage({ index }: { index: number }) {
       </Section>
 
       {project.shots.length > 0 && (
-        <Section id="screenshots" number={num()} label={labels.screenshots} wide>
+        <Section id="screenshots" label={labels.screenshots} wide>
           <div className="mt-8 grid gap-12">
             {project.shots.map((shot, i) => (
               <figure key={shot.src} className="m-0">
@@ -132,7 +129,7 @@ export default function ProjectPage({ index }: { index: number }) {
         </Section>
       )}
 
-      <Section id="next" number={num()} label={t.contact.label} title={labels.nextHeading}>
+      <Section id="next" label={t.contact.label} title={labels.nextHeading} className="band">
         <div className="mt-8 flex flex-wrap items-center gap-4">
           <WhatsAppButton className="btn btn-main max-sm:w-full">
             <WhatsAppIcon />

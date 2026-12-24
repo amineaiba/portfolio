@@ -1,17 +1,16 @@
 // Shared section wrapper, so every section has the same width, spacing and
-// heading layout:
-//   - a thin line on top,
-//   - on wide screens, a small label on the start side ("01 Services") and the
-//     content on the other side,
-//   - on phones, the label sits above the content.
-// `number` is the small italic number before the label.
-// `wide` puts `children` under the heading at full width (used by Work, whose
-// cards need the whole page width).
+// heading layout.
+//   - Default: two columns on wide screens. The heading is on the start side
+//     and the content on the other side.
+//   - `wide`: the heading on top and `children` under it at full width (used
+//     by Work, whose cards need the whole page width).
+//   - `label`: a small text for sections that need one (project pages, the
+//     client quote). It takes the start column, and the heading moves above
+//     the content.
 // `className` adds classes to the <section>, e.g. a background band.
 
 export default function Section({
   id,
-  number,
   label,
   title,
   wide = false,
@@ -19,38 +18,48 @@ export default function Section({
   children,
 }: {
   id?: string;
-  number?: string;
-  label: string;
-  title?: React.ReactNode;
+  label?: string;
+  title?: string;
   wide?: boolean;
   className?: string;
   children?: React.ReactNode;
 }) {
-  // Without a title, the section is labelled by the small label text.
+  // Without a title, the section is named by the small label text.
   const headingId = id ? `${id}-h` : undefined;
+
+  const heading = title && (
+    <h2 id={headingId} className="section-title">
+      {title}
+    </h2>
+  );
+  const smallLabel = label && <p className="text-[15px] font-medium text-muted md:pt-2.5">{label}</p>;
 
   return (
     <section
       id={id}
       aria-labelledby={title ? headingId : undefined}
       aria-label={title ? undefined : label}
-      className={`scroll-mt-20 border-t border-line py-14 md:py-[84px] ${className}`}
+      className={`scroll-mt-16 py-16 md:py-24 ${className}`}
     >
-      <div className="wrap grid gap-4 md:grid-cols-[200px_minmax(0,1fr)] md:gap-12">
-        <p className="pt-2.5 text-[15px] font-medium text-muted">
-          {number && <i className="me-2.5 font-serif text-[16px]">{number}</i>}
-          {label}
-        </p>
-        <div>
-          {title && (
-            <h2 id={headingId} className="section-title">
-              {title}
-            </h2>
-          )}
-          {!wide && children}
+      {wide ? (
+        <div className="wrap">
+          {smallLabel}
+          {heading}
+          {children}
         </div>
-      </div>
-      {wide && <div className="wrap">{children}</div>}
+      ) : (
+        <div
+          className={`wrap grid gap-6 md:gap-12 ${
+            label ? "md:grid-cols-[200px_minmax(0,1fr)]" : "lg:grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)]"
+          }`}
+        >
+          {smallLabel || heading}
+          <div>
+            {label && heading}
+            {children}
+          </div>
+        </div>
+      )}
     </section>
   );
 }

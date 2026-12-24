@@ -17,7 +17,7 @@ export default function Work() {
   const { lang, t } = useLanguage();
 
   return (
-    <Section id="work" label={t.work.label} title={t.work.heading} wide>
+    <Section id="work" title={t.work.heading} wide>
       <div className="mt-12 grid gap-16 md:mt-14 md:gap-24">
         {PROJECTS.map((project, i) => {
           const text = t.projects.items[i];
@@ -25,19 +25,22 @@ export default function Work() {
           return (
             <article
               key={project.slug}
-              className="group grid items-center gap-6 md:grid-cols-[1.2fr_1fr] md:gap-14"
+              className={`group grid items-center gap-6 lg:gap-14 ${
+                // the picture always gets the wider column
+                i % 2 === 1 ? "lg:grid-cols-[1fr_1.35fr]" : "lg:grid-cols-[1.35fr_1fr]"
+              }`}
             >
               <Link
                 href={href}
                 tabIndex={-1}
                 aria-hidden="true"
-                className={i % 2 === 1 ? "md:order-2" : ""}
+                className={i % 2 === 1 ? "lg:order-2" : ""}
               >
                 <ProjectVisual project={project} name={text.name} />
               </Link>
               <div>
                 <p className="text-[14px] text-muted">{text.kind}</p>
-                <h3 className="mt-1 text-[28px] leading-[1.15] md:text-[32px]">
+                <h3 className="mt-1 text-[30px] leading-[1.15] md:text-[38px]">
                   <Link href={href} className="no-underline hover:underline hover:decoration-1 hover:underline-offset-4">
                     {text.name}
                   </Link>

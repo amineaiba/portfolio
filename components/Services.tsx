@@ -16,12 +16,12 @@ type Item = { title: string; text: string; for: string; gets: string[] };
 function Panel({ item }: { item: Item }) {
   const { t } = useLanguage();
   return (
-    <div className="svc-panel">
-      <p className="svc-dim text-[13px] font-medium">{t.services.forLabel}</p>
+    <div className="svc-panel band">
+      <p className="text-muted text-[13px] font-medium">{t.services.forLabel}</p>
       <p className="mt-1.5 font-serif text-[22px] leading-[1.3] md:text-[26px]">{item.for}</p>
-      <p className="svc-dim mt-4 text-[16px]">{item.text}</p>
+      <p className="text-muted mt-4 text-[16px]">{item.text}</p>
 
-      <p className="svc-dim mt-7 text-[13px] font-medium">{t.services.getsLabel}</p>
+      <p className="text-muted mt-7 text-[13px] font-medium">{t.services.getsLabel}</p>
       <ul className="mt-2 grid gap-2.5">
         {item.gets.map((g) => (
           <li key={g} className="flex items-start gap-3 text-[16px]">
@@ -35,7 +35,7 @@ function Panel({ item }: { item: Item }) {
 
       <WhatsAppButton
         message={t.services.askMessage + item.title}
-        className="btn svc-btn mt-8"
+        className="btn btn-main mt-8"
       >
         <WhatsAppIcon className="h-[18px] w-[18px]" />
         {t.services.ask}
@@ -60,7 +60,7 @@ export default function Services() {
   };
 
   return (
-    <Section id="services" label={t.services.label} title={t.services.heading} wide>
+    <Section id="services" title={t.services.heading} wide>
       <div className="mt-10 grid items-start gap-10 md:mt-14 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:gap-14">
         <ul className="border-t border-ink">
           {items.map((item, i) => (
