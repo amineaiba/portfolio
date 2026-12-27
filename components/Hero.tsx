@@ -31,10 +31,9 @@ export default function Hero() {
           </div>
         </div>
 
-        {/* Photo + facts. On phones the photo runs from edge to edge (the
-            negative margin cancels the page padding), like the project
-            pictures, and the facts sit on one line under it. */}
-        <aside className="fade-in fade-in-3 -mx-5 grid gap-3.5 sm:-mx-8 md:mx-0 md:gap-4">
+        {/* Photo + facts. On phones: a medium portrait with the facts
+            beside its bottom corner. */}
+        <aside className="fade-in fade-in-3 grid grid-cols-[136px_minmax(0,1fr)] items-end gap-[18px] md:grid-cols-1 md:gap-4">
           <Image
             src="/images/amine.webp"
             alt={t.hero.photoAlt}
@@ -43,10 +42,10 @@ export default function Hero() {
             priority
             quality={90} // the default (75) makes hair and skin look soft
             // about 1.5x the shown size: the browser gets a bigger file, so the photo stays sharp
-            sizes="(min-width: 1024px) 600px, (min-width: 768px) 450px, 100vw"
-            className="aspect-square w-full bg-panel object-cover object-[center_5%] sm:aspect-[4/3] md:object-[center_20%] md:aspect-[4/5] md:rounded-[10px]"
+            sizes="(min-width: 1024px) 600px, (min-width: 768px) 450px, 210px"
+            className="aspect-[4/5] w-full rounded-[10px] bg-panel object-cover object-[center_20%]"
           />
-          <ul className="flex flex-wrap justify-between gap-x-4 px-5 text-[14.5px] leading-[1.6] text-muted sm:px-8 md:block md:px-0">
+          <ul className="text-[15.5px] leading-[1.7] text-muted md:text-[14.5px] md:leading-[1.6]">
             {t.hero.facts.map((fact) => (
               <li key={fact}>{fact}</li>
             ))}

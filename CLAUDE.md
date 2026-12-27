@@ -55,7 +55,7 @@ Colors are CSS variables in `app/globals.css` (light on `:root`, dark on `:root.
 
 Shared classes live in `app/globals.css`: `wrap`, `band`, `section-title`, `btn` + `btn-main` / `btn-line` / `btn-sm`, `link`, `link-row` (full-width link on phones), `arrow`, `plus` (open/close icon), `stack` (two shifted tiles), `visual` (+ `visual-bleed`), `browser`, `tile`, `pill`, `chat`, `msg`.
 
-Phones: pictures, the open service panel and the hero photo touch the screen edge (negative margins cancel the 20px side padding of `wrap`). Keep it that way: it makes them as big as possible.
+Phones: project pictures and the open service panel touch the screen edge (negative margins cancel the 20px side padding of `wrap`). Keep it that way: it makes them as big as possible. The hero photo stays medium (Amine's choice: the work matters more than the photo).
 
 Rules: round = you can press it (`rounded-full`). Use logical utilities (`ps-`, `pe-`, `ms-`, `me-`, `start-`, `end-`) so Arabic flips by itself.
 
