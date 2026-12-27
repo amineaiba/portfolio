@@ -45,7 +45,10 @@ export default function Transfer() {
         </div>
         <div className="sheet-card refused s3" style={after(1.7)} dir={dir}>
           <span className="tick">✕</span>
-          <s className="num">4831 2207 59</s>
+          <span>
+            <b className="block">{v.refused}</b>
+            <s className="num">4831 2207 59</s>
+          </span>
         </div>
       </div>
     </>

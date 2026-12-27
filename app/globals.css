@@ -152,15 +152,6 @@
     transition: text-decoration-color 0.2s var(--ease);
   }
   .link:hover { text-decoration-color: currentColor; }
-  /* Phones: the link becomes a full-width row with the arrow at the far end,
-     so it is easy to press with the thumb. */
-  @media (max-width: 639px) {
-    .link-row {
-      @apply flex w-full items-center justify-between border-t border-line py-[15px] text-[16px] no-underline;
-    }
-    .link-row .arrow { font-size: 20px; line-height: 1; }
-  }
-
   /* Plus sign for things that open (services, FAQ, "Show more").
      Two bars; the vertical one shrinks away when the row is open. */
   .plus { @apply relative inline-block h-[15px] w-[15px] shrink-0; }

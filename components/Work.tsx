@@ -48,7 +48,7 @@ export default function Work() {
                     // The last line is the result: a dark rule and bigger text.
                     <div
                       key={line.label}
-                      className={j === text.card.length - 1 ? "card-result" : "grid grid-cols-[92px_1fr] gap-x-3"}
+                      className={j === text.card.length - 1 ? "card-result" : "grid grid-cols-[104px_1fr] gap-x-3"}
                     >
                       <dt className="text-[14px] leading-[25px] text-muted">{line.label}</dt>
                       <dd className="text-ink-soft">
@@ -69,7 +69,7 @@ export default function Work() {
         })}
       </div>
 
-      <details className="border-t border-line sm:mt-14">
+      <details className="mt-12 border-t border-line sm:mt-14">
         <summary className="flex min-h-[56px] items-center justify-between font-medium sm:mt-3 sm:inline-flex sm:min-h-[48px] sm:gap-3">
           {t.work.showMore}
           <span aria-hidden="true" className="plus" />

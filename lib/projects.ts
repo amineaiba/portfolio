@@ -58,7 +58,7 @@ export const PROJECTS: Project[] = [
     shots: [
       { src: "/images/nextup-phones.webp", width: 2580, height: 1808, plain: true },
       { src: "/images/nextup-tv.webp", width: 1920, height: 1080 },
-      { src: "/images/nextup-qr.webp", width: 1920, height: 1200 },
+      { src: "/images/nextup-qr.webp", width: 1920, height: 1200, plain: true },
     ],
   },
   {

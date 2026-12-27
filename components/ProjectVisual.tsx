@@ -60,7 +60,7 @@ export default function ProjectVisual({
       )}
 
       <ol
-        className={`steps ${playing && step > 0 ? "is-playing" : ""}`}
+        className={`steps ${step === 0 ? "is-waiting" : playing ? "is-playing" : ""}`}
         style={{ "--step-ms": `${STEP_MS}ms` } as React.CSSProperties}
       >
         {steps.map((label, i) => (

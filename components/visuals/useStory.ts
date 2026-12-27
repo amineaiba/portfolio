@@ -12,6 +12,7 @@ export const STEP_MS = 4600;
 // visitors who asked for less motion, see the finished picture.
 export function useStory() {
   const ref = useRef<HTMLDivElement>(null);
+  const observerRef = useRef<IntersectionObserver | null>(null);
   const [step, setStep] = useState(3);
   const [playing, setPlaying] = useState(false);
 
@@ -29,6 +30,7 @@ export function useStory() {
       { threshold: 0.5 }
     );
     observer.observe(ref.current);
+    observerRef.current = observer;
     return () => observer.disconnect();
   }, []);
 
@@ -42,6 +44,7 @@ export function useStory() {
   // A press on a step button. Step 1 plays the story again from the start.
   // Steps 2 and 3 jump there and stay.
   function goTo(target: number) {
+    observerRef.current?.disconnect(); // the visitor chose: no autoplay later
     const replay = target === 1 && !lessMotion();
     setStep(replay ? 0 : target);
     setPlaying(replay);

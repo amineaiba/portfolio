@@ -45,7 +45,7 @@ Project pages: `app/[lang]/work/[slug]/page.tsx` (static, one per slug and langu
 `components/ProjectVisual.tsx` shows the picture of a project (card and page): a colored box and 3 step buttons under it (texts: `items[i].steps`). Each picture is one file in `components/visuals/` (`Chat`, `Quote`, `Queue`, `Booking`, `Transfer`). All their CSS is in `components/visuals/visuals.css`.
 
 - `useStory.ts` holds the current step (0 = opening frame, 1 to 3 = the story) and a timer. It plays once, when half of the picture is on screen, and stops on step 3. Step 1 plays it again; steps 2 and 3 jump there.
-- React only writes `data-step` on the box. The CSS does the rest: an element with class `s1`, `s2` or `s3` appears at that step, and `style={after(1.2)}` makes it wait 1.2 seconds. `rise` covers what is under it, `out2` / `out3` leave.
+- React only writes `data-step` on the box. The CSS does the rest: an element with class `s1`, `s2` or `s3` appears at that step, and `style={after(1.2)}` makes it wait 1.2 seconds. `rise` covers what is under it, `out2` leaves at step 2.
 - One change at a time, all done about 3 seconds after the step starts, so there is time to read. If you change `STEP_MS`, check this.
 - The first render is step 3, so the picture is complete without JavaScript and with `prefers-reduced-motion`. Every step must also look right with no animation.
 - Sizes are in `em` (the box sets the font size from its own width). Text is never under `0.8em` (12px on a phone). Phone layouts are in `@container (max-width: 480px)`.
@@ -64,7 +64,7 @@ The look is "Editorial": cream page, near-black ink, serif headings (Newsreader)
 
 Colors are CSS variables in `app/globals.css` (light on `:root`, dark on `:root.dark`), mapped in `tailwind.config.ts`: `bg-base`, `bg-panel`, `bg-card`, `text-ink`, `text-ink-soft`, `text-muted`, `border-line`, `bg-cta`/`text-on-cta`. Use these tokens, not raw colors, so both themes work.
 
-Shared classes live in `app/globals.css`: `wrap`, `band`, `section-title`, `btn` + `btn-main` / `btn-line` / `btn-sm`, `link`, `link-row` (full-width link on phones), `arrow`, `plus` (open/close icon), `card-result` (the Result line of a card), `browser`.
+Shared classes live in `app/globals.css`: `wrap`, `band`, `section-title`, `btn` + `btn-main` / `btn-line` / `btn-sm`, `link`, `arrow`, `plus` (open/close icon), `card-result` (the Result line of a card), `browser`.
 
 Phones: project pictures, the video and the open service panel touch the screen edge (negative margins cancel the 20px side padding of `wrap`). Keep it that way: it makes them as big as possible. The hero photo stays medium (Amine's choice: the work matters more than the photo).
 

@@ -20,7 +20,7 @@ export default function Booking() {
         <p className="mt-[.7em]">{who}</p>
         <p className="font-semibold">{when}</p>
         <div className="status tap" style={after(0.3)}>
-          <span className="status-wait s1" style={after(0.4)}>{t.visuals.quote.waiting}</span>
+          <span className="status-wait s1" style={after(0.4)}>{v.bookingPending}</span>
           <span className="status-ok rise s2" style={after(0.9)}>
             <span className="tick">✓</span>
             {v.confirmed}
