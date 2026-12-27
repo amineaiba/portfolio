@@ -67,7 +67,7 @@ export default function LanguageSwitcher() {
               lang={option.code}
               className={`grid h-11 min-w-[44px] place-items-center rounded-full px-2.5 text-sm transition-colors duration-150 ${
                 active
-                  ? "bg-ink font-medium text-on-cta"
+                  ? "bg-panel font-medium text-ink"
                   : "text-muted hover:text-ink"
               }`}
             >

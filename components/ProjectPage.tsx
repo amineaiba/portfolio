@@ -36,11 +36,11 @@ export default function ProjectPage({ index }: { index: number }) {
             {page.title}
           </h1>
           <p className="fade-in fade-in-2 mt-5 max-w-[56ch] text-[18px] text-muted md:text-[19px]">{page.intro}</p>
-          <dl className="fade-in fade-in-3 mt-8 grid grid-cols-2 gap-x-4 border-t border-ink md:grid-cols-4">
+          <dl className="fade-in fade-in-3 mt-8 border-t border-ink md:grid md:grid-cols-4 md:gap-x-4">
             {page.facts.map((fact) => (
-              <div key={fact.label} className="pe-4 pt-3.5">
+              <div key={fact.label} className="flex items-baseline justify-between gap-6 border-b border-line py-2.5 md:block md:border-0 md:pb-0 md:pe-4 md:pt-3.5">
                 <dt className="text-[14px] text-muted">{fact.label}</dt>
-                <dd className="m-0 font-serif text-[19px] leading-[1.35]">{fact.value}</dd>
+                <dd className="m-0 text-end font-serif text-[19px] leading-[1.35] md:text-start">{fact.value}</dd>
               </div>
             ))}
           </dl>

@@ -210,6 +210,8 @@
     }
     .visual-bleed { padding-bottom: 0; }
   }
+  /* The screenshot is cut by the bottom edge, so no round corners there. */
+  .visual-bleed .browser { border-radius: 8px 8px 0 0; }
   /* A screenshot pinned to the top that runs off the bottom edge. */
   .visual-bleed { @apply items-start pb-0 md:pb-0 sm:pb-0; }
   /* Slow zoom on hover (cards only). */
