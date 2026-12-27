@@ -46,7 +46,7 @@ Project pages: `app/[lang]/work/[slug]/page.tsx` (static, one per slug and langu
 
 - `useStory.ts` holds the current step (0 = opening frame, 1 to 3 = the story) and a timer. It plays once, when half of the picture is on screen, and stops on step 3. Step 1 plays it again; steps 2 and 3 jump there.
 - React only writes `data-step` on the box. The CSS does the rest: an element with class `s1`, `s2` or `s3` appears at that step, and `style={after(1.2)}` makes it wait 1.2 seconds. `rise` covers what is under it, `out2` leaves at step 2.
-- One change at a time, all done about 3 seconds after the step starts, so there is time to read. If you change `STEP_MS`, check this.
+- One change at a time, all done about 3 seconds after the step starts, so there is time to read (Quotify step 2 is the longest: 4 seconds). If you change `STEP_MS`, check this.
 - The first render is step 3, so the picture is complete without JavaScript and with `prefers-reduced-motion`. Every step must also look right with no animation.
 - Sizes are in `em` (the box sets the font size from its own width). Text is never under `0.8em` (12px on a phone). Phone layouts are in `@container (max-width: 480px)`.
 - The pictures stay `dir="ltr"` in Arabic because they look like app screens. Cards with translated text inside them get their own `dir`.

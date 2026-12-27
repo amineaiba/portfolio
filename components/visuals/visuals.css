@@ -216,13 +216,14 @@
 /* ---------- 2. Quotify: a page of the quote book ---------- */
 .quote-phone {
   --screen: #e4eaf3;
-  top: 5.6em;
+  top: 2.2em;
   bottom: -2.4em;
   left: calc(50% - 15.8em);
   width: 14em;
 }
 .dark .quote-phone { --screen: #0e1424; }
 .quote-phone .chat-head { background: #18213f; }
+.quote-phone .bubble { max-width: 97%; padding-inline: 0.7em; }
 .quote-phone .bubble-me { background: #c9d6fa; color: #18213f; }
 .dark .quote-phone .bubble { background: #2a3659; color: #ecf0fc; }
 .dark .quote-phone .bubble-me { background: #41549f; }
@@ -244,7 +245,7 @@
   background: #f5c0cf;
   transform: translate(0.4em, 0.4em) rotate(0.6deg);
 }
-/* The strip that stays on the book. Yellow = waiting, blue = sent. */
+/* The strip that stays on the book. Dark = the agent is working, blue = sent. */
 .stub {
   position: absolute;
   inset: 0 0 auto;
@@ -254,7 +255,7 @@
   font-weight: 600;
 }
 .stub > * { position: absolute; inset: 0; display: flex; align-items: center; padding-inline: 1.1em; }
-.stub-wait { background: #f8e08a; }
+.stub-working { gap: 0.7em; background: #18213f; color: #fff; }
 .stub-sent { background: #c9d6fa; }
 /* The white page, with a row of small holes on its top edge. */
 .page {
@@ -269,38 +270,35 @@
   transform-origin: 0 0;
 }
 .dark .page { background: #e9ecf4; }
-/* Step 3: gone. The animation only shows how it leaves (none with less motion). */
-[data-step="3"] .page { visibility: hidden; animation: tear 0.95s cubic-bezier(0.5, 0, 0.75, 0.3); }
+/* Step 3: gone. The animation only shows how it leaves (none with less motion).
+   It waits 0.8s, so you see "Sent" first. */
+[data-step="3"] .page { visibility: hidden; animation: tear 0.95s cubic-bezier(0.5, 0, 0.75, 0.3) 0.8s backwards; }
+/* A press on step 3 from step 1: the page is filled in before it leaves. */
+[data-step="3"] .page .s2 { transition: none; }
 @keyframes tear {
   0% { visibility: visible; }
   35% { transform: translateY(0.5em) rotate(3deg); }
   75% { opacity: 1; }
   100% { opacity: 0; transform: translate(-75%, -12%) rotate(-14deg); visibility: hidden; }
 }
-.price { --big: 1.9; position: relative; display: grid; justify-items: end; margin-top: 0.2em; padding-top: 1.5em; }
-.price-big { font-size: calc(var(--big) * 1em); font-weight: 700; line-height: 1.15; }
-/* The old price is big at first. In step 2 it shrinks, moves up and gets a line. */
-.price-old {
-  position: absolute;
-  inset-block-start: 0;
-  inset-inline-end: 0;
-  font-weight: 700;
-  line-height: 1.3;
-  transform-origin: 100% 0;
-  transition: transform 0.6s var(--ease) 0.3s, opacity 0.6s var(--ease) 0.3s;
+/* One item: name and amount, then "500 × 19 DA" under them. */
+.line { display: grid; grid-template-columns: 1fr auto; gap: 0.25em 0.6em; margin-top: 0.7em; }
+.line > :last-child { justify-self: start; font-size: 1.12em; color: #46506e; }
+.qty { display: inline-block; min-width: 2.5em; border-radius: 0.3em; background: #dfe6f6; color: #18213f; font-weight: 700; text-align: center; }
+/* The missing number. Yellow, so the eye goes there. */
+.qty-missing { position: relative; background: #f8d95e; }
+.qty-missing .qty { position: absolute; inset: 0; }
+.page .s2 { display: inline-block; }
+.page .total-line {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-top: auto;
+  padding-top: 0.6em;
+  border-top: 1px solid #cbd6ea;
 }
-.pad[dir="rtl"] .price { --big: 1.6; } /* the Arabic font is wider */
-.pad[dir="rtl"] .price-old { transform-origin: 0 0; }
-:is([data-step="0"], [data-step="1"]) .price-old { transform: translateY(1.45em) scale(var(--big)); transition-delay: 0s; }
-:is([data-step="2"], [data-step="3"]) .price-old { opacity: 0.75; }
-.price-old::after {
-  content: "";
-  position: absolute;
-  inset: 48% -0.15em auto;
-  border-top: 0.13em solid #b0203f;
-  transition: transform 0.3s var(--ease) 0.9s;
-}
-:is([data-step="0"], [data-step="1"]) .price-old::after { transform: scaleX(0); transition-delay: 0s; }
+.total-line b { font-size: 1.75em; line-height: 1.15; }
+.pad[dir="rtl"] .total-line b { font-size: 1.5em; } /* the Arabic font is wider */
 .app-button {
   display: block;
   margin-top: auto;
@@ -312,20 +310,25 @@
   text-align: center;
 }
 @container (max-width: 480px) {
-  /* No phone here: the messages sit on the blue, above the quote book. */
+  /* No phone here: the messages sit on the blue, above the quote book. They
+     move up at steps 2 and 3, like a chat, to make room for the new ones. */
   .quote-phone {
-    top: 0.6em;
+    top: 0;
     bottom: auto;
     left: calc(50% - 10.8em);
     width: 21.6em;
-    overflow: visible;
+    height: 9.6em;
     border: 0;
+    border-radius: 0;
     background: none;
     box-shadow: none;
   }
   .quote-phone .chat-head { display: none; }
-  .quote-phone .bubble-ok { position: absolute; top: 5em; }
-  .pad { top: 9.2em; left: calc(50% - 9.4em); width: 18em; height: 17em; }
+  .quote-phone .chat-list { padding-top: 1em; transition: transform 0.6s var(--ease); }
+  [data-step="2"] .quote-phone .chat-list { transform: translateY(-4.2em); transition-delay: 1s; }
+  [data-step="3"] .quote-phone .chat-list { transform: translateY(-7.05em); transition-delay: 1.4s; }
+  .line { margin-top: 0.5em; }
+  .pad { top: 9.8em; left: calc(50% - 9.4em); width: 18em; height: 16.8em; }
 }
 
 /* ---------- 3. NextUp: yellow only means "called now" ---------- */
