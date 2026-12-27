@@ -85,8 +85,8 @@ export default function Work() {
   );
 }
 
-// Shows **text** from the dictionary in bold (the numbers).
-// Splitting "**55** passed" on the stars gives ["", "55", " passed"]: every
+// Shows **text** from the dictionary in bold (the benefit).
+// Splitting "**No wrong orders.** In 64" on the stars gives ["", "No wrong orders.", " In 64"]: every
 // second part is a bold one.
 function Bold({ text }: { text: string }) {
   return text.split(/\*\*(.+?)\*\*/).map((part, i) => (i % 2 ? <b key={i}>{part}</b> : part));

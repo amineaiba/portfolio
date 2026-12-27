@@ -171,7 +171,8 @@
   /* The Result line of a project card. Its numbers are big, in serif. */
   .card-result { @apply mt-2 border-t border-ink pt-3; }
   .card-result dd { @apply mt-0.5 text-[17px] text-ink; }
-  .card-result b { @apply font-serif text-[34px] font-medium leading-none tracking-[-0.02em]; }
+  /* The benefit, on its own line. The proof is the normal text under it. */
+  .card-result b { @apply mb-1.5 block font-serif text-[30px] font-medium leading-[1.15] tracking-[-0.02em]; }
 
   /* Browser frame around a screenshot. */
   .browser {

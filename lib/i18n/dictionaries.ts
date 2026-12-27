@@ -133,7 +133,7 @@ const en = {
         card: [
           { label: "Problem", text: "Shops confirm orders by hand. Night orders wait until morning." },
           { label: "I built", text: "The AI agent. It talks with the customer in Derja, French or Arabic." },
-          { label: "Result", text: "**63 of 64** test chats passed, **0** wrong orders." },
+          { label: "Result", text: "**No wrong orders.** In 64 test chats, it never created, confirmed or cancelled an order by mistake." },
         ],
         page: {
           title: "An AI agent that confirms orders on WhatsApp.",
@@ -158,14 +158,14 @@ const en = {
             { title: "Safe when messages repeat", text: "WhatsApp can send the same message twice. The agent handles each chat one message at a time, and every order has its own key, so it can't be created twice." },
             { title: "A person takes over when needed", text: "When the customer is angry or asks for a person, or when the agent fails three times in a row." },
           ],
-          resultHeading: "What the tests show.",
+          resultHeading: "Orders you can trust.",
           stats: [
+            { value: "0", label: "wrong orders in 64 test chats" },
             { value: "63 / 64", label: "test chats passed" },
-            { value: "0", label: "wrong orders in those runs" },
-            { value: "1254", label: "automated tests on the agent" },
+            { value: "8 s", label: "at most to answer a message" },
           ],
           result: [
-            "The tests read the words, but mostly they check what the shop records: code verifies every order the agent made, confirmed or cancelled. A second AI grades how the reply reads.",
+            "The tests read the words, but mostly they check what the shop records: code verifies every order the agent made, confirmed or cancelled. A second AI grades how the reply reads. The agent also has 1254 automated tests.",
             "These are test results, from a fake shop and scripted chats in Derja, Arabic and French. No real shop uses the agent yet.",
           ],
           demo: "",
@@ -180,7 +180,7 @@ const en = {
         card: [
           { label: "Problem", text: "Shops write quotes by hand. A client who waits goes elsewhere." },
           { label: "I built", text: "An AI agent that prices the request, asks for what is missing and sends the quote." },
-          { label: "Result", text: "**334** API tests pass. When it isn't sure, the reply waits for you." },
+          { label: "Result", text: "**A price in seconds.** Your clients don't wait until you are free. When the agent isn't sure, it asks you." },
         ],
         page: {
           title: "A WhatsApp agent that sends price quotes by itself.",
@@ -204,14 +204,14 @@ const en = {
             { title: "It hands over to you", text: "Questions about a discount, delivery or delays go to you, and so do the replies it isn't sure about. You can change the price, write to the client yourself, or pause the agent." },
             { title: "Easy to keep up to date", text: "Export your prices as a CSV file, edit it, and see what changes before you import it. The dashboard works on phones, in French, Arabic and English, light or dark." },
           ],
-          resultHeading: "Tested before it talks to clients.",
+          resultHeading: "Fast for your client, easy for you.",
           stats: [
-            { value: "334", label: "automated tests on the API" },
-            { value: "41", label: "browser scenarios on the whole app" },
-            { value: "4", label: "evals on the real AI model" },
+            { value: "2–7 s", label: "to answer, in test chats with the real AI" },
+            { value: "3", label: "ways to write: French, Derja or Arabic letters" },
+            { value: "“ok”", label: "is all the client writes to order" },
           ],
           result: [
-            "The code is public on GitHub. This is a portfolio project: no real business uses it yet.",
+            "The code is public on GitHub. This is a portfolio project: no real business uses it yet. It has 334 automated tests and 41 full scenarios in a browser.",
           ],
           demo: "A client asks in Derja. The agent finds the products, does the math, asks for the missing quantity and sends the quote by itself; \"ok\" becomes an order, and a discount waits for the owner. The app and the calculations are real, the client is fake, and the AI's answers were recorded from real runs.",
           shots: [
@@ -230,7 +230,7 @@ const en = {
         card: [
           { label: "Problem", text: "People wait in a crowded room, afraid to miss their turn." },
           { label: "I built", text: "Scan a QR code, type your name, follow your place. No app, no account." },
-          { label: "Result", text: "**197** server tests pass. Two people never get the same number." },
+          { label: "Result", text: "**Wait where you want.** Your phone shows your place and turns yellow when it's your turn." },
         ],
         page: {
           title: "A virtual queue that lives on your phone.",
@@ -254,13 +254,14 @@ const en = {
             { title: "Owners: set it up once", text: "Create services and rooms, invite staff and print the QR poster." },
             { title: "A TV for the waiting room", text: "It shows which number goes to which room, without names." },
           ],
-          resultHeading: "Built to stay correct.",
+          resultHeading: "Easy for clients, fair for everyone.",
           stats: [
-            { value: "197", label: "automated tests on the server" },
-            { value: "125", label: "automated tests on the web app" },
+            { value: "0", label: "apps to install" },
+            { value: "0", label: "accounts to create" },
+            { value: "1", label: "QR code to scan" },
           ],
           result: [
-            "Two people who join in the same second never get the same number. The code is on GitHub.",
+            "Two people who join in the same second never get the same number. The code is on GitHub. 322 automated tests check the app.",
             "It runs on my computer today. It is not online yet, no business uses it, and its screens are in English only.",
           ],
           demo: "A client joins on a phone, staff call the next number, and the phone and the TV turn yellow. All data is fake.",
@@ -279,7 +280,7 @@ const en = {
         card: [
           { label: "Problem", text: "Clients look for an accountant. Accountants look for clients." },
           { label: "I built", text: "A site to book an accountant, then chat with them live." },
-          { label: "Result", text: "Booking, live chat and notifications, all in one place." },
+          { label: "Result", text: "**Everything in one place.** Booking, live chat and notifications on the same site." },
         ],
         page: {
           title: "A booking marketplace for accountants, with live chat.",
@@ -318,7 +319,7 @@ const en = {
         card: [
           { label: "Problem", text: "Sending cash through agents must be safe and exact." },
           { label: "I built", text: "The backend: send money, claim it once with an SMS code, refund if unclaimed." },
-          { label: "Result", text: "Balances stay right, even when two requests come at the same second." },
+          { label: "Result", text: "**Paid once, never twice.** Balances stay right, even when two requests come at the same second." },
         ],
         page: {
           title: "A money-transfer backend for cash agents.",
@@ -547,7 +548,7 @@ const fr: Dictionary = {
         card: [
           { label: "Problème", text: "Les boutiques confirment les commandes à la main. Celles de la nuit attendent le matin." },
           { label: "Ce que j'ai fait", text: "L'agent IA. Il parle au client en derja, en français ou en arabe." },
-          { label: "Résultat", text: "**63 sur 64** conversations de test réussies, **0** commande erronée." },
+          { label: "Résultat", text: "**Aucune commande erronée.** En 64 conversations de test, il n'a jamais créé, confirmé ou annulé une commande par erreur." },
         ],
         page: {
           title: "Un agent IA qui confirme les commandes sur WhatsApp.",
@@ -572,14 +573,14 @@ const fr: Dictionary = {
             { title: "Les messages en double sont sans danger", text: "WhatsApp peut envoyer deux fois le même message. L'agent traite donc les messages d'une conversation un par un, et chaque commande a sa propre clé. Elle ne peut pas être créée deux fois." },
             { title: "Une personne prend le relais si besoin", text: "Quand le client est mécontent, quand il demande à parler à quelqu'un, ou quand l'agent échoue trois fois de suite." },
           ],
-          resultHeading: "Ce que disent les tests.",
+          resultHeading: "Des commandes fiables.",
           stats: [
+            { value: "0", label: "commande erronée en 64 conversations de test" },
             { value: "63 / 64", label: "conversations de test réussies" },
-            { value: "0", label: "commande erronée sur ces essais" },
-            { value: "1254", label: "tests automatisés sur l'agent" },
+            { value: "8 s", label: "au maximum pour répondre à un message" },
           ],
           result: [
-            "Les tests vérifient les réponses, mais surtout ce que la boutique enregistre : du code vérifie chaque commande créée, confirmée ou annulée par l'agent. Une seconde IA note la qualité des réponses.",
+            "Les tests vérifient les réponses, mais surtout ce que la boutique enregistre : du code vérifie chaque commande créée, confirmée ou annulée par l'agent. Une seconde IA note la qualité des réponses. L'agent a aussi 1254 tests automatisés.",
             "Ce sont des résultats de tests, avec une fausse boutique et des conversations écrites à l'avance en derja, en arabe et en français. Aucune vraie boutique n'utilise encore l'agent.",
           ],
           demo: "",
@@ -594,7 +595,7 @@ const fr: Dictionary = {
         card: [
           { label: "Problème", text: "Les devis se font à la main. Le client qui attend va voir ailleurs." },
           { label: "Ce que j'ai fait", text: "Un agent IA qui chiffre la demande, réclame ce qui manque et envoie le devis." },
-          { label: "Résultat", text: "**334** tests d'API réussis. S'il a un doute, la réponse vous attend." },
+          { label: "Résultat", text: "**Un prix en quelques secondes.** Vos clients n'attendent pas que vous soyez libre. En cas de doute, l'agent vous demande." },
         ],
         page: {
           title: "Un agent WhatsApp qui envoie les devis tout seul.",
@@ -618,14 +619,14 @@ const fr: Dictionary = {
             { title: "Il vous passe la main", text: "Les questions sur une remise, la livraison ou les délais vous reviennent, comme les réponses dont il doute. Vous pouvez changer le prix, écrire vous-même au client ou mettre l'agent en pause." },
             { title: "Des prix faciles à mettre à jour", text: "Exportez vos prix en fichier CSV, modifiez-le et voyez ce qui change avant de l'importer. Le tableau de bord marche sur téléphone, en français, en arabe et en anglais, en clair ou en sombre." },
           ],
-          resultHeading: "Testé avant de parler aux clients.",
+          resultHeading: "Rapide pour le client, simple pour vous.",
           stats: [
-            { value: "334", label: "tests automatisés sur l'API" },
-            { value: "41", label: "scénarios dans le navigateur, sur toute l'application" },
-            { value: "4", label: "évaluations sur le vrai modèle d'IA" },
+            { value: "2–7 s", label: "pour répondre, lors d'essais avec la vraie IA" },
+            { value: "3", label: "façons d'écrire : français, derja ou lettres arabes" },
+            { value: "« ok »", label: "suffit au client pour commander" },
           ],
           result: [
-            "Le code est public, sur GitHub. C'est un projet de démonstration : aucune entreprise ne l'utilise encore.",
+            "Le code est public, sur GitHub. C'est un projet de démonstration : aucune entreprise ne l'utilise encore. Il a 334 tests automatisés et 41 scénarios complets dans un navigateur.",
           ],
           demo: "Un client écrit en derja. L'agent trouve les produits, calcule, demande la quantité qui manque et envoie le devis tout seul ; le « ok » devient une commande, et une remise attend le gérant. L'application et les calculs sont réels, le client est fictif, et les réponses de l'IA ont été enregistrées lors de vrais essais.",
           shots: [
@@ -644,7 +645,7 @@ const fr: Dictionary = {
         card: [
           { label: "Problème", text: "On attend dans une salle pleine, avec la peur de rater son tour." },
           { label: "Ce que j'ai fait", text: "On scanne un QR code, on tape son prénom et on suit sa place. Sans appli ni compte." },
-          { label: "Résultat", text: "**197** tests serveur réussis. Deux personnes n'ont jamais le même numéro." },
+          { label: "Résultat", text: "**Attendez où vous voulez.** Votre téléphone montre votre place et devient jaune quand c'est votre tour." },
         ],
         page: {
           title: "Une file d'attente qui tient dans votre téléphone.",
@@ -668,13 +669,14 @@ const fr: Dictionary = {
             { title: "Gérant : on règle une fois", text: "Il crée les services et les salles, invite son équipe et imprime l'affiche avec le QR code." },
             { title: "Une TV pour la salle d'attente", text: "Elle affiche quel numéro va dans quelle salle, sans aucun nom." },
           ],
-          resultHeading: "Conçu pour ne pas se tromper.",
+          resultHeading: "Simple pour les clients, juste pour tous.",
           stats: [
-            { value: "197", label: "tests automatisés sur le serveur" },
-            { value: "125", label: "tests automatisés sur l'application web" },
+            { value: "0", label: "application à installer" },
+            { value: "0", label: "compte à créer" },
+            { value: "1", label: "QR code à scanner" },
           ],
           result: [
-            "Deux personnes qui entrent à la même seconde n'ont jamais le même numéro. Le code est sur GitHub.",
+            "Deux personnes qui entrent à la même seconde n'ont jamais le même numéro. Le code est sur GitHub. 322 tests automatisés vérifient l'application.",
             "Aujourd'hui, l'application tourne sur mon ordinateur. Elle n'est pas encore en ligne, aucun établissement ne l'utilise et ses écrans sont en anglais seulement.",
           ],
           demo: "Un client entre dans la file, le personnel appelle le numéro suivant, puis le téléphone et la TV deviennent jaunes. Toutes les données sont fictives.",
@@ -693,7 +695,7 @@ const fr: Dictionary = {
         card: [
           { label: "Problème", text: "Les clients cherchent un comptable. Les comptables cherchent des clients." },
           { label: "Ce que j'ai fait", text: "Un site pour réserver un comptable, puis discuter avec lui en direct." },
-          { label: "Résultat", text: "Réservation, chat en direct et notifications, au même endroit." },
+          { label: "Résultat", text: "**Tout au même endroit.** Réservation, chat en direct et notifications sur un seul site." },
         ],
         page: {
           title: "Une plateforme pour réserver un comptable et lui parler en direct.",
@@ -732,7 +734,7 @@ const fr: Dictionary = {
         card: [
           { label: "Problème", text: "Envoyer du liquide par des agents doit être sûr et exact." },
           { label: "Ce que j'ai fait", text: "Le backend : envoi, retrait unique avec un code SMS, remboursement si personne ne retire." },
-          { label: "Résultat", text: "Les soldes restent justes, même quand deux demandes arrivent à la même seconde." },
+          { label: "Résultat", text: "**Payé une fois, jamais deux.** Les soldes restent justes, même quand deux demandes arrivent à la même seconde." },
         ],
         page: {
           title: "Le backend d'un service de transfert d'argent.",
@@ -958,7 +960,7 @@ const ar: Dictionary = {
         card: [
           { label: "المشكلة", text: "تؤكّد المتاجر طلباتها يدويًا، وطلبات الليل تنتظر الصباح." },
           { label: "ما بنيته", text: "المساعد الذكي. يحاور الزبون بالدارجة والفرنسية والعربية." },
-          { label: "النتيجة", text: "نجحت **63 من 64** محادثة اختبار، دون أي طلب خاطئ." },
+          { label: "النتيجة", text: "**دون أي طلب خاطئ.** في 64 محادثة اختبار، لم ينشئ طلبًا أو يؤكّده أو يلغه بالخطأ." },
         ],
         page: {
           title: "مساعد ذكي يؤكّد الطلبات على WhatsApp.",
@@ -983,14 +985,14 @@ const ar: Dictionary = {
             { title: "لا مشكلة في الرسائل المكررة", text: "قد يرسل WhatsApp الرسالة نفسها مرتين. لذلك يعالج المساعد رسائل كل محادثة واحدة تلو الأخرى، ولكل طلب مفتاح خاص به، فلا يُسجَّل مرتين." },
             { title: "شخص يتدخّل عند الحاجة", text: "حين يغضب الزبون، أو يطلب التحدث إلى شخص، أو يفشل المساعد ثلاث مرات متتالية." },
           ],
-          resultHeading: "ماذا تقول الاختبارات؟",
+          resultHeading: "طلبات يمكنك الوثوق بها.",
           stats: [
+            { value: "0", label: "طلبات خاطئة في 64 محادثة اختبار" },
             { value: "63 / 64", label: "محادثة اختبار ناجحة" },
-            { value: "0", label: "طلبات خاطئة خلال هذه الاختبارات" },
-            { value: "1254", label: "اختبارًا آليًا للمساعد" },
+            { value: "8", label: "ثوانٍ على الأكثر للردّ على كل رسالة" },
           ],
           result: [
-            "لا تكتفي الاختبارات بقراءة الكلام، بل تراجع ما سُجّل في المتجر: يتحقق كود من كل طلب أنشأه المساعد أو أكّده أو ألغاه، ثم يقيّم ذكاء اصطناعي ثانٍ جودة الردّ.",
+            "لا تكتفي الاختبارات بقراءة الكلام، بل تراجع ما سُجّل في المتجر: يتحقق كود من كل طلب أنشأه المساعد أو أكّده أو ألغاه، ثم يقيّم ذكاء اصطناعي ثانٍ جودة الردّ. وللمساعد أيضًا 1254 اختبارًا آليًا.",
             "هذه نتائج اختبارات، في متجر وهمي وبمحادثات مكتوبة مسبقًا بالدارجة والعربية والفرنسية. ولم يستعمل أي متجر حقيقي هذا المساعد بعد.",
           ],
           demo: "",
@@ -1005,7 +1007,7 @@ const ar: Dictionary = {
         card: [
           { label: "المشكلة", text: "تُعدّ عروض الأسعار يدويًا، والزبون الذي ينتظر يذهب إلى غيرك." },
           { label: "ما بنيته", text: "مساعد ذكي يسعّر الطلب، ويسأل عمّا ينقص، ثم يرسل العرض." },
-          { label: "النتيجة", text: "نجح **334** اختبارًا للخادم. وإن لم يكن متأكدًا، انتظر الردّ موافقتك." },
+          { label: "النتيجة", text: "**السعر في ثوانٍ.** زبائنك لا ينتظرون حتى تتفرّغ. وإن لم يكن المساعد متأكدًا، سألك." },
         ],
         page: {
           title: "مساعد على WhatsApp يرسل عروض الأسعار وحده.",
@@ -1029,14 +1031,14 @@ const ar: Dictionary = {
             { title: "يترك لك ما يخصّك", text: "أسئلة التخفيض والتوصيل والآجال تصل إليك، وكذلك الردود التي لم يتأكد منها. لك أن تغيّر السعر، أو تراسل الزبون بنفسك، أو توقف المساعد." },
             { title: "أسعار يسهل تحديثها", text: "صدّر أسعارك في ملف CSV، وعدّله، وشاهد ما سيتغيّر قبل استيراده. تعمل لوحة التحكم على الهاتف، بالعربية والفرنسية والإنجليزية، بمظهر فاتح أو داكن." },
           ],
-          resultHeading: "اختُبر قبل أن يكلّم الزبائن.",
+          resultHeading: "سريع لزبونك، وسهل عليك.",
           stats: [
-            { value: "334", label: "اختبارًا آليًا للخادم" },
-            { value: "41", label: "سيناريو في المتصفح على التطبيق كله" },
-            { value: "4", label: "تقييمات على نموذج الذكاء الاصطناعي الحقيقي" },
+            { value: "2–7", label: "ثوانٍ للردّ، في تجارب مع الذكاء الاصطناعي الحقيقي" },
+            { value: "3", label: "طرق للكتابة: الفرنسية أو الدارجة أو الحروف العربية" },
+            { value: "«ok»", label: "كلمة تكفي الزبون ليطلب" },
           ],
           result: [
-            "الكود منشور للجميع على GitHub. هذا مشروع أعرض به عملي، ولم تستعمله أي مؤسسة حقيقية بعد.",
+            "الكود منشور للجميع على GitHub. هذا مشروع أعرض به عملي، ولم تستعمله أي مؤسسة حقيقية بعد. وله 334 اختبارًا آليًا و41 سيناريو كاملًا في المتصفح.",
           ],
           demo: "يسأل الزبون بالدارجة. فيجد المساعد المنتجات، ويحسب، ويسأل عن الكمية الناقصة، ويرسل العرض وحده. ثم يصبح «ok» طلبية، أما التخفيض فينتظر صاحب العمل. التطبيق والحسابات حقيقية، والزبون وهمي، وردود الذكاء الاصطناعي مسجّلة من تجارب حقيقية.",
           shots: [
@@ -1055,7 +1057,7 @@ const ar: Dictionary = {
         card: [
           { label: "المشكلة", text: "ينتظر الناس في قاعة مزدحمة، ويخشون أن يفوتهم دورهم." },
           { label: "ما بنيته", text: "تمسح رمز QR، وتكتب اسمك، وتتابع مكانك. دون تطبيق ولا حساب." },
-          { label: "النتيجة", text: "نجح **197** اختبارًا للخادم، ولا يأخذ شخصان الرقم نفسه أبدًا." },
+          { label: "النتيجة", text: "**انتظر حيث تشاء.** هاتفك يُظهر مكانك في الطابور، ويصير أصفر حين يحين دورك." },
         ],
         page: {
           title: "طابور انتظار في هاتفك.",
@@ -1079,13 +1081,14 @@ const ar: Dictionary = {
             { title: "صاحب المكان: يضبطه مرة واحدة", text: "ينشئ الخدمات والغرف، ويدعو الموظفين، ويطبع ملصق رمز QR." },
             { title: "شاشة لقاعة الانتظار", text: "تعرض أي رقم يتوجه إلى أي غرفة، دون أسماء." },
           ],
-          resultHeading: "صُمّم كي لا يخطئ.",
+          resultHeading: "سهل على الزبون، وعادل للجميع.",
           stats: [
-            { value: "197", label: "اختبارًا آليًا للخادم" },
-            { value: "125", label: "اختبارًا آليًا لتطبيق الويب" },
+            { value: "0", label: "تطبيقات للتثبيت" },
+            { value: "0", label: "حسابات للإنشاء" },
+            { value: "1", label: "رمز QR يكفي للدخول" },
           ],
           result: [
-            "إذا دخل شخصان في الثانية نفسها، لا يأخذان الرقم نفسه أبدًا. والكود منشور على GitHub.",
+            "إذا دخل شخصان في الثانية نفسها، لا يأخذان الرقم نفسه أبدًا. والكود منشور على GitHub. ويفحص التطبيقَ 322 اختبارًا آليًا.",
             "يعمل التطبيق اليوم على حاسوبي. لم يُنشر على الإنترنت بعد، ولا يستعمله أي مكان حقيقي، وواجهاته بالإنجليزية فقط.",
           ],
           demo: "يدخل زبون الطابور من هاتفه، فيستدعي الموظف الرقم التالي، ويصير الهاتف والشاشة باللون الأصفر. كل البيانات وهمية.",
@@ -1104,7 +1107,7 @@ const ar: Dictionary = {
         card: [
           { label: "المشكلة", text: "الزبائن يبحثون عن محاسب، والمحاسبون يبحثون عن زبائن." },
           { label: "ما بنيته", text: "موقع تحجز فيه محاسبًا، ثم تتحدث معه مباشرة." },
-          { label: "النتيجة", text: "الحجز والمحادثة المباشرة والإشعارات، في مكان واحد." },
+          { label: "النتيجة", text: "**كل شيء في مكان واحد.** الحجز والمحادثة المباشرة والإشعارات في موقع واحد." },
         ],
         page: {
           title: "منصة لحجز محاسب والتحدث معه مباشرة.",
@@ -1143,7 +1146,7 @@ const ar: Dictionary = {
         card: [
           { label: "المشكلة", text: "إرسال المال نقدًا عبر الوكلاء يجب أن يكون آمنًا ودقيقًا." },
           { label: "ما بنيته", text: "الخادم: إرسال، وسحب مرة واحدة برمز SMS، واسترجاع المبلغ إن لم يُسحب." },
-          { label: "النتيجة", text: "تبقى الأرصدة صحيحة، حتى حين يصل طلبان في الثانية نفسها." },
+          { label: "النتيجة", text: "**يُدفع مرة واحدة فقط.** تبقى الأرصدة صحيحة، حتى حين يصل طلبان في الثانية نفسها." },
         ],
         page: {
           title: "نظام لتحويل الأموال عبر الوكلاء.",
