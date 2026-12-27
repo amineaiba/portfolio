@@ -105,7 +105,7 @@ function Booking() {
   const v = t.visuals;
 
   return (
-    <div className="zoom grid w-full max-w-[360px] gap-3" aria-hidden="true">
+    <div className="zoom stack" aria-hidden="true">
       <div className="tile">
         <div className="font-semibold">{v.bookingTitle}</div>
         <div className="text-[13px] text-muted">{v.bookingWho}</div>
@@ -137,7 +137,7 @@ function Transfer() {
   const v = t.visuals;
 
   return (
-    <div className="zoom grid w-full max-w-[360px] gap-3" aria-hidden="true">
+    <div className="zoom stack" aria-hidden="true">
       <div className="tile">
         <div className="text-[13px] text-muted">{v.codeLabel}</div>
         <div className="my-1.5 font-mono text-[22px] font-semibold tracking-[0.08em]">4831 2207 59</div>

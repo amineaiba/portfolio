@@ -74,19 +74,19 @@ export default function Services() {
                 className={`svc-row ${shown === i ? "is-on" : ""}`}
               >
                 <span className="svc-title">{item.title}</span>
-                <span aria-hidden className={`svc-plus lg:hidden ${open === i ? "rotate-45" : ""}`}>+</span>
+                <span aria-hidden className="plus lg:hidden" />
                 <span aria-hidden className="svc-arrow hidden lg:block">→</span>
               </button>
 
-              {/* phone: the panel opens under the row */}
+              {/* phone: the panel opens under the row, from edge to edge */}
               {/* inert: a closed panel can't take keyboard focus (React 18 wants "") */}
               <div
                 id={`svc-${i}`}
-                className={`svc-drawer lg:hidden ${open === i ? "is-open" : ""}`}
+                className={`svc-drawer max-sm:-mx-5 lg:hidden ${open === i ? "is-open" : ""}`}
                 {...(open === i ? {} : ({ inert: "" } as object))}
               >
                 <div className="overflow-hidden">
-                  <div className="pb-5">
+                  <div className="sm:pb-5">
                     <Panel item={item} />
                   </div>
                 </div>

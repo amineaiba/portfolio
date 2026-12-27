@@ -18,7 +18,7 @@ export default function Contact() {
   ];
 
   return (
-    <Section id="contact" className="band" wide title={t.contact.heading}>
+    <Section id="contact" className="band max-sm:[&_h2]:text-[44px]" wide title={t.contact.heading}>
       <div className="mt-5 grid gap-12 lg:grid-cols-2 lg:gap-20">
         <div>
           <p className="max-w-[40ch] text-[18px] text-muted md:text-[20px]">{t.contact.sub}</p>

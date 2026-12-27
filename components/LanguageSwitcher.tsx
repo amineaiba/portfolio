@@ -41,7 +41,7 @@ export default function LanguageSwitcher() {
         hrefLang={next.code}
         aria-label={`${SHORT_LABEL[lang]}, ${t.controls.changeLanguage}`}
         title={t.controls.changeLanguage}
-        className="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-line text-sm font-medium text-ink transition-colors duration-150 hover:bg-panel sm:hidden"
+        className="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-transparent text-sm font-medium text-ink transition-colors duration-150 hover:bg-panel sm:hidden"
       >
         {/* Arabic uses one letter here so it fits in the circle. */}
         {lang === "ar" ? "ع" : SHORT_LABEL[lang]}
@@ -67,7 +67,7 @@ export default function LanguageSwitcher() {
               lang={option.code}
               className={`grid h-11 min-w-[44px] place-items-center rounded-full px-2.5 text-sm transition-colors duration-150 ${
                 active
-                  ? "bg-ink font-medium text-on-cta"
+                  ? "bg-panel font-medium text-ink"
                   : "text-muted hover:text-ink"
               }`}
             >

@@ -11,16 +11,16 @@ export default function Hero() {
   const { t } = useLanguage();
 
   return (
-    <section id="top" className="pb-12 pt-10 md:pb-20 md:pt-16">
+    <section id="top" className="pb-8 pt-9 md:pb-20 md:pt-16">
       <div className="wrap grid items-center gap-10 md:grid-cols-[minmax(0,1fr)_280px] md:gap-[clamp(40px,5vw,80px)] lg:grid-cols-[minmax(0,1fr)_380px]">
         <div>
-          <h1 className="fade-in mb-6 max-w-[18ch] text-[40px] leading-[1.04] tracking-[-0.025em] sm:text-[50px] lg:text-[64px] xl:text-[72px]">
+          <h1 className="fade-in mb-6 max-w-[18ch] text-[min(46px,12vw)] leading-[1.02] tracking-[-0.025em] max-sm:rtl:text-[min(40px,10.4vw)] sm:text-[50px] lg:text-[64px] xl:text-[72px]">
             {t.hero.title}
           </h1>
           <p className="fade-in fade-in-2 max-w-[50ch] text-[18px] text-muted md:text-[19px]">
             {t.hero.sub}
           </p>
-          <div className="fade-in fade-in-3 mt-9 flex flex-wrap items-center gap-4">
+          <div className="fade-in fade-in-3 mt-8 flex flex-wrap items-center gap-x-4 gap-y-3">
             <WhatsAppButton className="btn btn-main max-sm:w-full">
               <WhatsAppIcon />
               {t.hero.ctaPrimary}
@@ -31,8 +31,9 @@ export default function Hero() {
           </div>
         </div>
 
-        {/* Photo + facts. On phones the photo is a small square beside the facts. */}
-        <aside className="fade-in fade-in-3 grid max-w-[460px] grid-cols-[96px_1fr] items-center gap-4 md:max-w-none md:grid-cols-1">
+        {/* Photo + facts. On phones: a medium portrait with the facts
+            beside its bottom corner. */}
+        <aside className="fade-in fade-in-3 grid grid-cols-[136px_minmax(0,1fr)] items-end gap-[18px] md:grid-cols-1 md:gap-4">
           <Image
             src="/images/amine.webp"
             alt={t.hero.photoAlt}
@@ -41,10 +42,10 @@ export default function Hero() {
             priority
             quality={90} // the default (75) makes hair and skin look soft
             // about 1.5x the shown size: the browser gets a bigger file, so the photo stays sharp
-            sizes="(min-width: 1024px) 600px, (min-width: 768px) 450px, 150px"
-            className="aspect-square w-full rounded-[10px] bg-panel object-cover object-[center_20%] md:aspect-[4/5]"
+            sizes="(min-width: 1024px) 600px, (min-width: 768px) 450px, 210px"
+            className="aspect-[4/5] w-full rounded-[10px] bg-panel object-cover object-[center_20%]"
           />
-          <ul className="text-[14.5px] leading-[1.6] text-muted">
+          <ul className="text-[15.5px] leading-[1.7] text-muted md:text-[14.5px] md:leading-[1.6]">
             {t.hero.facts.map((fact) => (
               <li key={fact}>{fact}</li>
             ))}

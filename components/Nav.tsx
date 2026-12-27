@@ -46,7 +46,7 @@ export default function Nav() {
           ))}
         </ul>
 
-        <div className="flex items-center gap-2 lg:ms-6">
+        <div className="flex items-center max-sm:-me-2.5 sm:gap-2 lg:ms-6">
           <LanguageSwitcher />
           {/* On very small phones there is no room for every control. */}
           <div className="max-[359px]:hidden">
