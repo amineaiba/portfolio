@@ -14,7 +14,7 @@ import WhatsAppButton, { WhatsAppIcon, hasWhatsApp } from "./WhatsAppButton";
 // Position: `end-4` = the right side in English and French, the left side in
 // Arabic (RTL). `env(safe-area-inset-bottom)` keeps it above the iPhone home bar.
 //
-// A soft shadow lifts it off the page.
+// A soft shadow and a thin border lift it off the page, also on dark areas.
 export default function WhatsAppFloat() {
   const { t } = useLanguage();
   const [visible, setVisible] = useState(false);
@@ -41,7 +41,7 @@ export default function WhatsAppFloat() {
     <div className="fixed end-4 z-40 md:hidden bottom-[calc(1rem+env(safe-area-inset-bottom))]">
       <WhatsAppButton
         ariaLabel={t.hero.ctaPrimary}
-        className="btn btn-main h-14 w-14 p-0 shadow-[0_4px_14px_rgb(0_0_0/0.22)]"
+        className="btn btn-main h-14 w-14 border-line p-0 shadow-[0_4px_14px_rgb(0_0_0/0.22)]"
       >
         <WhatsAppIcon className="h-7 w-7" />
       </WhatsAppButton>

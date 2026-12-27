@@ -9,9 +9,7 @@ export default function Footer() {
 
   return (
     <footer className="border-t border-line text-[15px] text-muted">
-      {/* On phones, extra bottom padding (pb-28) so the floating WhatsApp
-          button never covers the footer text. */}
-      <div className="wrap flex flex-wrap justify-between md:items-center gap-x-10 gap-y-4 pb-28 pt-10 md:pb-14">
+      <div className="wrap flex flex-wrap justify-between md:items-center gap-x-10 gap-y-4 pb-10 pt-10 md:pb-14">
         <div>
           <b className="block font-serif text-[19px] font-medium text-ink">{siteConfig.name}</b>
           {t.footer.tag}

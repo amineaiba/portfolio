@@ -39,7 +39,7 @@ export default function Section({
       id={id}
       aria-labelledby={title ? headingId : undefined}
       aria-label={title ? undefined : label}
-      className={`scroll-mt-16 py-16 md:py-24 ${className}`}
+      className={`scroll-mt-16 md:py-24 ${label ? "py-10" : "py-16"} ${className}`}
     >
       {wide ? (
         <div className="wrap">
@@ -49,7 +49,7 @@ export default function Section({
         </div>
       ) : (
         <div
-          className={`wrap grid gap-6 md:gap-12 ${
+          className={`wrap grid md:gap-12 ${label ? "gap-2" : "gap-6"} ${
             label ? "md:grid-cols-[200px_minmax(0,1fr)]" : "lg:grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)]"
           }`}
         >

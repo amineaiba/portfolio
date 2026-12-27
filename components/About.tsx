@@ -10,7 +10,7 @@ export default function About() {
 
   return (
     <Section id="about" title={t.about.heading}>
-      <p className="max-w-[30ch] font-serif text-[26px] leading-[1.25] md:text-[34px]">{t.about.lead}</p>
+      <p className="max-w-[30ch] font-serif text-[24px] leading-[1.3] md:text-[34px]">{t.about.lead}</p>
 
       <ul className="mt-10 grid gap-7 border-t border-ink pt-7 md:grid-cols-3 md:gap-8">
         {t.about.points.map((point) => (
@@ -37,8 +37,8 @@ export default function About() {
 // One line of the list: the label on the start side, the value next to it.
 function Row({ label, children }: { label: string; children: React.ReactNode }) {
   return (
-    <div className="grid gap-1 border-b border-line py-3.5 sm:grid-cols-[180px_minmax(0,1fr)] sm:gap-6">
-      <dt className="text-[15px] text-muted">{label}</dt>
+    <div className="grid grid-cols-[104px_minmax(0,1fr)] gap-4 border-b border-line py-3.5 sm:grid-cols-[180px_minmax(0,1fr)] sm:gap-6">
+      <dt className="pt-px text-[15px] text-muted">{label}</dt>
       <dd className="text-[16px]">{children}</dd>
     </div>
   );

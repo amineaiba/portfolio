@@ -18,7 +18,7 @@ export default function Work() {
 
   return (
     <Section id="work" title={t.work.heading} wide>
-      <div className="mt-12 grid gap-16 md:mt-14 md:gap-24">
+      <div className="mt-9 grid gap-12 sm:gap-16 md:mt-14 md:gap-24">
         {PROJECTS.map((project, i) => {
           const text = t.projects.items[i];
           const href = localePath(lang, `/work/${project.slug}`);
@@ -40,7 +40,7 @@ export default function Work() {
               </Link>
               <div>
                 <p className="text-[14px] text-muted">{text.kind}</p>
-                <h3 className="mt-1 text-[30px] leading-[1.15] md:text-[38px]">
+                <h3 className="mt-1 text-[34px] leading-[1.1] md:text-[38px]">
                   <Link href={href} className="no-underline hover:underline hover:decoration-1 hover:underline-offset-4">
                     {text.name}
                   </Link>
@@ -61,11 +61,9 @@ export default function Work() {
                 </dl>
                 <div className="flex flex-col items-start gap-3 pt-4">
                   <Tags tags={project.tags} label={t.work.techLabel} />
-                  <div className="flex flex-wrap gap-x-5 text-[15px]">
-                    <Link href={href} className="link">
-                      {t.work.readMore} <span className="arrow" aria-hidden="true">&rarr;</span>
-                    </Link>
-                  </div>
+                  <Link href={href} className="link link-row text-[15px]">
+                    {t.work.readMore} <span className="arrow" aria-hidden="true">&rarr;</span>
+                  </Link>
                 </div>
               </div>
             </article>
@@ -73,11 +71,10 @@ export default function Work() {
         })}
       </div>
 
-      <details className="group/more mt-14 border-t border-line">
-        <summary className="mt-3 inline-flex min-h-[48px] items-center gap-2 font-medium">
+      <details className="border-t border-line sm:mt-14">
+        <summary className="flex min-h-[56px] items-center justify-between font-medium sm:mt-3 sm:inline-flex sm:min-h-[48px] sm:gap-3">
           {t.work.showMore}
-          <span aria-hidden="true" className="font-serif text-[22px] leading-none group-open/more:hidden">+</span>
-          <span aria-hidden="true" className="hidden font-serif text-[22px] leading-none group-open/more:inline">−</span>
+          <span aria-hidden="true" className="plus" />
         </summary>
         <div className="grid gap-x-6 gap-y-2 pb-1 pt-4 md:grid-cols-[1fr_auto] md:items-baseline">
           <h3 className="text-[22px]">{t.work.more.name}</h3>

@@ -19,7 +19,7 @@ export default function ThemeToggle() {
       onClick={toggleTheme}
       aria-label={t.controls.toggleTheme}
       title={t.controls.toggleTheme}
-      className="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-line text-ink transition-colors duration-150 hover:bg-panel"
+      className="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-line max-sm:border-transparent text-ink transition-colors duration-150 hover:bg-panel"
     >
       {/* Moon — shown in the light theme. */}
       <svg

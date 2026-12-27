@@ -24,15 +24,15 @@ export default function ProjectPage({ index }: { index: number }) {
 
   return (
     <>
-      <header className="pb-10 pt-10 md:pt-16">
+      <header className="pb-10 pt-5 md:pt-16">
         <div className="wrap">
           <Link href={localePath(lang, "/#work")} className="link text-[15px]">
             <span className="arrow-back" aria-hidden="true">&larr;</span> {labels.back}
           </Link>
-          <p className="fade-in mt-6 text-[15px] text-muted">
+          <p className="fade-in mt-5 text-[15px] text-muted">
             {item.name} · {item.kind}
           </p>
-          <h1 className="fade-in mt-2 max-w-[18ch] text-[38px] leading-[1.06] tracking-[-0.025em] sm:text-[48px] lg:text-[62px]">
+          <h1 className="fade-in mt-2 max-w-[18ch] text-[min(42px,11vw)] leading-[1.04] tracking-[-0.025em] sm:text-[48px] lg:text-[62px]">
             {page.title}
           </h1>
           <p className="fade-in fade-in-2 mt-5 max-w-[56ch] text-[18px] text-muted md:text-[19px]">{page.intro}</p>
@@ -47,7 +47,7 @@ export default function ProjectPage({ index }: { index: number }) {
         </div>
       </header>
 
-      <div className="wrap mb-16 md:mb-24">
+      <div className="wrap mb-6 md:mb-24">
         <ProjectVisual project={project} name={item.name} className="lg:!aspect-[16/8]" />
       </div>
 
@@ -63,7 +63,7 @@ export default function ProjectPage({ index }: { index: number }) {
         {page.builtIntro && <p className="mt-5 max-w-[62ch] text-ink-soft">{page.builtIntro}</p>}
         <ol className="mt-7 max-w-[760px] border-t border-ink">
           {page.built.map((b, i) => (
-            <li key={b.title} className="grid grid-cols-[44px_1fr] gap-3 border-b border-line py-[18px]">
+            <li key={b.title} className="grid grid-cols-[30px_1fr] gap-3 sm:grid-cols-[44px_1fr] border-b border-line py-[18px]">
               <i className="font-serif text-[16px] leading-[1.6] text-muted">{String(i + 1).padStart(2, "0")}</i>
               <div>
                 <b className="block font-medium">{b.title}</b>
@@ -79,13 +79,14 @@ export default function ProjectPage({ index }: { index: number }) {
 
       <Section id="result" label={labels.result} title={page.resultHeading}>
         {page.stats.length > 0 && (
-          <dl className="mt-7 grid gap-6 sm:grid-cols-3">
+          // Phones: one row per number, with its label beside it. Wider: columns.
+          <dl className="mt-7 border-t border-ink sm:grid sm:grid-cols-3 sm:gap-6 sm:border-0">
             {page.stats.map((s) => (
-              <div key={s.label} className="border-t border-ink pt-3.5">
-                <dd className="m-0 font-serif text-[40px] leading-none md:text-[52px] rtl:text-right" dir="ltr">
+              <div key={s.label} className="flex items-center gap-4 border-b border-line py-3.5 sm:block sm:border-b-0 sm:border-t sm:border-ink sm:pb-0">
+                <dd className="m-0 w-[132px] shrink-0 whitespace-nowrap font-serif text-[40px] max-sm:rtl:text-[32px] leading-none sm:w-auto md:text-[52px] rtl:text-right" dir="ltr">
                   {s.value}
                 </dd>
-                <dt className="mt-2 text-[15px] text-muted">{s.label}</dt>
+                <dt className="text-[15px] leading-[1.4] text-muted sm:mt-2">{s.label}</dt>
               </div>
             ))}
           </dl>
@@ -105,7 +106,7 @@ export default function ProjectPage({ index }: { index: number }) {
           <div className="mt-8 grid gap-12">
             {project.shots.map((shot, i) => (
               <figure key={shot.src} className="m-0">
-                <div className="rounded-[10px] bg-panel p-4 sm:p-8 md:p-12" dir="ltr">
+                <div className="bg-panel p-4 max-sm:-mx-5 max-sm:px-2.5 sm:rounded-[10px] sm:p-8 md:p-12" dir="ltr">
                   <div className="browser">
                     <div className="browser-bar" aria-hidden="true">
                       <span />
@@ -129,7 +130,7 @@ export default function ProjectPage({ index }: { index: number }) {
         </Section>
       )}
 
-      <Section id="next" label={t.contact.label} title={labels.nextHeading} className="band">
+      <Section id="next" label={t.contact.label} title={labels.nextHeading} className="band max-md:py-16">
         <div className="mt-8 flex flex-wrap items-center gap-4">
           <WhatsAppButton className="btn btn-main max-sm:w-full">
             <WhatsAppIcon />

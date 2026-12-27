@@ -53,7 +53,9 @@ The look is "Editorial": cream page, near-black ink, serif headings (Newsreader)
 
 Colors are CSS variables in `app/globals.css` (light on `:root`, dark on `:root.dark`), mapped in `tailwind.config.ts`: `bg-base`, `bg-panel`, `bg-card`, `text-ink`, `text-ink-soft`, `text-muted`, `border-line`, `bg-cta`/`text-on-cta`, `ok`/`warn` pills, `wa` (WhatsApp green, only inside chat pictures). Use these tokens, not raw colors, so both themes work.
 
-Shared classes live in `app/globals.css`: `wrap`, `band`, `section-title`, `btn` + `btn-main` / `btn-line` / `btn-sm`, `link`, `arrow`, `visual` (+ `visual-bleed`), `browser`, `tile`, `pill`, `chat`, `msg`.
+Shared classes live in `app/globals.css`: `wrap`, `band`, `section-title`, `btn` + `btn-main` / `btn-line` / `btn-sm`, `link`, `link-row` (full-width link on phones), `arrow`, `plus` (open/close icon), `stack` (two shifted tiles), `visual` (+ `visual-bleed`), `browser`, `tile`, `pill`, `chat`, `msg`.
+
+Phones: pictures, the open service panel and the hero photo touch the screen edge (negative margins cancel the 20px side padding of `wrap`). Keep it that way: it makes them as big as possible.
 
 Rules: round = you can press it (`rounded-full`). Use logical utilities (`ps-`, `pe-`, `ms-`, `me-`, `start-`, `end-`) so Arabic flips by itself.
 
