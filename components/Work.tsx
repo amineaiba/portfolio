@@ -10,6 +10,8 @@ import ProjectVisual from "./ProjectVisual";
 // WORK — one wide card per project: the picture on one side, the text on the
 // other (they swap sides on every second card). All cards share one style.
 // Each card links to the project's own page (/work/<slug>).
+// The picture plays a short story (see ProjectVisual). Its step buttons are
+// not inside the link, so a press on them never leaves the page.
 // The small Realtime chat project hides behind "Show more".
 //
 // PROJECTS[i] (lib/projects.ts) pairs with t.projects.items[i] by index.
@@ -30,40 +32,36 @@ export default function Work() {
                 i % 2 === 1 ? "lg:grid-cols-[1fr_1.35fr]" : "lg:grid-cols-[1.35fr_1fr]"
               }`}
             >
-              <Link
-                href={href}
-                tabIndex={-1}
-                aria-hidden="true"
-                className={i % 2 === 1 ? "lg:order-2" : ""}
-              >
-                <ProjectVisual project={project} name={text.name} />
-              </Link>
+              <div className={i % 2 === 1 ? "lg:order-2" : ""}>
+                <ProjectVisual project={project} steps={text.steps} href={href} />
+              </div>
               <div>
                 <p className="text-[14px] text-muted">{text.kind}</p>
-                <h3 className="mt-1 text-[34px] leading-[1.1] md:text-[38px]">
-                  <Link href={href} className="no-underline hover:underline hover:decoration-1 hover:underline-offset-4">
+                <h3 className="mt-1 text-[42px] leading-[1.05] tracking-[-0.02em] md:text-[52px]">
+                  <Link href={href} className="no-underline hover:underline hover:decoration-1 hover:underline-offset-8">
                     {text.name}
                   </Link>
                 </h3>
-                <p className="mt-1.5 font-serif text-[19px] leading-[1.45] text-ink-soft">{text.what}</p>
-                <dl className="mt-5 grid grid-cols-[max-content_1fr] gap-x-5 gap-y-3 border-t border-line pt-5 text-[16px]">
-                  {text.card.map((line) => (
-                    <div key={line.label} className="contents">
-                      <dt className="pt-0.5 text-[13px] font-medium text-muted">{line.label}</dt>
-                      {/* **text** in the copy is shown bold (the numbers). */}
+                <p className="mt-2 font-serif text-[21px] leading-[1.35] text-ink">{text.what}</p>
+                <dl className="mt-5 grid gap-3 text-[16px] leading-[1.55]">
+                  {text.card.map((line, j) => (
+                    // The last line is the result: a dark rule and bigger text.
+                    <div
+                      key={line.label}
+                      className={j === text.card.length - 1 ? "card-result" : "grid grid-cols-[104px_1fr] gap-x-3"}
+                    >
+                      <dt className="text-[14px] leading-[25px] text-muted">{line.label}</dt>
                       <dd className="text-ink-soft">
-                        {line.text.split(/\*\*(.+?)\*\*/).map((part, j) =>
-                          j % 2 ? <b key={j} className="font-semibold text-ink">{part}</b> : part
-                        )}
+                        <Bold text={line.text} />
                       </dd>
                     </div>
                   ))}
                 </dl>
-                <div className="flex flex-col items-start gap-3 pt-4">
-                  <Tags tags={project.tags} label={t.work.techLabel} />
-                  <Link href={href} className="link link-row text-[15px]">
+                <div className="mt-5 flex flex-col items-start gap-4">
+                  <Link href={href} className="btn btn-line max-sm:w-full">
                     {t.work.readMore} <span className="arrow" aria-hidden="true">&rarr;</span>
                   </Link>
+                  <Tags tags={project.tags} label={t.work.techLabel} />
                 </div>
               </div>
             </article>
@@ -71,7 +69,7 @@ export default function Work() {
         })}
       </div>
 
-      <details className="border-t border-line sm:mt-14">
+      <details className="mt-12 border-t border-line sm:mt-14">
         <summary className="flex min-h-[56px] items-center justify-between font-medium sm:mt-3 sm:inline-flex sm:min-h-[48px] sm:gap-3">
           {t.work.showMore}
           <span aria-hidden="true" className="plus" />
@@ -85,6 +83,13 @@ export default function Work() {
       </details>
     </Section>
   );
+}
+
+// Shows **text** from the dictionary in bold (the numbers).
+// Splitting "**55** passed" on the stars gives ["", "55", " passed"]: every
+// second part is a bold one.
+function Bold({ text }: { text: string }) {
+  return text.split(/\*\*(.+?)\*\*/).map((part, i) => (i % 2 ? <b key={i}>{part}</b> : part));
 }
 
 // "Python · Gemini · gRPC"

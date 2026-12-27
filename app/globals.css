@@ -24,14 +24,7 @@
   --cta-hover: #3a3832;
   --on-cta: #f6f2ea;
   --band: #1f1d19; /* dark panel and closing band */
-
-  --ok: #dcefd9; /* green pill */
-  --on-ok: #1f5e3f;
-  --warn: #f5e3c8; /* orange pill */
-  --on-warn: #7a4a12;
-  --wa: #1f7a55; /* WhatsApp green, only inside the chat pictures */
-  --bubble: #dcefd9; /* the shop's chat bubble */
-  --chat: #f2ede3; /* chat background */
+  --wa: #1f7a55; /* WhatsApp green: the "available" dot in Contact */
 
   --shadow: 0 1px 2px rgb(27 26 23 / 0.06), 0 12px 28px -14px rgb(27 26 23 / 0.22);
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
@@ -51,14 +44,7 @@
   --cta-hover: #ffffff;
   --on-cta: #151412;
   --band: #2a2620;
-
-  --ok: #23392c;
-  --on-ok: #9fd8b5;
-  --warn: #3d2f1c;
-  --on-warn: #f0c58a;
   --wa: #5fbf8e;
-  --bubble: #2b3f31;
-  --chat: #24211d;
 
   --shadow: 0 1px 0 rgb(0 0 0 / 0.3), 0 18px 40px -16px rgb(0 0 0 / 0.7);
 }
@@ -166,15 +152,6 @@
     transition: text-decoration-color 0.2s var(--ease);
   }
   .link:hover { text-decoration-color: currentColor; }
-  /* Phones: the link becomes a full-width row with the arrow at the far end,
-     so it is easy to press with the thumb. */
-  @media (max-width: 639px) {
-    .link-row {
-      @apply flex w-full items-center justify-between border-t border-line py-[15px] text-[16px] no-underline;
-    }
-    .link-row .arrow { font-size: 20px; line-height: 1; }
-  }
-
   /* Plus sign for things that open (services, FAQ, "Show more").
      Two bars; the vertical one shrinks away when the row is open. */
   .plus { @apply relative inline-block h-[15px] w-[15px] shrink-0; }
@@ -191,32 +168,10 @@
     @apply max-w-[22ch] text-[min(38px,10vw)] leading-[1.06] md:text-[50px];
   }
 
-  /* The warm box behind every project picture. No overflow:hidden, so the box
-     can grow on phones; clip-path rounds and clips instead. */
-  .visual {
-    @apply relative grid place-items-center rounded-[10px] bg-panel p-5 sm:p-8 md:p-10 lg:aspect-[4/3];
-    grid-template-columns: minmax(0, 1fr);
-    clip-path: inset(0 round 10px);
-    min-height: 280px;
-  }
-  /* Phones: the box runs from one screen edge to the other, so the picture is
-     as big as possible. -20px cancels the side padding of .wrap. */
-  @media (max-width: 639px) {
-    .visual {
-      margin-inline: -20px;
-      border-radius: 0;
-      clip-path: inset(0);
-      padding-block: 32px;
-    }
-    .visual-bleed { padding-bottom: 0; }
-  }
-  /* The screenshot is cut by the bottom edge, so no round corners there. */
-  .visual-bleed .browser { border-radius: 8px 8px 0 0; }
-  /* A screenshot pinned to the top that runs off the bottom edge. */
-  .visual-bleed { @apply items-start pb-0 md:pb-0 sm:pb-0; }
-  /* Slow zoom on hover (cards only). */
-  .zoom { transition: transform 1.2s var(--ease); }
-  .group:hover .zoom { transform: scale(1.03); }
+  /* The Result line of a project card. Its numbers are big, in serif. */
+  .card-result { @apply mt-2 border-t border-ink pt-3; }
+  .card-result dd { @apply mt-0.5 text-[17px] text-ink; }
+  .card-result b { @apply font-serif text-[34px] font-medium leading-none tracking-[-0.02em]; }
 
   /* Browser frame around a screenshot. */
   .browser {
@@ -227,29 +182,6 @@
     @apply flex h-[26px] items-center gap-1.5 border-b border-line px-2.5;
   }
   .browser-bar span { @apply h-2 w-2 rounded-full bg-line; }
-
-  /* Small card inside a picture. */
-  .tile {
-    @apply rounded-lg bg-card px-4 py-3.5 text-[14px];
-    box-shadow: var(--shadow);
-  }
-  /* Two small cards, shifted sideways so they read as one picture. */
-  .stack { @apply grid w-full max-w-[360px] gap-3 lg:max-w-[430px]; }
-  .stack .tile { @apply w-[88%] lg:px-5 lg:py-[18px] lg:text-[16px]; }
-  .stack .tile:last-child { @apply justify-self-end; }
-  .pill { background: var(--line); @apply inline-block rounded-full px-2.5 py-0.5 text-[12px] font-semibold text-ink-soft; }
-  .pill-ok { background: var(--ok); color: var(--on-ok); }
-  .pill-warn { background: var(--warn); color: var(--on-warn); }
-
-  /* Chat picture. */
-  .chat {
-    @apply grid w-full max-w-[340px] gap-[7px] rounded-[14px] p-3 text-[13.5px] leading-[1.4] lg:max-w-[390px] lg:p-4 lg:text-[15px];
-    background: var(--chat);
-    box-shadow: var(--shadow);
-  }
-  .msg { @apply max-w-[82%] justify-self-start rounded-[10px] bg-card px-2.5 py-1.5; }
-  .msg-me { @apply justify-self-end; background: var(--bubble); }
-  .msg-sys { @apply justify-self-center bg-transparent p-0.5 text-[12.5px] font-semibold; color: var(--wa); }
 
   /* Services: big type rows + a dark panel (.band). */
   .svc-row {
@@ -307,30 +239,12 @@
   }
 }
 
-/* Motion: fades and hover only. */
+/* Motion: page fades. The project pictures have their own motion in
+   components/visuals/visuals.css. */
 @keyframes fade { from { opacity: 0; } }
 .fade-in { animation: fade 0.8s var(--ease) both; }
 .fade-in-2 { animation-delay: 0.1s; }
 .fade-in-3 { animation-delay: 0.2s; }
-
-/* The first two chat messages are always there. The rest fade in once,
-   one after the other, when it comes on
-   screen (the `on` class is added by components/ProjectVisual.tsx). */
-.play .msg:nth-of-type(n + 3) { opacity: 0; }
-.play.on .msg:nth-of-type(n + 3) { opacity: 1; animation: fade 0.6s var(--ease) both; }
-.play.on .msg:nth-of-type(3) { animation-delay: 0.4s; }
-.play.on .msg:nth-of-type(4) { animation-delay: 1s; }
-.play.on .msg:nth-of-type(5) { animation-delay: 1.6s; }
-.play.on .msg:nth-of-type(6) { animation-delay: 2.2s; }
-
-/* Typing dots. */
-.dots i {
-  @apply inline-block h-[5px] w-[5px] rounded-full bg-muted;
-  animation: blink 1.2s infinite;
-}
-.dots i:nth-child(2) { animation-delay: 0.2s; }
-.dots i:nth-child(3) { animation-delay: 0.4s; }
-@keyframes blink { 50% { opacity: 0.25; } }
 
 /* FAQ and "Show more": hide the browser's default triangle. */
 summary { list-style: none; cursor: pointer; }
@@ -339,5 +253,4 @@ summary::-webkit-details-marker { display: none; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition: none !important; animation: none !important; }
-  .play .msg:nth-of-type(n + 3) { opacity: 1; }
 }

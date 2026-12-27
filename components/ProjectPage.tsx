@@ -6,11 +6,13 @@ import { PROJECTS } from "@/lib/projects";
 import { useLanguage } from "@/lib/i18n/LanguageProvider";
 import { localePath } from "@/lib/i18n/languages";
 import Section from "./Section";
+import DemoVideo from "./DemoVideo";
 import ProjectVisual from "./ProjectVisual";
 import WhatsAppButton, { WhatsAppIcon } from "./WhatsAppButton";
 import { ExternalLinks, Tags } from "./Work";
 
-// ONE PROJECT PAGE: Problem → What I built → Result → Screenshots.
+// ONE PROJECT PAGE: Problem → What I built → See it work (video) →
+// Result → Screenshots. The video and the screenshots only show if there are any.
 // `index` points at PROJECTS[index] (lib/projects.ts) and at
 // t.projects.items[index] (the translated text).
 export default function ProjectPage({ index }: { index: number }) {
@@ -20,7 +22,6 @@ export default function ProjectPage({ index }: { index: number }) {
   const page = item.page;
   const labels = t.projects.page;
   const next = (index + 1) % PROJECTS.length;
-
 
   return (
     <>
@@ -48,7 +49,7 @@ export default function ProjectPage({ index }: { index: number }) {
       </header>
 
       <div className="wrap mb-6 md:mb-24">
-        <ProjectVisual project={project} name={item.name} className="lg:!aspect-[16/8]" />
+        <ProjectVisual project={project} steps={item.steps} />
       </div>
 
       <Section id="problem" label={labels.problem} title={page.problemHeading}>
@@ -76,6 +77,15 @@ export default function ProjectPage({ index }: { index: number }) {
           <Tags tags={project.tags} label={t.work.techLabel} />
         </div>
       </Section>
+
+      {project.demo && (
+        <Section id="demo" title={labels.demo} wide>
+          <figure className="m-0 mt-8">
+            <DemoVideo demo={project.demo} world={project.visual} label={labels.demo} />
+            <figcaption className="mt-3 max-w-[62ch] text-[15px] text-muted">{page.demo}</figcaption>
+          </figure>
+        </Section>
+      )}
 
       <Section id="result" label={labels.result} title={page.resultHeading}>
         {page.stats.length > 0 && (
@@ -106,23 +116,35 @@ export default function ProjectPage({ index }: { index: number }) {
           <div className="mt-8 grid gap-12">
             {project.shots.map((shot, i) => (
               <figure key={shot.src} className="m-0">
-                <div className="bg-panel p-4 max-sm:-mx-5 max-sm:px-2.5 sm:rounded-[10px] sm:p-8 md:p-12" dir="ltr">
-                  <div className="browser">
-                    <div className="browser-bar" aria-hidden="true">
-                      <span />
-                      <span />
-                      <span />
+                {shot.plain ? (
+                  // This image has its own background: no frame needed.
+                  <Image
+                    src={shot.src}
+                    alt={page.shots[i] ?? item.name}
+                    width={shot.width}
+                    height={shot.height}
+                    sizes="(min-width: 1120px) 1000px, 100vw"
+                    className="h-auto w-full sm:rounded-[10px] max-sm:-mx-5 max-sm:w-[calc(100%+40px)] max-sm:max-w-none"
+                  />
+                ) : (
+                  <div className="bg-panel p-4 max-sm:-mx-5 max-sm:px-2.5 sm:rounded-[10px] sm:p-8 md:p-12" dir="ltr">
+                    <div className="browser">
+                      <div className="browser-bar" aria-hidden="true">
+                        <span />
+                        <span />
+                        <span />
+                      </div>
+                      <Image
+                        src={shot.src}
+                        alt={page.shots[i] ?? item.name}
+                        width={shot.width}
+                        height={shot.height}
+                        sizes="(min-width: 1120px) 1000px, 100vw"
+                        className="h-auto w-full"
+                      />
                     </div>
-                    <Image
-                      src={shot.src}
-                      alt={page.shots[i] ?? item.name}
-                      width={shot.width}
-                      height={shot.height}
-                      sizes="(min-width: 1120px) 1000px, 100vw"
-                      className="h-auto w-full"
-                    />
                   </div>
-                </div>
+                )}
                 {page.shots[i] && <figcaption className="mt-3 text-[14px] text-muted">{page.shots[i]}</figcaption>}
               </figure>
             ))}
