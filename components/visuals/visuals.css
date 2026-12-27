@@ -1,0 +1,498 @@
+/* -----------------------------------------------------------------------------
+   THE LIVING PICTURES (components/visuals/*.tsx)
+
+   1. Steps. ProjectVisual puts data-step="0…3" on the box. An element with the
+      class s1, s2 or s3 is hidden until that step, then it moves in.
+      `--d` on an element = how long it waits after its step starts, so only one
+      thing moves at a time. Nothing here changes the layout.
+   2. Sizes are in `em`. The box sets the font size from its own width, so a
+      whole picture grows and shrinks together.
+   3. Positions start from the middle (left: calc(50% - …)), so the same picture
+      fits a card and the wide project page. "Phones" rules are in @container.
+----------------------------------------------------------------------------- */
+
+/* ---------- The box ---------- */
+.picture {
+  display: block;
+  container-type: inline-size;
+}
+.visual {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  height: 26em;
+  border-radius: 10px;
+  background: var(--world);
+  font-size: clamp(15px, 2.9cqw, 22px);
+  line-height: 1.35;
+}
+/* Phones: the box runs from one screen edge to the other (-20px cancels the
+   side padding of .wrap), and it is a bit taller. */
+@media (max-width: 639px) {
+  .picture { margin-inline: -20px; }
+  .visual { border-radius: 0; }
+}
+@container (max-width: 480px) {
+  .visual { height: 28em; }
+}
+
+/* Each project has its own color. This is the only color on the page. */
+.world-chat { --world: #cbe3cd; --accent: #1b7350; }
+.world-quote { --world: #2340c7; --accent: #2340c7; }
+.world-queue { --world: #e6e9ec; --accent: #17181a; }
+.world-booking { --world: #d6cff0; --accent: #54419c; }
+.world-transfer { --world: #8a3b2b; --accent: #8a3b2b; }
+.dark .world-chat { --world: #1c3527; --accent: #1b7350; }
+.dark .world-quote { --world: #1b2c80; --accent: #2f4bd0; }
+.dark .world-queue { --world: #2b2d30; --accent: #17181a; }
+.dark .world-booking { --world: #322a52; --accent: #6552b0; }
+.dark .world-transfer { --world: #552419; --accent: #8a3b2b; }
+
+/* ---------- Steps ---------- */
+.s1, .s2, .s3 {
+  transition: opacity 0.45s var(--ease), transform 0.6s var(--ease), clip-path 0.7s var(--ease);
+  transition-delay: var(--d, 0s);
+}
+[data-step="0"] :is(.s1, .s2, .s3),
+[data-step="1"] :is(.s2, .s3),
+[data-step="2"] .s3 {
+  opacity: 0;
+  transform: translateY(0.8em);
+  transition-duration: 0.25s;
+  transition-delay: 0s;
+}
+/* .rise covers what is under it, from the bottom up, like a blind. */
+.rise { clip-path: inset(0); }
+[data-step="0"] .rise:is(.s1, .s2, .s3),
+[data-step="1"] .rise:is(.s2, .s3),
+[data-step="2"] .rise.s3 {
+  opacity: 1;
+  transform: none;
+  clip-path: inset(100% 0 0);
+}
+/* .out2 and .out3 are the opposite: on screen first, gone from that step on. */
+.out2, .out3 { transition: opacity 0.4s var(--ease); }
+[data-step="2"] .out2, [data-step="3"] :is(.out2, .out3) {
+  opacity: 0;
+  transition-delay: var(--d, 0s);
+}
+
+/* A finger tap on a button, so you see who starts the change. */
+.tap { position: relative; }
+.tap::after {
+  content: "";
+  position: absolute;
+  inset: 50% auto auto 50%;
+  width: 2.6em;
+  height: 2.6em;
+  margin: -1.3em;
+  border-radius: 50%;
+  border: 0.2em solid #fff;
+  background: rgb(0 0 0 / 0.35);
+  opacity: 0;
+}
+[data-step="2"] .tap::after { animation: tap 1.8s var(--ease) var(--d, 0s) var(--taps, 1); }
+@keyframes tap {
+  0% { opacity: 0; transform: scale(1.7); }
+  17% { opacity: 1; transform: scale(1); }
+  27% { opacity: 1; transform: scale(0.75); }
+  50%, 100% { opacity: 0; transform: scale(1.5); }
+}
+
+/* ---------- Shared parts ---------- */
+.phone {
+  position: absolute;
+  overflow: hidden;
+  border: 0.45em solid #17181a;
+  border-radius: 2.2em;
+  background: var(--screen, #fff);
+  color: #18213f;
+  box-shadow: 0 2em 3em -1.4em rgb(0 0 0 / 0.45);
+  transition: transform 0.9s var(--ease);
+}
+.dark .phone { border-color: #08090a; }
+.sheet-card {
+  position: absolute;
+  border-radius: 0.9em;
+  background: #fff;
+  color: #1b1a17;
+  box-shadow: 0 1.6em 2.6em -1.2em rgb(0 0 0 / 0.5);
+}
+.dark .sheet-card { background: #ece8e0; }
+.bubble {
+  width: fit-content;
+  max-width: 90%;
+  padding: 0.5em 0.8em;
+  border-radius: 1em 1em 1em 0.25em;
+  background: #fff;
+  color: #17211b;
+  transform-origin: 0 100%;
+}
+.bubble-me {
+  margin-inline-start: auto;
+  border-radius: 1em 1em 0.25em 1em;
+  background: #cfeec9;
+}
+.avatar {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 2em;
+  height: 2em;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #fff;
+  font-weight: 600;
+}
+.tick {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 1.7em;
+  height: 1.7em;
+  border-radius: 50%;
+  background: #1b7350;
+  color: #fff;
+  font-weight: 700;
+}
+.row { display: flex; align-items: baseline; justify-content: space-between; gap: 1em; }
+.num { direction: ltr; unicode-bidi: isolate; white-space: nowrap; font-variant-numeric: tabular-nums; }
+
+/* Typing dots. */
+.dots { display: inline-flex; gap: 0.25em; }
+.dots i {
+  width: 0.45em;
+  height: 0.45em;
+  border-radius: 50%;
+  background: currentColor;
+  animation: blink 1.2s infinite;
+}
+.dots i:nth-child(2) { animation-delay: 0.2s; }
+.dots i:nth-child(3) { animation-delay: 0.4s; }
+@keyframes blink { 50% { opacity: 0.25; } }
+
+/* ---------- 1. EcomAssistant: the chat moves aside for the order ---------- */
+.chat-phone {
+  --screen: #f1ebdf;
+  top: 3em;
+  bottom: -2.4em;
+  left: 50%;
+  width: 17.6em;
+  transform: translateX(-50%);
+}
+.dark .chat-phone { --screen: #101b15; }
+.dark .chat-phone .bubble { background: #24332b; color: #eaf1ec; }
+.dark .chat-phone .bubble-me { background: #1c5a41; }
+.chat-head {
+  display: flex;
+  align-items: center;
+  gap: 0.6em;
+  padding: 0.6em 0.9em;
+  background: var(--accent);
+  color: #fff;
+  font-weight: 600;
+}
+.chat-head .avatar { background: #fff; color: #1b7350; }
+.chat-list { display: grid; gap: 0.5em; padding: 0.8em 0.7em; }
+.order-card {
+  top: 7em;
+  left: calc(50% + 0.2em);
+  width: 15.6em;
+  padding: 1.2em;
+}
+[data-step="3"] .chat-phone { transform: translateX(-91%); }
+.order-card .row { padding-block: 0.3em; }
+.order-card .total { margin-top: 0.6em; padding-top: 0.7em; border-top: 1px solid #ddd6ca; }
+@container (max-width: 480px) {
+  .chat-phone { width: 19em; }
+  [data-step="3"] .chat-phone { transform: translate(-50%, -9.6em); }
+  .order-card { top: auto; bottom: 1.2em; left: calc(50% - 9.8em); width: 19.6em; }
+}
+
+/* ---------- 2. Quotify: a page of the quote book ---------- */
+.quote-phone {
+  --screen: #e4eaf3;
+  top: 5.6em;
+  bottom: -2.4em;
+  left: calc(50% - 15.8em);
+  width: 14em;
+}
+.dark .quote-phone { --screen: #0e1424; }
+.quote-phone .chat-head { background: #18213f; }
+.quote-phone .bubble-me { background: #c9d6fa; color: #18213f; }
+.dark .quote-phone .bubble { background: #2a3659; color: #ecf0fc; }
+.dark .quote-phone .bubble-me { background: #41549f; }
+.pad {
+  position: absolute;
+  top: 3em;
+  left: calc(50% - 0.6em);
+  width: 15.4em;
+  height: 18.4em;
+  color: #18213f;
+}
+/* The two carbon copies under the white page. */
+.copy { position: absolute; inset: 0; border-radius: 0.3em; box-shadow: 0 1.4em 2em -1em rgb(0 0 0 / 0.5); transition: transform 0.6s var(--ease); }
+.copy-yellow { background: #f8e08a; transform: translate(0.8em, 0.8em) rotate(1.4deg); }
+.copy-pink {
+  display: flex;
+  flex-direction: column;
+  padding: 3.8em 1.2em 1.2em;
+  background: #f5c0cf;
+  transform: translate(0.4em, 0.4em) rotate(0.6deg);
+}
+/* The strip that stays on the book. Yellow = waiting, blue = sent. */
+.stub {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 2.7em;
+  overflow: hidden;
+  border-radius: 0.3em 0.3em 0 0;
+  font-weight: 600;
+}
+.stub > * { position: absolute; inset: 0; display: flex; align-items: center; padding-inline: 1.1em; }
+.stub-wait { background: #f8e08a; }
+.stub-sent { background: #c9d6fa; }
+/* The white page, with a row of small holes on its top edge. */
+.page {
+  position: absolute;
+  inset: 2.7em 0 0;
+  display: flex;
+  flex-direction: column;
+  padding: 1em 1.1em 1.1em;
+  background: #fff;
+  -webkit-mask: radial-gradient(circle at 50% 0, #0000 0.2em, #000 0.23em) 50% 0 / 0.9em 100% round;
+  mask: radial-gradient(circle at 50% 0, #0000 0.2em, #000 0.23em) 50% 0 / 0.9em 100% round;
+  transform-origin: 0 0;
+}
+.dark .page { background: #e9ecf4; }
+/* Step 3: gone. The animation only shows how it leaves (none with less motion). */
+[data-step="3"] .page { visibility: hidden; animation: tear 0.95s cubic-bezier(0.5, 0, 0.75, 0.3); }
+@keyframes tear {
+  0% { visibility: visible; }
+  35% { transform: translateY(0.5em) rotate(3deg); }
+  75% { opacity: 1; }
+  100% { opacity: 0; transform: translate(-75%, -12%) rotate(-14deg); visibility: hidden; }
+}
+.price { position: relative; display: grid; justify-items: end; margin-top: 0.2em; padding-top: 1.5em; }
+.price-big { font-size: 1.9em; font-weight: 700; line-height: 1.15; }
+/* The old price is big at first. In step 2 it shrinks, moves up and gets a line. */
+.price-old {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-end: 0;
+  font-weight: 700;
+  line-height: 1.3;
+  transform-origin: 100% 0;
+  transition: transform 0.6s var(--ease) 0.3s, opacity 0.6s var(--ease) 0.3s;
+}
+.pad[dir="rtl"] .price-old { transform-origin: 0 0; }
+:is([data-step="0"], [data-step="1"]) .price-old { transform: translateY(1.45em) scale(1.9); transition-delay: 0s; }
+:is([data-step="2"], [data-step="3"]) .price-old { opacity: 0.75; }
+.price-old::after {
+  content: "";
+  position: absolute;
+  inset: 48% -0.15em auto;
+  border-top: 0.13em solid #b0203f;
+  transition: transform 0.3s var(--ease) 0.9s;
+}
+:is([data-step="0"], [data-step="1"]) .price-old::after { transform: scaleX(0); transition-delay: 0s; }
+.app-button {
+  display: block;
+  margin-top: auto;
+  padding: 0.65em;
+  border-radius: 0.5em;
+  background: var(--accent);
+  color: #fff;
+  font-weight: 600;
+  text-align: center;
+}
+@container (max-width: 480px) {
+  /* No phone here: the messages sit on the blue, above the quote book. */
+  .quote-phone {
+    top: 0.6em;
+    bottom: auto;
+    left: calc(50% - 10.8em);
+    width: 21.6em;
+    overflow: visible;
+    border: 0;
+    background: none;
+    box-shadow: none;
+  }
+  .quote-phone .chat-head { display: none; }
+  .quote-phone .bubble-ok { position: absolute; top: 5em; }
+  .pad { top: 9.2em; left: calc(50% - 9.4em); width: 18em; height: 17em; }
+}
+
+/* ---------- 3. NextUp: yellow only means "called now" ---------- */
+.world-queue { --paper: #fff; --text: #0c0d0e; --quiet: #54595f; --signal: #ffc917; }
+.dark .world-queue { --paper: #17181a; --text: #f1f2f4; --quiet: #b0b5bb; --signal: #eab710; }
+.queue-phone {
+  --screen: var(--paper);
+  top: 2em;
+  bottom: 1.6em;
+  left: calc(50% - 15.8em);
+  width: 13.6em;
+  color: var(--text);
+}
+.dark .queue-phone, .dark .tv { border-color: #000; }
+.queue-screen { position: absolute; inset: 0; padding: 1.1em 1.1em; background: var(--paper); }
+.queue-called { background: var(--signal); color: #0c0d0e; }
+.queue-number { margin: 0.02em 0 0.05em -0.04em; font-size: 8.4em; font-weight: 800; line-height: 0.95; letter-spacing: -0.05em; }
+.phrases { position: relative; height: 4em; }
+.phrases > * { position: absolute; inset: 0; background: var(--paper); font-size: 1.45em; font-weight: 700; line-height: 1.2; }
+.queue-go { font-size: 2.1em; font-weight: 800; line-height: 1.1; }
+.marks { display: flex; align-items: flex-end; gap: 0.35em; }
+.marks i { width: 0.42em; height: 2.2em; background: var(--quiet); }
+.marks i:first-child { height: 3.4em; background: var(--text); }
+.tv-side { position: absolute; top: 2em; left: calc(50% - 0.8em); width: 16.6em; color: var(--text); }
+.tv-label { margin-bottom: 0.5em; font-size: 0.9em; font-weight: 600; }
+.tv { overflow: hidden; border: 0.45em solid #17181a; border-radius: 0.7em; background: var(--paper); box-shadow: 0 2em 3em -1.6em rgb(0 0 0 / 0.45); transition: transform 0.9s var(--ease); }
+.tv-place { padding: 0.5em 0.7em; font-weight: 700; }
+.tv-sign { padding: 0.4em 0.7em; background: #0c0d0e; color: #fff; font-weight: 600; }
+.tv-bands { position: relative; height: 5.4em; }
+.tv-band { position: absolute; inset: 0; display: flex; align-items: center; justify-content: space-between; padding-inline: 0.7em; background: var(--signal); color: #0c0d0e; }
+.tv-band b { font-size: 4.6em; font-weight: 800; line-height: 1; letter-spacing: -0.05em; }
+.tv-band span { font-size: 1.7em; font-weight: 700; }
+.staff { margin-top: 1.5em; padding: 0.9em 1em 1em; border-radius: 0.9em; background: var(--paper); }
+.staff .app-button { margin-top: 0.5em; background: var(--text); color: var(--paper); }
+@container (max-width: 480px) {
+  .tv-side { top: 1.2em; left: calc(50% - 10.6em); width: 21.2em; }
+  .tv-label, .tv-place, .staff { display: none; }
+  .tv-bands { height: 4.6em; }
+  .queue-phone { top: 9.6em; bottom: -2.4em; left: calc(50% - 8.4em); width: 16.8em; }
+  .queue-number { font-size: 6.6em; }
+  .marks { position: absolute; top: 7em; inset-inline-end: 1.4em; }
+}
+
+/* ---------- 4. My Accountant: booked, confirmed, then the chat opens ---------- */
+.booking-card {
+  top: 1.6em;
+  left: calc(50% - 15.8em);
+  width: 17.4em;
+  padding: 1.3em;
+  transition: transform 0.9s var(--ease);
+}
+:is([data-step="0"], [data-step="1"], [data-step="2"]) .booking-card { transform: translate(6.6em, 5em) scale(1.3); }
+.status { position: relative; height: 3em; margin-top: 1.1em; overflow: hidden; border-radius: 0.6em; font-size: 1.1em; font-weight: 600; }
+.status > * { position: absolute; inset: 0; display: flex; align-items: center; gap: 0.6em; padding-inline: 0.8em; }
+.status-wait { background: #f7dfae; color: #5f3b08; }
+.status-ok { background: #1b7350; color: #fff; }
+.status-ok .tick { background: #fff; color: #1b7350; }
+.live-chat { top: 12.6em; left: calc(50% - 0.6em); width: 16.4em; overflow: hidden; }
+.live-chat .chat-list { padding: 1em; }
+.live-chat .bubble { background: #e8e3f7; }
+@container (max-width: 480px) {
+  .booking-card { top: 1em; left: calc(50% - 10.6em); }
+  :is([data-step="0"], [data-step="1"], [data-step="2"]) .booking-card { transform: translate(1.6em, 7em) scale(1.08); }
+  .live-chat { top: 14.8em; left: calc(50% - 7.4em); width: 18em; }
+}
+
+/* ---------- 5. Foton: the money leaves, a code comes, it pays once ---------- */
+.route { position: absolute; top: 2.4em; left: calc(50% - 15em); width: 30em; height: 7em; color: #fff; transition: transform 0.9s var(--ease); }
+/* Alone in the box at first, then it moves up to make room for the code. */
+:is([data-step="0"], [data-step="1"]) .route { transform: translateY(7em) scale(1.06); }
+/* The dashed road between the two people. */
+.route::before { content: ""; position: absolute; inset: 2.6em 3.6em auto; border-top: 0.16em dashed rgb(255 255 255 / 0.55); }
+.route .avatar { position: absolute; top: 0.95em; left: 0; width: 2.2em; height: 2.2em; font-size: 1.6em; background: #fff; color: #7c3425; }
+.route .avatar + .avatar { left: auto; right: 0; }
+.route-sent, .route-to { position: absolute; top: 5.4em; left: 0; white-space: nowrap; font-weight: 600; }
+.route-to { left: auto; right: 0; }
+.note {
+  position: absolute;
+  top: 0;
+  left: calc(50% - 6em);
+  display: grid;
+  place-items: center;
+  width: 12em;
+  height: 5.4em;
+  border-radius: 0.4em;
+  background: #f3dcae;
+  outline: 0.12em solid #b98a4a;
+  outline-offset: -0.5em;
+  color: #4e2013;
+  box-shadow: 0 1.2em 1.8em -0.8em rgb(0 0 0 / 0.5);
+  transition: transform 1.3s var(--ease);
+}
+[data-step="0"] .note { transform: translateX(-6.4em) rotate(-6deg); transition-duration: 0.25s; }
+.sms { top: 10.6em; left: calc(50% - 15em); width: 30em; padding: 1em 1.2em 1.2em; }
+.digits { display: grid; grid-template-columns: repeat(10, 1fr); gap: 0.35em; margin-top: 0.6em; }
+.digits > span { display: grid; place-items: center; height: 3.1em; border-radius: 0.4em; background: #f1e7da; }
+.digits > span:is(:nth-child(4), :nth-child(8)) { margin-inline-end: 0.35em; }
+.dark .digits > span { background: #d9cbb7; }
+.digits b { font-size: 1.8em; line-height: 1; transition-duration: 0.15s; }
+.tries { position: absolute; top: 18.6em; left: calc(50% - 15em); display: grid; grid-template-columns: 1fr 1fr; gap: 1em; width: 30em; }
+.tries .sheet-card { position: relative; display: flex; align-items: center; gap: 0.8em; min-height: 4.8em; padding: 0.8em 1.1em; }
+.tries .refused { background: #f6d5cf; color: #7a1f1f; }
+.tries .refused .tick { background: #a32a2a; }
+[data-step="3"] .refused { animation: shake 0.5s 2.1s; }
+@keyframes shake { 20%, 60% { translate: -0.4em 0; } 40%, 80% { translate: 0.4em 0; } }
+@container (max-width: 480px) {
+  :is([data-step="0"], [data-step="1"]) .route { transform: translateY(8em); }
+  .route, .sms, .tries { left: calc(50% - 10.8em); width: 21.6em; }
+  .note { left: calc(50% - 5.2em); width: 10.4em; }
+  [data-step="0"] .note { transform: translateX(-3.6em) rotate(-6deg); }
+  .sms { padding-inline: 0.8em; top: 11.2em; }
+  .digits { gap: 0.2em; }
+  .digits b { font-size: 1.5em; }
+  .tries { top: 19.8em; gap: 0.6em; }
+  .tries .sheet-card { gap: 0.5em; padding-inline: 0.7em; }
+}
+
+/* ---------- Hover: the layers move a little apart (mouse only) ---------- */
+@media (hover: hover) {
+  .phone, .tv, .sheet-card, .pad, .staff, .note, .tries { transition: transform 0.6s var(--ease), translate 0.6s var(--ease), opacity 0.45s var(--ease); }
+  .group:hover :is(.phone, .booking-card, .note) { translate: -0.35em -0.2em; }
+  .group:hover :is(.order-card, .live-chat, .pad, .tv, .staff, .tries) { translate: 0.35em 0.2em; }
+  .group:hover .copy-pink { transform: translate(0.7em, 0.6em) rotate(1.4deg); }
+  .group:hover .copy-yellow { transform: translate(1.4em, 1.1em) rotate(3deg); }
+}
+
+/* ---------- The video on a project page ---------- */
+.demo { padding: clamp(10px, 3.5vw, 48px); border-radius: 10px; background: var(--world); }
+.demo video { background: #17181a; box-shadow: 0 24px 40px -20px rgb(0 0 0 / 0.5); }
+.demo-play {
+  position: absolute;
+  inset: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  width: fit-content;
+  height: fit-content;
+  margin: auto;
+  padding: 1rem 1.75rem 1rem 1.5rem;
+  border-radius: 999px;
+  background: #17181a;
+  color: #fff;
+  font-size: clamp(16px, 2vw, 20px);
+  font-weight: 600;
+  box-shadow: 0 0 0 6px rgb(255 255 255 / 0.85), 0 18px 36px -10px rgb(0 0 0 / 0.6);
+  transition: transform 0.3s var(--ease);
+}
+.demo-play:hover { transform: scale(1.05); }
+.demo-play:focus-visible { outline: 3px solid #17181a; outline-offset: 9px; border-radius: 999px; }
+@media (max-width: 639px) {
+  .demo { margin-inline: -20px; border-radius: 0; padding-block: 24px; }
+}
+
+/* ---------- The 3 step buttons under the picture ---------- */
+.steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.75rem; margin-top: 0.75rem; }
+.step {
+  position: relative;
+  width: 100%;
+  min-height: 48px;
+  padding: 0.75rem 0 0.25rem;
+  text-align: start;
+  font-size: 14px;
+  line-height: 1.35;
+  color: var(--muted);
+  transition: color 0.2s var(--ease);
+}
+.step:hover, .step[aria-current] { color: var(--ink); }
+.step[aria-current] { font-weight: 600; }
+/* The line: a pale track (::before) and the part that fills (::after). */
+.step::before, .step::after { content: ""; position: absolute; inset: 0 0 auto; height: 2px; background: var(--line); }
+.step::after { background: var(--ink); transform: scaleX(0); transform-origin: 0 50%; }
+[dir="rtl"] .step::after { transform-origin: 100% 50%; }
+.step.is-done::after, .step[aria-current]::after { transform: none; }
+.is-playing .step[aria-current]::after { animation: fill var(--step-ms) linear; }
+@keyframes fill { from { transform: scaleX(0); } }
