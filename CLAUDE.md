@@ -75,4 +75,4 @@ No form. Contact is WhatsApp first (all WhatsApp buttons use `components/WhatsAp
 
 ## Positioning / copy rules
 
-Software and AI engineer: AI assistants, AI automations, backends. Copy is plain, client-friendly, first person ("I"). Name the result first, put the tech lower down. Only true facts: every number must come from the project repo (tests, eval results). Never claim real-world results the projects do not have. Proof uses real client quotes only.
+Software and AI engineer: AI assistants, AI automations, backends. Copy is plain, client-friendly, first person ("I"). Name the result first, put the tech lower down. The big text is always what the client gets ("A price in seconds"), never a test count: tests go in one small sentence on the project page. Only true facts: every number must come from the project repo (tests, eval results). Never claim real-world results the projects do not have. Proof uses real client quotes only.
