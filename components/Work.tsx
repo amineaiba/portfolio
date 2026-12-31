@@ -180,13 +180,13 @@ export function Tags({ tags, label }: { tags: string[]; label: string }) {
 export function ExternalLinks({ links }: { links: { github?: string } }) {
   const { t } = useLanguage();
 
+  if (!links.github) return null;
+
   return (
     <div className="flex flex-wrap gap-x-5 text-[15px]">
-      {links.github && (
-        <a className="link" href={links.github} target="_blank" rel="noopener noreferrer">
-          {t.work.github}&nbsp;↗
-        </a>
-      )}
+      <a className="link" href={links.github} target="_blank" rel="noopener noreferrer">
+        {t.work.github}&nbsp;↗
+      </a>
     </div>
   );
 }

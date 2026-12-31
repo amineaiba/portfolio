@@ -107,9 +107,11 @@ export default function ProjectPage({ index }: { index: number }) {
             <p key={p}>{p}</p>
           ))}
         </div>
-        <div className="mt-3">
-          <ExternalLinks links={project.links} />
-        </div>
+        {project.links.github && (
+          <div className="mt-3">
+            <ExternalLinks links={project.links} />
+          </div>
+        )}
       </Section>
 
       {project.shots.length > 0 && (
