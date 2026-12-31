@@ -21,12 +21,10 @@ export function languageUrls(path: string) {
 }
 
 // SEO tags for one page in one language: canonical URL, hreflang links,
-// Open Graph and Twitter card. The share image is drawn by
-// app/[lang]/opengraph-image.tsx. It is listed here too, because a page that
-// sets its own openGraph does not get the image from the folder above it.
+// Open Graph and Twitter card. Each page gets its share image from its own
+// opengraph-image.tsx file (home or project).
 export function pageMetadata(lang: Lang, path: string, title: string, description: string): Metadata {
   const url = pageUrl(lang, path);
-  const image = { url: `/${lang}/opengraph-image`, width: 1200, height: 630, alt: siteConfig.name };
   return {
     title: { absolute: title },
     description,
@@ -39,8 +37,7 @@ export function pageMetadata(lang: Lang, path: string, title: string, descriptio
       siteName: siteConfig.name,
       locale: OG_LOCALE[lang],
       alternateLocale: LANGS.filter((l) => l !== lang).map((l) => OG_LOCALE[l]),
-      images: [image],
     },
-    twitter: { card: "summary_large_image", title, description, images: [image] },
+    twitter: { card: "summary_large_image", title, description },
   };
 }
