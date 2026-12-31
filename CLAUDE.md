@@ -27,7 +27,7 @@ Most changes are **data edits, not component edits.** Text and data live in dedi
 
 - `lib/siteConfig.ts` — personal info only: name, email, phone, links, SEO, nav order. Single edit point for these.
 - `lib/i18n/dictionaries.ts` — **all** user-facing translatable text, in three languages (`en`, `fr`, `ar`). The `en` object defines the shape via `type Dictionary = typeof en`; `fr` and `ar` are typed against it, so a missing/misnamed key is a TypeScript error.
-- `lib/projects.ts` — the **language-neutral** project parts (slug, tech tags, links, picture kind, screenshots).
+- `lib/projects.ts` — the **language-neutral** project parts (slug, tech tags, links, picture kind, screenshots, and `more?: boolean` for a project shown as a compact row behind "Show more" instead of a big card).
 
 ### Index-matching between data and dictionaries (easy to break)
 Language-neutral data is paired with its translated text **by array index**, not by id:
@@ -38,6 +38,8 @@ When adding/removing/reordering a project, update **both** lists in the same pos
 
 ### Page composition
 `app/[lang]/page.tsx` renders the home page — each section is one component (`components/*.tsx`), composed in order: Hero, Services, Work, How I work, About, FAQ, Contact. Keep `nav` in `lib/siteConfig.ts` in the same order. `components/Section.tsx` is the shared wrapper (heading beside the content, or on top with `wide`; optional small `label`). The client quote (`components/Proof.tsx`) is hidden: do not put it back unless Amine asks.
+
+`components/Work.tsx` pairs `PROJECTS[i]` with `projects.items[i]` by index first, then renders projects without `more: true` as big cards. Projects with `more: true` (Foton) stay in `PROJECTS` so their page, sitemap entry, and "next project" links keep working, and appear as compact rows inside the `<details>` "Show more" toggle alongside `MORE_PROJECT` (Realtime chat).
 
 Project pages: `app/[lang]/work/[slug]/page.tsx` (static, one per slug and language) renders `components/ProjectPage.tsx`: Problem → What I built → See it work (video, `components/DemoVideo.tsx`) → Result → Screenshots. The video and the screenshots show only if the project has them (`demo` and `shots` in `lib/projects.ts`). A shot with `plain: true` has its own background, so it gets no browser frame. 
 
