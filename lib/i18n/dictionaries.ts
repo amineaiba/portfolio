@@ -28,7 +28,7 @@ const en = {
     ctaPrimary: "Message me on WhatsApp",
     ctaSecondary: "See the work",
     photoAlt: "Portrait of Amine Aiba",
-    facts: ["Algiers, Algeria", "Available for freelance"],
+    facts: ["Algiers, Algeria", "Available for freelance", "I usually answer the same day"],
   },
   services: {
     heading: "What I can build for you.",
@@ -448,7 +448,7 @@ const fr: Dictionary = {
     ctaPrimary: "Écrivez-moi sur WhatsApp",
     ctaSecondary: "Voir les projets",
     photoAlt: "Portrait d'Amine Aiba",
-    facts: ["Alger, Algérie", "Disponible en freelance"],
+    facts: ["Alger, Algérie", "Disponible en freelance", "Je réponds en général le jour même"],
   },
   services: {
     heading: "Ce que je peux faire pour vous.",
@@ -860,7 +860,7 @@ const ar: Dictionary = {
     ctaPrimary: "راسلني على WhatsApp",
     ctaSecondary: "شاهد أعمالي",
     photoAlt: "صورة أمين عيبة",
-    facts: ["الجزائر العاصمة", "متاح للعمل الحر"],
+    facts: ["الجزائر العاصمة", "متاح للعمل الحر", "عادةً أردّ في اليوم نفسه"],
   },
   services: {
     heading: "ماذا يمكنني أن أنجز لك؟",
