@@ -35,7 +35,8 @@ export default function Hero() {
             beside its bottom corner. */}
         <aside className="fade-in fade-in-3 grid grid-cols-[136px_minmax(0,1fr)] items-end gap-[18px] md:grid-cols-1 md:gap-4">
           <Image
-            src="/images/amine.webp"
+            // a new photo needs a new file name, because browsers cache the old one
+            src="/images/amine-portrait.webp"
             alt={t.hero.photoAlt}
             width={1600}
             height={2000}
