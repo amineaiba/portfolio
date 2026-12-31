@@ -18,6 +18,7 @@ export type Shot = { src: string; width: number; height: number; plain?: boolean
 
 export type Project = {
   slug: string; // the page address: /work/<slug>
+  more?: boolean; // small row behind Show more, not a big card
   tags: string[];
   links: { github?: string };
   visual: VisualKind;
@@ -70,6 +71,7 @@ export const PROJECTS: Project[] = [
   },
   {
     slug: "foton",
+    more: true,
     tags: ["Django", "DRF", "PostgreSQL", "Twilio"],
     links: { github: "https://github.com/amineaiba/foton" },
     visual: "transfer",

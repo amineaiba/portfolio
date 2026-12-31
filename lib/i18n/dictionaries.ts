@@ -61,7 +61,7 @@ const en = {
     heading: "Things I've built.",
     readMore: "Read the project",
     github: "GitHub",
-    showMore: "Show more",
+    showMore: "2 more projects",
     techLabel: "Tech",
     more: {
       name: "Realtime chat",
@@ -478,7 +478,7 @@ const fr: Dictionary = {
     heading: "Ce que j'ai réalisé.",
     readMore: "Voir le projet",
     github: "GitHub",
-    showMore: "Voir plus",
+    showMore: "2 autres projets",
     techLabel: "Tech",
     more: {
       name: "Chat en temps réel",
@@ -888,7 +888,7 @@ const ar: Dictionary = {
     heading: "مشاريع أنجزتها.",
     readMore: "تفاصيل المشروع",
     github: "GitHub",
-    showMore: "عرض المزيد",
+    showMore: "مشروعان آخران",
     techLabel: "التقنيات",
     more: {
       name: "دردشة فورية",
