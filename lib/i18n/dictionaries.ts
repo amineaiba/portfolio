@@ -15,6 +15,7 @@ import type { Lang } from "./languages";
 // The English object defines the shape; fr and ar must match it.
 const en = {
   nav: {
+    label: "Main",
     services: "Services",
     work: "Work",
     process: "How I work",
@@ -435,6 +436,7 @@ export type Dictionary = typeof en;
 // FR_START
 const fr: Dictionary = {
   nav: {
+    label: "Principale",
     services: "Services",
     work: "Projets",
     process: "Ma méthode",
@@ -847,6 +849,7 @@ const fr: Dictionary = {
 // AR_START
 const ar: Dictionary = {
   nav: {
+    label: "الرئيسية",
     services: "الخدمات",
     work: "أعمالي",
     process: "كيف أعمل",

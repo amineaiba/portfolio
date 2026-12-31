@@ -20,7 +20,7 @@ export default function Nav() {
 
   return (
     <header className="sticky top-0 z-50 border-b border-line bg-base">
-      <nav aria-label="Main" className="wrap flex min-h-[64px] items-center gap-3 md:min-h-[72px]">
+      <nav aria-label={t.nav.label} className="wrap flex min-h-[64px] items-center gap-3 md:min-h-[72px]">
         <Link href={localePath(lang, "/")} className="me-auto inline-flex min-h-[44px] items-center gap-3 text-ink no-underline">
           <span
             aria-hidden="true"
