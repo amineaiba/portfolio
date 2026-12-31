@@ -3,7 +3,7 @@
 import { siteConfig } from "@/lib/siteConfig";
 import { useLanguage } from "@/lib/i18n/LanguageProvider";
 
-// Footer: name + role, socials, copyright.
+// Footer: name + role, email and socials, copyright.
 export default function Footer() {
   const { t } = useLanguage();
 
@@ -15,6 +15,8 @@ export default function Footer() {
           {t.footer.tag}
         </div>
         <ul className="flex flex-wrap items-center gap-x-6 gap-y-2" dir="ltr">
+          <li><a className="link" href={`mailto:${siteConfig.email}`}>{t.contact.emailLabel}</a></li>
+          <li><a className="link" href={siteConfig.links.github} target="_blank" rel="noopener noreferrer">GitHub</a></li>
           <li><a className="link" href={siteConfig.links.instagram} target="_blank" rel="noopener noreferrer">Instagram</a></li>
         </ul>
         <div>{t.footer.copy}</div>

@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { PROJECTS } from "@/lib/projects";
+import { siteConfig } from "@/lib/siteConfig";
 import { useLanguage } from "@/lib/i18n/LanguageProvider";
 import { localePath } from "@/lib/i18n/languages";
 import Section from "./Section";
@@ -162,6 +163,9 @@ export default function ProjectPage({ index }: { index: number }) {
             {t.projects.items[next].name} <span className="arrow" aria-hidden="true">&rarr;</span>
           </Link>
         </div>
+        <a className="link mt-3 text-[15px] text-muted" href={`mailto:${siteConfig.email}`}>
+          {labels.emailInstead}
+        </a>
       </Section>
     </>
   );
