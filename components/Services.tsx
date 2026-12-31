@@ -68,7 +68,8 @@ export default function Services() {
               <button
                 type="button"
                 aria-expanded={open === i}
-                aria-controls={`svc-${i}`}
+                // both panels: CSS shows only one of them for the screen width
+                aria-controls={`svc-${i} svc-wide-${i}`}
                 onClick={() => pick(i)}
                 onPointerEnter={(e) => e.pointerType === "mouse" && isWide() && pick(i)}
                 className={`svc-row ${shown === i ? "is-on" : ""}`}
@@ -99,7 +100,7 @@ export default function Services() {
             height of the tallest and the page never jumps. Only one shows. */}
         <div className="hidden lg:grid">
           {items.map((item, i) => (
-            <div key={item.title} className={`svc-slot ${shown === i ? "is-on" : ""}`} aria-hidden={shown !== i}>
+            <div key={item.title} id={`svc-wide-${i}`} className={`svc-slot ${shown === i ? "is-on" : ""}`} aria-hidden={shown !== i}>
               <Panel item={item} />
             </div>
           ))}
