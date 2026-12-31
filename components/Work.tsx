@@ -13,7 +13,7 @@ import ProjectVisual from "./ProjectVisual";
 // The picture plays a short story (see ProjectVisual). Its step buttons are
 // not inside the link, so a press on them never leaves the page.
 // Projects marked `more: true` (Foton) and the small Realtime chat project
-// hide behind "Show more" as compact rows.
+// hide behind the "2 more projects" toggle as compact rows.
 //
 // PROJECTS[i] (lib/projects.ts) pairs with t.projects.items[i] by index.
 export default function Work() {
@@ -107,7 +107,7 @@ export default function Work() {
   );
 }
 
-// One compact project row inside "Show more".
+// One compact project row inside the "2 more projects" toggle.
 function CompactRow({
   name,
   kind,

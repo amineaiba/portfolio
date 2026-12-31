@@ -62,6 +62,7 @@ const en = {
     heading: "Things I've built.",
     readMore: "Read the project",
     github: "GitHub",
+    // The number is written by hand: change it when the list changes.
     showMore: "2 more projects",
     techLabel: "Tech",
     more: {

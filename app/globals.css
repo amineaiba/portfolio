@@ -152,7 +152,7 @@
     transition: text-decoration-color 0.2s var(--ease);
   }
   .link:hover { text-decoration-color: currentColor; }
-  /* Plus sign for things that open (services, FAQ, "Show more").
+  /* Plus sign for things that open (services, FAQ, "2 more projects").
      Two bars; the vertical one shrinks away when the row is open. */
   .plus { @apply relative inline-block h-[15px] w-[15px] shrink-0; }
   .plus::before, .plus::after {
@@ -247,7 +247,7 @@
 .fade-in-2 { animation-delay: 0.1s; }
 .fade-in-3 { animation-delay: 0.2s; }
 
-/* FAQ and "Show more": hide the browser's default triangle. */
+/* FAQ and "2 more projects": hide the browser's default triangle. */
 summary { list-style: none; cursor: pointer; }
 summary::-webkit-details-marker { display: none; }
 
