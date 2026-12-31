@@ -585,7 +585,7 @@ const fr: Dictionary = {
             { value: "8 s", label: "au maximum pour répondre à un message" },
           ],
           result: [
-            "Les tests vérifient les réponses, mais surtout ce que la boutique enregistre : du code vérifie chaque commande créée, confirmée ou annulée par l'agent. Une seconde IA note la qualité des réponses. L'agent a aussi 1254 tests automatisés.",
+            "Les tests vérifient les réponses, mais surtout ce que la boutique enregistre : du code vérifie chaque commande créée, confirmée ou annulée par l'agent. Une seconde IA note la qualité des réponses. L'agent a aussi 1\u00a0254 tests automatisés.",
             "Ce sont des résultats de tests, avec une fausse boutique et des conversations écrites à l'avance en derja, en arabe et en français. Aucune vraie boutique n'utilise encore l'agent.",
           ],
           demo: "",
@@ -669,7 +669,7 @@ const fr: Dictionary = {
           builtIntro: "",
           built: [
             { title: "Client : un téléphone suffit", text: "Il entre avec le QR code et suit sa place. Rien à installer, aucun compte à créer." },
-            { title: "Personnel : un seul bouton", text: "Appeler le suivant, appeler quelqu'un hors de son tour, ou annuler un appel fait par erreur : la personne retrouve sa place." },
+            { title: "Personnel : un seul bouton", text: "Appeler le suivant, appeler quelqu'un avant son tour, ou annuler un appel fait par erreur : la personne retrouve sa place." },
             { title: "Des règles justes pour les absents", text: "La première fois, la personne passe à la fin de la file. La deuxième fois, elle en sort." },
             { title: "Gérant : on règle une fois", text: "Il crée les services et les salles, invite son équipe et imprime l'affiche avec le QR code." },
             { title: "Une TV pour la salle d'attente", text: "Elle affiche quel numéro va dans quelle salle, sans aucun nom." },
@@ -799,7 +799,7 @@ const fr: Dictionary = {
     toolsLabel: "Mes outils",
     toolGroups: ["IA", "Backend", "Front et mise en ligne"],
     langsLabel: "Je travaille en",
-    langs: "derja, arabe, français, anglais",
+    langs: "Derja, arabe, français, anglais",
   },
   faq: {
     heading: "Ce qu'on me demande souvent.",
