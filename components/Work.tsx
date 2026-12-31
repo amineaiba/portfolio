@@ -7,22 +7,31 @@ import { localePath } from "@/lib/i18n/languages";
 import Section from "./Section";
 import ProjectVisual from "./ProjectVisual";
 
-// WORK — one wide card per project: the picture on one side, the text on the
-// other (they swap sides on every second card). All cards share one style.
+// WORK — one wide card per featured project: the picture on one side, the text
+// on the other (they swap sides on every second card). All cards share one style.
 // Each card links to the project's own page (/work/<slug>).
 // The picture plays a short story (see ProjectVisual). Its step buttons are
 // not inside the link, so a press on them never leaves the page.
-// The small Realtime chat project hides behind "Show more".
+// Projects marked `more: true` (Foton) and the small Realtime chat project
+// hide behind the "2 more projects" toggle as compact rows.
 //
 // PROJECTS[i] (lib/projects.ts) pairs with t.projects.items[i] by index.
 export default function Work() {
   const { lang, t } = useLanguage();
 
+  // Pair each project with its translated text by index BEFORE filtering,
+  // so the index never gets out of sync.
+  const allProjects = PROJECTS.map((project, i) => ({
+    project,
+    text: t.projects.items[i],
+  }));
+  const featured = allProjects.filter((item) => !item.project.more);
+  const extra = allProjects.filter((item) => item.project.more);
+
   return (
     <Section id="work" title={t.work.heading} wide>
       <div className="mt-9 grid gap-12 sm:gap-16 md:mt-14 md:gap-24">
-        {PROJECTS.map((project, i) => {
-          const text = t.projects.items[i];
+        {featured.map(({ project, text }, i) => {
           const href = localePath(lang, `/work/${project.slug}`);
           return (
             <article
@@ -74,14 +83,75 @@ export default function Work() {
           {t.work.showMore}
           <span aria-hidden="true" className="plus" />
         </summary>
-        <div className="grid gap-x-6 gap-y-2 pb-1 pt-4 md:grid-cols-[1fr_auto] md:items-baseline">
-          <h3 className="text-[22px]">{t.work.more.name}</h3>
-          <ExternalLinks links={MORE_PROJECT.links} />
-          <p className="text-[16px] text-muted">{t.work.more.text}</p>
-          <Tags tags={MORE_PROJECT.tags} label={t.work.techLabel} />
+        <div className="divide-y divide-line">
+          {extra.map(({ project, text }) => (
+            <CompactRow
+              key={project.slug}
+              name={text.name}
+              kind={text.kind}
+              text={text.what}
+              href={localePath(lang, `/work/${project.slug}`)}
+              links={project.links}
+              tags={project.tags}
+            />
+          ))}
+          <CompactRow
+            name={t.work.more.name}
+            text={t.work.more.text}
+            links={MORE_PROJECT.links}
+            tags={MORE_PROJECT.tags}
+          />
         </div>
       </details>
     </Section>
+  );
+}
+
+// One compact project row inside the "2 more projects" toggle.
+function CompactRow({
+  name,
+  kind,
+  text,
+  href,
+  links,
+  tags,
+}: {
+  name: string;
+  kind?: string;
+  text: string;
+  href?: string;
+  links: { github?: string };
+  tags: string[];
+}) {
+  const { t } = useLanguage();
+
+  return (
+    <div className="grid gap-x-8 gap-y-3 py-5 first:pt-4 last:pb-1 md:grid-cols-[1fr_auto] md:items-start">
+      <div>
+        {kind && <p className="text-[14px] text-muted">{kind}</p>}
+        <h3 className={kind ? "mt-0.5 text-[22px]" : "text-[22px]"}>
+          {href ? (
+            <Link href={href} className="no-underline hover:underline hover:decoration-1 hover:underline-offset-4">
+              {name}
+            </Link>
+          ) : (
+            name
+          )}
+        </h3>
+        <p className="mt-1 text-[16px] text-muted">{text}</p>
+      </div>
+      <div className="flex flex-col gap-1 md:items-end">
+        <div className="flex flex-wrap items-center gap-x-5 text-[15px]">
+          {href && (
+            <Link href={href} className="link">
+              {t.work.readMore} <span className="arrow" aria-hidden="true">&rarr;</span>
+            </Link>
+          )}
+          <ExternalLinks links={links} />
+        </div>
+        <Tags tags={tags} label={t.work.techLabel} />
+      </div>
+    </div>
   );
 }
 
@@ -110,13 +180,13 @@ export function Tags({ tags, label }: { tags: string[]; label: string }) {
 export function ExternalLinks({ links }: { links: { github?: string } }) {
   const { t } = useLanguage();
 
+  if (!links.github) return null;
+
   return (
     <div className="flex flex-wrap gap-x-5 text-[15px]">
-      {links.github && (
-        <a className="link" href={links.github} target="_blank" rel="noopener noreferrer">
-          {t.work.github}&nbsp;↗
-        </a>
-      )}
+      <a className="link" href={links.github} target="_blank" rel="noopener noreferrer">
+        {t.work.github}&nbsp;↗
+      </a>
     </div>
   );
 }

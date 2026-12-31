@@ -1,5 +1,7 @@
 "use client";
 
+import { usePathname } from "next/navigation";
+import { PROJECTS } from "@/lib/projects";
 import { siteConfig } from "@/lib/siteConfig";
 import { useLanguage } from "@/lib/i18n/LanguageProvider";
 import { localePath } from "@/lib/i18n/languages";
@@ -38,13 +40,23 @@ type Props = {
   // Screen-reader name. Only needed when the button shows no text
   // (the round floating button).
   ariaLabel?: string;
-  // First message to type in the chat. Default: the general contact message.
+  // First message to type in the chat. Default: the general contact message,
+  // or a message that names the project on a project page.
   message?: string;
   children: React.ReactNode;
 };
 
 export default function WhatsAppButton({ className, ariaLabel, message, children }: Props) {
   const { lang, t } = useLanguage();
+  const path = usePathname();
+
+  // On a project page (/work/<slug>, /fr/work/<slug>...) name that project.
+  // Only the end of the path is checked: the server may see /en/work/<slug>.
+  const index = PROJECTS.findIndex((p) => path.endsWith(`/work/${p.slug}`));
+  const defaultMessage =
+    index === -1
+      ? t.contact.whatsappMessage
+      : t.projects.page.askMessage.replace("{name}", t.projects.items[index].name);
 
   // No number: behave like a normal "go to the contact section" link.
   if (!hasWhatsApp) {
@@ -59,7 +71,7 @@ export default function WhatsAppButton({ className, ariaLabel, message, children
   // message. encodeURIComponent makes spaces, accents and Arabic letters safe
   // to put in a URL.
   const href = `https://wa.me/${siteConfig.whatsapp}?text=${encodeURIComponent(
-    message ?? t.contact.whatsappMessage
+    message ?? defaultMessage
   )}`;
 
   return (

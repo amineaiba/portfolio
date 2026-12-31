@@ -18,6 +18,7 @@ export type Shot = { src: string; width: number; height: number; plain?: boolean
 
 export type Project = {
   slug: string; // the page address: /work/<slug>
+  more?: boolean; // small row behind "2 more projects", not a big card
   tags: string[];
   links: { github?: string };
   visual: VisualKind;
@@ -70,6 +71,7 @@ export const PROJECTS: Project[] = [
   },
   {
     slug: "foton",
+    more: true,
     tags: ["Django", "DRF", "PostgreSQL", "Twilio"],
     links: { github: "https://github.com/amineaiba/foton" },
     visual: "transfer",
@@ -77,7 +79,7 @@ export const PROJECTS: Project[] = [
   },
 ];
 
-// The small extra project behind "Show more" (no page of its own).
+// The small extra project behind "2 more projects" (no page of its own).
 export const MORE_PROJECT = {
   tags: ["FastAPI", "Socket.IO", "PostgreSQL", "Redis"],
   links: { github: "https://github.com/amineaiba/realtime_chat_fastapi" },

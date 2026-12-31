@@ -30,6 +30,10 @@ export function generateMetadata({ params }: { params: { lang: string } }): Meta
 function jsonLd(lang: Lang) {
   const url = siteConfig.url + localePath(lang, "/");
   const sameAs = Object.values(siteConfig.links).filter(Boolean);
+  const t = dictionaries[lang];
+  // Reuse the role from seo.title ("Amine Aiba · Software and AI engineer")
+  // so the job title stays in the page's language without duplicating text.
+  const jobTitle = t.seo.title.split(" · ")[1] ?? t.seo.title;
   const address = {
     "@type": "PostalAddress",
     addressLocality: "Algiers",
@@ -40,7 +44,7 @@ function jsonLd(lang: Lang) {
       "@context": "https://schema.org",
       "@type": "Person",
       name: siteConfig.name,
-      jobTitle: "Software and AI engineer",
+      jobTitle,
       url,
       sameAs,
       address,
@@ -49,9 +53,9 @@ function jsonLd(lang: Lang) {
       "@context": "https://schema.org",
       "@type": "ProfessionalService",
       name: siteConfig.name,
-      description: dictionaries[lang].seo.description,
+      description: t.seo.description,
       url,
-      areaServed: "Algeria",
+      areaServed: ["Algeria", "France"],
       address,
       ...(siteConfig.email && { email: siteConfig.email }),
       ...(siteConfig.whatsapp && { telephone: `+${siteConfig.whatsapp}` }),

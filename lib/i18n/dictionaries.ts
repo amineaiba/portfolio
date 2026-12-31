@@ -15,6 +15,7 @@ import type { Lang } from "./languages";
 // The English object defines the shape; fr and ar must match it.
 const en = {
   nav: {
+    label: "Main",
     services: "Services",
     work: "Work",
     process: "How I work",
@@ -28,7 +29,7 @@ const en = {
     ctaPrimary: "Message me on WhatsApp",
     ctaSecondary: "See the work",
     photoAlt: "Portrait of Amine Aiba",
-    facts: ["Algiers, Algeria", "Available for freelance"],
+    facts: ["Algiers, Algeria", "Available for freelance", "I usually answer the same day"],
   },
   services: {
     heading: "What I can build for you.",
@@ -61,7 +62,8 @@ const en = {
     heading: "Things I've built.",
     readMore: "Read the project",
     github: "GitHub",
-    showMore: "Show more",
+    // The number is written by hand: change it when the list changes.
+    showMore: "2 more projects",
     techLabel: "Tech",
     more: {
       name: "Realtime chat",
@@ -123,6 +125,9 @@ const en = {
       screenshots: "Screenshots",
       demo: "See it work",
       nextHeading: "Want something like this?",
+      emailInstead: "No WhatsApp? Email me",
+      // {name} is replaced by the project name.
+      askMessage: "Hi Amine, I saw {name} on your website. I would like something similar.",
     },
     items: [
       {
@@ -432,6 +437,7 @@ export type Dictionary = typeof en;
 // FR_START
 const fr: Dictionary = {
   nav: {
+    label: "Principale",
     services: "Services",
     work: "Projets",
     process: "Ma méthode",
@@ -445,7 +451,7 @@ const fr: Dictionary = {
     ctaPrimary: "Écrivez-moi sur WhatsApp",
     ctaSecondary: "Voir les projets",
     photoAlt: "Portrait d'Amine Aiba",
-    facts: ["Alger, Algérie", "Disponible en freelance"],
+    facts: ["Alger, Algérie", "Disponible en freelance", "Je réponds en général le jour même"],
   },
   services: {
     heading: "Ce que je peux faire pour vous.",
@@ -478,7 +484,7 @@ const fr: Dictionary = {
     heading: "Ce que j'ai réalisé.",
     readMore: "Voir le projet",
     github: "GitHub",
-    showMore: "Voir plus",
+    showMore: "2 autres projets",
     techLabel: "Tech",
     more: {
       name: "Chat en temps réel",
@@ -538,6 +544,8 @@ const fr: Dictionary = {
       screenshots: "Captures d'écran",
       demo: "La démo",
       nextHeading: "Un projet du même genre ?",
+      emailInstead: "Pas de WhatsApp ? Écrivez-moi un e-mail",
+      askMessage: "Bonjour Amine, j'ai vu {name} sur votre site. J'aimerais quelque chose de similaire.",
     },
     items: [
       {
@@ -580,7 +588,7 @@ const fr: Dictionary = {
             { value: "8 s", label: "au maximum pour répondre à un message" },
           ],
           result: [
-            "Les tests vérifient les réponses, mais surtout ce que la boutique enregistre : du code vérifie chaque commande créée, confirmée ou annulée par l'agent. Une seconde IA note la qualité des réponses. L'agent a aussi 1254 tests automatisés.",
+            "Les tests vérifient les réponses, mais surtout ce que la boutique enregistre : du code vérifie chaque commande créée, confirmée ou annulée par l'agent. Une seconde IA note la qualité des réponses. L'agent a aussi 1\u00a0254 tests automatisés.",
             "Ce sont des résultats de tests, avec une fausse boutique et des conversations écrites à l'avance en derja, en arabe et en français. Aucune vraie boutique n'utilise encore l'agent.",
           ],
           demo: "",
@@ -664,7 +672,7 @@ const fr: Dictionary = {
           builtIntro: "",
           built: [
             { title: "Client : un téléphone suffit", text: "Il entre avec le QR code et suit sa place. Rien à installer, aucun compte à créer." },
-            { title: "Personnel : un seul bouton", text: "Appeler le suivant, appeler quelqu'un hors de son tour, ou annuler un appel fait par erreur : la personne retrouve sa place." },
+            { title: "Personnel : un seul bouton", text: "Appeler le suivant, appeler quelqu'un avant son tour, ou annuler un appel fait par erreur : la personne retrouve sa place." },
             { title: "Des règles justes pour les absents", text: "La première fois, la personne passe à la fin de la file. La deuxième fois, elle en sort." },
             { title: "Gérant : on règle une fois", text: "Il crée les services et les salles, invite son équipe et imprime l'affiche avec le QR code." },
             { title: "Une TV pour la salle d'attente", text: "Elle affiche quel numéro va dans quelle salle, sans aucun nom." },
@@ -794,7 +802,7 @@ const fr: Dictionary = {
     toolsLabel: "Mes outils",
     toolGroups: ["IA", "Backend", "Front et mise en ligne"],
     langsLabel: "Je travaille en",
-    langs: "derja, arabe, français, anglais",
+    langs: "Derja, arabe, français, anglais",
   },
   faq: {
     heading: "Ce qu'on me demande souvent.",
@@ -842,6 +850,7 @@ const fr: Dictionary = {
 // AR_START
 const ar: Dictionary = {
   nav: {
+    label: "الرئيسية",
     services: "الخدمات",
     work: "أعمالي",
     process: "كيف أعمل",
@@ -850,12 +859,12 @@ const ar: Dictionary = {
     whatsapp: "WhatsApp",
   },
   hero: {
-    title: "أطوّر برامج، وتطبيقات ذكاء اصطناعي تحمل عنك جزءًا من العمل.",
+    title: "أطوّر برامج وتطبيقات ذكاء اصطناعي تحمل عنك جزءًا من العمل.",
     sub: "تطبيق على مقاس عملك، ومساعد ذكي يردّ على زبائنك، ومهام متكررة تُنجز دون أن تضيّع فيها ساعاتك. أنا أمين، مهندس برمجيات وذكاء اصطناعي.",
     ctaPrimary: "راسلني على WhatsApp",
     ctaSecondary: "شاهد أعمالي",
     photoAlt: "صورة أمين عيبة",
-    facts: ["الجزائر العاصمة", "متاح للعمل الحر"],
+    facts: ["الجزائر العاصمة", "متاح للعمل الحر", "عادةً أردّ في اليوم نفسه"],
   },
   services: {
     heading: "ماذا يمكنني أن أنجز لك؟",
@@ -888,7 +897,7 @@ const ar: Dictionary = {
     heading: "مشاريع أنجزتها.",
     readMore: "تفاصيل المشروع",
     github: "GitHub",
-    showMore: "عرض المزيد",
+    showMore: "مشروعان آخران",
     techLabel: "التقنيات",
     more: {
       name: "دردشة فورية",
@@ -950,6 +959,8 @@ const ar: Dictionary = {
       screenshots: "صور من التطبيق",
       demo: "شاهده يعمل",
       nextHeading: "تريد شيئًا كهذا؟",
+      emailInstead: "ليس لديك WhatsApp؟ راسلني بالبريد",
+      askMessage: "مرحبًا أمين، رأيت {name} على موقعك، وأريد شيئًا مشابهًا.",
     },
     items: [
       {
@@ -960,7 +971,7 @@ const ar: Dictionary = {
         card: [
           { label: "المشكلة", text: "تؤكّد المتاجر طلباتها يدويًا، وطلبات الليل تنتظر الصباح." },
           { label: "ما بنيته", text: "المساعد الذكي. يحاور الزبون بالدارجة والفرنسية والعربية." },
-          { label: "النتيجة", text: "**دون أي طلب خاطئ.** في 64 محادثة اختبار، لم ينشئ طلبًا أو يؤكّده أو يلغه بالخطأ." },
+          { label: "النتيجة", text: "**دون أي طلب خاطئ.** في 64 محادثة اختبار، لم ينشئ طلبًا أو يؤكّده أو يلغِه بالخطأ." },
         ],
         page: {
           title: "مساعد ذكي يؤكّد الطلبات على WhatsApp.",
@@ -1196,7 +1207,7 @@ const ar: Dictionary = {
     work: "تحديث الموقع: صفحات أوضح، وجداول دروس تُقرأ على الهاتف.",
   },
   about: {
-    heading: "من أنا",
+    heading: "من أنا.",
     lead: "أنا أمين، من الجزائر العاصمة. أطوّر تطبيقات يستعملها فريقك كل يوم، وحلول ذكاء اصطناعي توفّر عليك الوقت.",
     points: [
       { title: "يعمل كل يوم", text: "وليس يوم العرض فقط. أختبر كل شيء قبل أن يصل إلى زبائنك." },
@@ -1241,11 +1252,11 @@ const ar: Dictionary = {
   seo: {
     title: "Amine Aiba · مهندس برمجيات وذكاء اصطناعي",
     description:
-      "أبني برمجيات وتطبيقات ذكاء اصطناعي وأتمتة تؤدي عملًا حقيقيًا لمشروعك. مهندس برمجيات وذكاء اصطناعي في الجزائر العاصمة.",
+      "أبني برمجيات وتطبيقات ذكاء اصطناعي وأؤتمت المهام المتكررة في مشروعك. مهندس برمجيات وذكاء اصطناعي في الجزائر العاصمة.",
   },
   notFound: {
     title: "الصفحة غير موجودة",
-    text: "هذه الصفحة غير موجودة أو تم نقلها.",
+    text: "هذه الصفحة غير موجودة أو نُقلت.",
     home: "العودة إلى الصفحة الرئيسية",
   },
 };

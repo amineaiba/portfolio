@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { PROJECTS } from "@/lib/projects";
+import { siteConfig } from "@/lib/siteConfig";
 import { useLanguage } from "@/lib/i18n/LanguageProvider";
 import { localePath } from "@/lib/i18n/languages";
 import Section from "./Section";
@@ -106,13 +107,21 @@ export default function ProjectPage({ index }: { index: number }) {
             <p key={p}>{p}</p>
           ))}
         </div>
-        <div className="mt-3">
-          <ExternalLinks links={project.links} />
-        </div>
+        {project.links.github && (
+          <div className="mt-3">
+            <ExternalLinks links={project.links} />
+          </div>
+        )}
       </Section>
 
       {project.shots.length > 0 && (
-        <Section id="screenshots" label={labels.screenshots} wide>
+        // A title (not a label) gives a real <h2>. The classes keep it small.
+        <Section
+          id="screenshots"
+          title={labels.screenshots}
+          wide
+          className="max-md:py-10 [&_h2]:font-sans [&_h2]:text-[15px] [&_h2]:font-medium [&_h2]:leading-normal [&_h2]:tracking-normal [&_h2]:text-muted"
+        >
           <div className="mt-8 grid gap-12">
             {project.shots.map((shot, i) => (
               <figure key={shot.src} className="m-0">
@@ -162,6 +171,9 @@ export default function ProjectPage({ index }: { index: number }) {
             {t.projects.items[next].name} <span className="arrow" aria-hidden="true">&rarr;</span>
           </Link>
         </div>
+        <a className="link mt-3 text-[15px] text-muted" href={`mailto:${siteConfig.email}`}>
+          {labels.emailInstead}
+        </a>
       </Section>
     </>
   );

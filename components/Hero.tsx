@@ -35,15 +35,16 @@ export default function Hero() {
             beside its bottom corner. */}
         <aside className="fade-in fade-in-3 grid grid-cols-[136px_minmax(0,1fr)] items-end gap-[18px] md:grid-cols-1 md:gap-4">
           <Image
-            src="/images/amine.webp"
+            // a new photo needs a new file name, because browsers cache the old one
+            src="/images/amine-portrait.webp"
             alt={t.hero.photoAlt}
-            width={720}
-            height={901}
+            width={1600}
+            height={2000}
             priority
             quality={90} // the default (75) makes hair and skin look soft
-            // about 1.5x the shown size: the browser gets a bigger file, so the photo stays sharp
-            sizes="(min-width: 1024px) 600px, (min-width: 768px) 450px, 210px"
-            className="aspect-[4/5] w-full rounded-[10px] bg-panel object-cover object-[center_20%]"
+            // the real shown width: the browser multiplies it for sharp (2x, 3x) screens by itself
+            sizes="(min-width: 1024px) 380px, (min-width: 768px) 280px, 136px"
+            className="aspect-[4/5] w-full rounded-[10px] bg-panel object-cover"
           />
           <ul className="text-[15.5px] leading-[1.7] text-muted md:text-[14.5px] md:leading-[1.6]">
             {t.hero.facts.map((fact) => (
