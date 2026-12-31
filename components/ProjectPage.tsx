@@ -154,7 +154,7 @@ export default function ProjectPage({ index }: { index: number }) {
 
       <Section id="next" label={t.contact.label} title={labels.nextHeading} className="band max-md:py-16">
         <div className="mt-8 flex flex-wrap items-center gap-4">
-          <WhatsAppButton className="btn btn-main max-sm:w-full">
+          <WhatsAppButton message={labels.askMessage.replace("{name}", item.name)} className="btn btn-main max-sm:w-full">
             <WhatsAppIcon />
             {t.hero.ctaPrimary}
           </WhatsAppButton>

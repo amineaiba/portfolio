@@ -123,6 +123,8 @@ const en = {
       screenshots: "Screenshots",
       demo: "See it work",
       nextHeading: "Want something like this?",
+      // {name} is replaced by the project name.
+      askMessage: "Hi Amine, I saw {name} on your website. I would like something similar.",
     },
     items: [
       {
@@ -538,6 +540,7 @@ const fr: Dictionary = {
       screenshots: "Captures d'écran",
       demo: "La démo",
       nextHeading: "Un projet du même genre ?",
+      askMessage: "Bonjour Amine, j'ai vu {name} sur votre site. J'aimerais quelque chose de similaire.",
     },
     items: [
       {
@@ -950,6 +953,7 @@ const ar: Dictionary = {
       screenshots: "صور من التطبيق",
       demo: "شاهده يعمل",
       nextHeading: "تريد شيئًا كهذا؟",
+      askMessage: "مرحبًا أمين، رأيت {name} على موقعك، وأريد شيئًا مشابهًا.",
     },
     items: [
       {
