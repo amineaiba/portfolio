@@ -113,7 +113,13 @@ export default function ProjectPage({ index }: { index: number }) {
       </Section>
 
       {project.shots.length > 0 && (
-        <Section id="screenshots" label={labels.screenshots} wide>
+        // A title (not a label) gives a real <h2>. The classes keep it small.
+        <Section
+          id="screenshots"
+          title={labels.screenshots}
+          wide
+          className="max-md:py-10 [&_h2]:font-sans [&_h2]:text-[15px] [&_h2]:font-medium [&_h2]:leading-normal [&_h2]:tracking-normal [&_h2]:text-muted"
+        >
           <div className="mt-8 grid gap-12">
             {project.shots.map((shot, i) => (
               <figure key={shot.src} className="m-0">
